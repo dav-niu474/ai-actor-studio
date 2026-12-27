@@ -477,9 +477,9 @@ export function SpaceTheme(props: ThemeProps | { p: ThemeProps }) {
             <button type="button" className="sp-action" onClick={p.goStage}>进入舞台 →</button>
             <button type="button" className="sp-action sp-action-ghost"
               disabled={p.generating || !p.hasApiKey}
-              title={p.hasApiKey ? '用已配置的模型生成定妆图' : '先在设置里配置 API Key 才能生成定妆图'}
+              title={p.hasApiKey ? '用已配置的模型生成定妆图' : '先在设置里配置密钥才能生成定妆图'}
               onClick={p.generateImage}>
-              {p.hasApiKey ? '生成定妆图' : '定妆图（需 Key）'}
+              {p.hasApiKey ? '生成定妆图' : '定妆图（需密钥）'}
             </button>
           </>
         ) : (
@@ -491,7 +491,7 @@ export function SpaceTheme(props: ThemeProps | { p: ThemeProps }) {
       </div>
 
       {/* 底部素材 Dock */}
-      <nav className="sp-dock" aria-label={isStage ? '换装 Dock' : '素材 Dock'}>
+      <nav className="sp-dock" aria-label={isStage ? '换装素材栏' : '素材栏'}>
         <span className="sp-dock-label">{isStage ? '换装' : '素材'}</span>
         <div className="sp-dock-track">
           {dockItems.map(item => (

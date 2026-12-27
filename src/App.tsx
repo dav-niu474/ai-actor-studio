@@ -40,10 +40,21 @@ export default function App() {
     const demo = PRESETS.find(c => c.id === 'preset-4')!;
     let cs = load<Character[]>(LS_C, PRESETS);
     // 存量修正：演示角色统一林清遥（名称/人设/真实图一致）
-    cs = cs.map(c => (c.id === 'preset-4' || c.imageUrl?.includes('threeview-hanfu'))
-      ? { ...c, id: 'preset-4', name: demo.name, persona: demo.persona, tags: demo.tags, example: true,
-          imageUrl: c.imageUrl?.startsWith('/assets/card-') ? c.imageUrl : demo.imageUrl }
-      : c);
+    cs = cs.map(c => {
+      if (!(c.id === 'preset-4' || c.imageUrl?.includes('threeview-hanfu'))) return c;
+      // 残留造型（银白短发/正红旗袍等与主图不一致）迁移回演示定妆：乌黑盘发/月白汉服
+      const residual = c.hair?.color === '银白' || c.hair?.style === '短发'
+        || (c.costume?.outfit === '旗袍' && c.costume?.color === '正红')
+        || c.costume?.outfit !== '汉服' || c.costume?.color !== '月白'
+        || c.hair?.style !== '盘发' || c.hair?.color !== '乌黑';
+      const base = residual
+        ? { ...c, body: demo.body, hair: demo.hair, makeup: demo.makeup, costume: demo.costume,
+            expression: demo.expression, voice: demo.voice, action: demo.action,
+            personaLayer: demo.personaLayer, style: demo.style, accessory: demo.accessory }
+        : c;
+      return { ...base, id: 'preset-4', name: demo.name, persona: demo.persona, tags: demo.tags, example: true,
+        imageUrl: demo.imageUrl };
+    });
     // 去重 preset-4 并置顶为默认演示
     const seen = new Set<string>();
     cs = cs.filter(c => (seen.has(c.id) ? false : (seen.add(c.id), true)));
@@ -171,7 +182,7 @@ export default function App() {
       } finally { setBusy(''); }
     } else {
       c = parsePersonaLocal(input);
-      setNotice('本地智能配齐（规则引擎）。设置里填 API Key 后由大模型生成。');
+      setNotice('本地智能配齐（规则引擎）。设置里填密钥后由大模型生成。');
     }
     setChars(cs => [c, ...cs]); setCurrentId(c.id); setGenerated(false); setView('workbench');
   }
@@ -184,7 +195,7 @@ export default function App() {
 
   async function generateImage() {
     if (!current) return;
-    if (!settings.apiKey) { setNotice('当前为示意预览。设置里填图片模型 Key 后生成真人三视图定妆图。'); return; }
+    if (!settings.apiKey) { setNotice('当前为示意预览。设置里填图片模型密钥后生成真人三视图定妆图。'); return; }
     if (!confirm(`将生成 1 张三视图定妆图（模型 ${settings.imageModel}），按供应商单价计费。继续？`)) return;
     setBusy('正在生成三视图定妆图（1张）…');
     try {
@@ -280,7 +291,7 @@ export default function App() {
     if (slot==='character') setRecipeMode('card');
     if (slot==='portrait') setRecipeMode('free');
     setRecipe(r => ({ ...r, [slot]: a }));
-    setNotice(`已加入配方（${slot}）：${a.name}`);
+    setNotice(`已加入配方（${({portrait:'人像',costume:'服装',pose:'姿势',character:'角色卡'} as Record<string,string>)[slot]||slot}）：${a.name}`);
   }
   function applyRecipe() {
     const order = recipeMode==='free' ? ['portrait','costume','pose'] : ['character','pose','costume'];
@@ -363,7 +374,7 @@ export default function App() {
         <div className="brand"><span className="logo">角</span>
           <div><h1>角匠</h1><p>AI 演员 · 三视图定妆 × 360° 多视角舞台</p></div></div>
         <nav>
-          {([['workbench','三视图工作台'],['stage','360° 多视角舞台'],['assets',`参考素材库 ${allAssets.length}`],['library','我的角色'],['settings','设置']] as [View,string][]).map(([v,l]) =>
+          {([['workbench','三视图工作台'],['stage','360° 多视角舞台'],['assets',`参考素材库 ${visibleAssets.length}`],['library','我的角色'],['settings','设置']] as [View,string][]).map(([v,l]) =>
             <button key={v} className={view===v?'nav on':'nav'} onClick={()=>setView(v)}>{l}</button>)}
         </nav>
       </header>
@@ -392,7 +403,7 @@ export default function App() {
       {view==='assets' && (
         <main className="page">
           <h2>参考素材库 <span className="count">{filteredAssets.length} / {visibleAssets.length} 条{safeMode && allAssets.length>visibleAssets.length ? `（安全模式隐藏 ${allAssets.length-visibleAssets.length}）` : ''}</span></h2>
-          <p className="hint">结构复刻四库（角色卡13分类 / 姿势4体系26分类5视角白模+Depth字段 / 服装8分类{COSTUME_TAG_SYSTEM.length}标签 / 人像2分区4发长51发型）+ 定妆五库（妆容/表情/声音/配饰/本体）。图片全部自生成：带真实图为真实素材，无图明确标注色卡示意，不冒充。点选应用到「{current.name}」，或加入配方双模式组合。</p>
+          <p className="hint">结构复刻四库（角色卡13分类 / 姿势4体系26分类5视角白模+深度图字段 / 服装8分类{COSTUME_TAG_SYSTEM.length}标签 / 人像2分区4发长51发型）+ 定妆五库（妆容/表情/声音/配饰/本体）。图片全部自生成：带真实图为真实素材，无图明确标注色卡示意，不冒充。点选应用到「{current.name}」，或加入配方双模式组合。</p>
           <div className="persona-row search">
             <input value={assetQ} onChange={e=>setAssetQ(e.target.value)} placeholder="跨库搜索：旗袍 / 汉服 / 回眸 / 烟熏 / 国风雅韵 / 正脸参考…"/>
             <label className="safe-toggle"><input type="checkbox" checked={safeMode} onChange={e=>setSafeMode(e.target.checked)}/> 安全模式（隐藏性感系）</label>
@@ -418,17 +429,17 @@ export default function App() {
           {activeLib && (
             <div className="chips">
               <button className={taxCat==='全部'?'chip on':'chip'} onClick={()=>setTaxCat('全部')}>全部分类</button>
-              {activeLib.categories.map(cat =>
+              {activeLib.categories.filter(cat => !safeMode || !['纯欲辣妹','泳装度假','内衣睡衣','性感穿搭'].includes(cat)).map(cat =>
                 <button key={cat} className={taxCat===cat?'chip on':'chip'} onClick={()=>setTaxCat(cat)}>
                   {cat} {visibleAssets.filter(a=>a.library===activeLib.key && (a.taxonomyCategory===cat||a.subcategory===cat||a.section===cat)).length}
                 </button>)}
-              {activeLib.key==='pose' && POSE_SYSTEMS.map(sys =>
+              {activeLib.key==='pose' && POSE_SYSTEMS.filter(sys => !safeMode || !sys.includes('性感')).map(sys =>
                 <button key={sys} className={taxCat===sys?'chip on':'chip'} onClick={()=>setTaxCat(sys)}>{sys}</button>)}
               {activeLib.key==='portrait' && HAIR_LENGTHS.map(len =>
                 <button key={len} className={taxCat===len?'chip on':'chip'} onClick={()=>setTaxCat(len)}>{len}</button>)}
             </div>
           )}
-          {activeLib?.key==='pose' && <p className="hint">姿势字段：体系 / 分类 / 姿势编号 / 视角（{POSE_ANGLES.join('/')}）/ 白模图 / Depth图（派生字段，真实白模图逐批补齐中，无图条目为色卡示意）。</p>}
+          {activeLib?.key==='pose' && <p className="hint">姿势字段：体系 / 分类 / 姿势编号 / 视角（{POSE_ANGLES.join('/')}）/ 白模图 / 深度图（派生字段，真实白模图逐批补齐中，无图条目为色卡示意）。</p>}
           <section className="recipe-bar" aria-label="一键加入配方">
             <div className="chips">
               <button className={recipeMode==='free'?'chip on':'chip'} onClick={()=>setRecipeMode('free')}>自由组合：人像+服装+姿势</button>
@@ -451,7 +462,10 @@ export default function App() {
           <section className="asset-grid">
             {filteredAssets.slice(0, 240).map(a => (
               <article key={a.id} className="asset">
-                <div className="asset-thumb" style={{background:`linear-gradient(150deg, ${a.colors[0]||'#888'} 0%, ${a.colors[1]||'#333'} 78%)`}}>
+                <div className="asset-thumb" role="button" tabIndex={0} title={`点击选中应用：${a.name}`}
+                  style={{background:`linear-gradient(150deg, ${a.colors[0]||'#888'} 0%, ${a.colors[1]||'#333'} 78%)`, cursor:'pointer'}}
+                  onClick={()=>{applyAsset(a); setView('workbench');}}
+                  onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();applyAsset(a);setView('workbench');}}}>
                   {a.image
                     ? <><img className={`asset-img${a.category==='表情'||a.category==='妆容'?' face':''}`} src={a.image} alt={a.name} loading="lazy"/><span className="real-badge">真实素材</span></>
                     : <><span className="thumb-glyph">{(a.libraryLabel||a.category).slice(0,2)}</span>
@@ -461,7 +475,7 @@ export default function App() {
                 <h3>{a.name}</h3>
                 <div className="tags">{a.tags.slice(0,5).map(t=><span key={t}>{t}</span>)}</div>
                 <p className="prompt-zh">{a.promptZh}</p>
-                {a.library==='pose' && <p className="hint">{a.system} · {a.poseNo} · 视角{a.angle} · 白模{a.image?'真实图':'示意'} / Depth{a.depthImage?'有':'待派生'}</p>}
+                {a.library==='pose' && <p className="hint">{a.system} · {a.poseNo} · 视角{a.angle} · 白模{a.image?'真实图':'示意'} / 深度图{a.depthImage?'有':'待派生'}</p>}
                 {a.library==='portrait' && <p className="hint">{a.section} · {a.hairLength} · {a.hairstyle}{a.featured?' · 精选':''}{a.popular?' · 热门':''}</p>}
                 {a.library==='character' && <p className="hint">{a.style} · {a.gender} · {a.breakdown}</p>}
                 <div className="cta-row">
@@ -502,8 +516,8 @@ export default function App() {
       {view==='settings' && (
         <main className="page settings">
           <h2>模型设置</h2>
-          <p className="hint">Key 只存本地浏览器，不上传服务器。填了 Key：一句话大模型配齐、真人三视图图生成；不填：本地规则 + 示意预览。</p>
-          {([['baseUrl','Base URL（OpenAI 兼容）'],['apiKey','API Key'],['model','文本模型'],['imageModel','图片模型']] as [keyof Settings,string][]).map(([k,l])=>(
+          <p className="hint">密钥只存本地浏览器，不上传服务器。填了密钥：一句话大模型配齐、真人三视图图生成；不填：本地规则 + 示意预览。</p>
+          {([['baseUrl','模型服务地址'],['apiKey','密钥'],['model','文本模型'],['imageModel','图片模型']] as [keyof Settings,string][]).map(([k,l])=>(
             <label key={k} className="set-field">{l}
               <input type={k==='apiKey'?'password':'text'} value={settings[k]}
                 onChange={e=>setSettings(s=>({...s,[k]:e.target.value}))}/></label>
@@ -516,9 +530,9 @@ export default function App() {
         <div className="modal" onClick={()=>setShowExport(false)}>
           <div className="modal-box" onClick={e=>e.stopPropagation()}>
             <h3>导出角色包 · {current.name}</h3>
-            <p>JSON 含全套参考参数、角色配方与生图/视频/配音提示词；定妆卡为正/侧/背三视图合成图。</p>
+            <p>角色包文件含全套参考参数、角色配方与生图/视频/配音提示词；定妆卡为正/侧/背三视图合成图。</p>
             <div className="cta-row">
-              <button className="primary" onClick={exportJSON}>下载 JSON 角色包</button>
+              <button className="primary" onClick={exportJSON}>下载角色包文件</button>
               <button className="primary" onClick={exportCard}>下载三视图定妆卡 PNG</button>
               <button onClick={()=>setShowExport(false)}>关闭</button>
             </div>

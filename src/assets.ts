@@ -761,6 +761,106 @@ const NEW_CARD_ASSETS: Asset[] = [
       c.imageUrl='/assets/card-gown-black.webp'; c.accessory='流苏耳坠'; c.style='写实摄影'; }) },
 ];
 
+
+/* ================= 第二批真实素材（7 张素材表切图，名称与图严格对应） ================= */
+type CostumeTuple = [string,string,string,string,string,string,string,string,string];
+const BATCH2_COSTUMES: CostumeTuple[] = [
+  // id, 名称, 图, 分类, 款式, 材质, 颜色, 年代, 英文
+  ['costume-spring-floral-wrap','春季碎花裹身长裙','/assets/costume-spring-floral-wrap-dress.webp','春季','连衣裙','雪纺','藕粉','现代','spring floral wrap maxi dress'],
+  ['costume-spring-trench','春季驼色风衣阔腿裤套装','/assets/costume-spring-beige-trench.webp','春季','风衣','棉麻','驼色','现代','beige trench coat with wide-leg trousers'],
+  ['costume-spring-pink-knit','春季粉色针织开衫套装','/assets/costume-spring-pink-knit-set.webp','春季','毛衣休闲','针织','藕粉','现代','pink knit cardigan lounge set'],
+  ['costume-spring-shirt-jeans','春季白衬衫牛仔裤','/assets/costume-spring-white-shirt-jeans.webp','春季','牛仔套装','牛仔布','月白','现代','white shirt with blue jeans'],
+  ['costume-spring-mint-blazer','春季薄荷绿西装套装','/assets/costume-spring-mint-blazer.webp','春季','西装套装','羊毛','墨绿','现代','mint green blazer suit'],
+  ['costume-spring-cherry-hanfu','春季粉色樱花汉服','/assets/costume-spring-pink-cherry-hanfu.webp','春季','汉服','雪纺','藕粉','古代','pink cherry-blossom hanfu'],
+  ['costume-spring-cardigan-skirt','春季米色针织开衫缎面长裙','/assets/costume-spring-beige-cardigan-skirt.webp','春季','毛衣休闲','针织','奶白','现代','beige cardigan with satin maxi skirt'],
+  ['costume-spring-denim-dress','春季牛仔连衣裙','/assets/costume-spring-denim-dress.webp','春季','连衣裙','牛仔布','靛蓝','现代','belted denim dress'],
+  ['costume-summer-floral-slip','夏季碎花吊带长裙','/assets/costume-summer-floral-slip-dress.webp','夏季','连衣裙','雪纺','藕粉','现代','summer floral slip maxi dress'],
+  ['costume-summer-linen','夏季亚麻衬衫短裤套装','/assets/costume-summer-linen-shirt-shorts.webp','夏季','牛仔套装','棉麻','奶白','现代','linen shirt and shorts set'],
+  ['costume-summer-crochet-beach','夏季白色钩针沙滩长裙','/assets/costume-summer-crochet-beach-dress.webp','夏季','连衣裙','棉麻','月白','现代','white crochet beach dress'],
+  ['costume-summer-green-skirt','夏季白T绿碎花长裙','/assets/costume-summer-tee-green-floral-skirt.webp','夏季','连衣裙','棉麻','墨绿','现代','white tee with green floral maxi skirt'],
+  ['costume-summer-floral-qipao','夏季牡丹印花短旗袍','/assets/costume-summer-floral-qipao.webp','夏季','旗袍','丝绸','月白','民国','peony-print short qipao'],
+  ['costume-summer-tennis','夏季白色网球运动套装','/assets/costume-summer-tennis-set.webp','夏季','运动套装','机能面料','月白','现代','white tennis outfit set'],
+  ['costume-summer-satin-slip','夏季象牙白缎面吊带裙','/assets/costume-summer-ivory-satin-slip.webp','夏季','晚礼服','缎面','奶白','现代','ivory satin slip dress'],
+  ['costume-summer-crochet-resort','夏季钩针度假套装草帽','/assets/costume-summer-crochet-resort-set.webp','夏季','连衣裙','棉麻','奶白','现代','crochet resort set with straw hat'],
+  ['costume-historic-han','汉制红白曲裾深衣','/assets/costume-historic-han-red-cream.webp','中国历代','汉服','刺绣锦缎','正红','古代','Han dynasty red and cream quju robe'],
+  ['costume-historic-tang','唐制红金齐胸襦裙披帛','/assets/costume-historic-tang-red-gold.webp','中国历代','襦裙','刺绣锦缎','正红','古代','Tang dynasty red gold ruqun with shawl'],
+  ['costume-historic-song','宋制天青褙子长裙','/assets/costume-historic-song-pale-blue.webp','中国历代','汉服','雪纺','天青','古代','Song dynasty pale blue beizi outfit'],
+  ['costume-historic-ming','明制蓝织金袄裙马面裙','/assets/costume-historic-ming-mamian.webp','中国历代','汉服','刺绣锦缎','藏青','古代','Ming dynasty blue brocade top with mamian skirt'],
+  ['costume-historic-qing','清制蓝绣花氅衣长裙','/assets/costume-historic-qing-blue-teal.webp','中国历代','宫装','刺绣锦缎','藏青','古代','Qing dynasty blue embroidered changyi gown'],
+  ['costume-historic-republic','民国月白牡丹长旗袍','/assets/costume-historic-republic-floral-qipao.webp','中国历代','旗袍','丝绸','月白','民国','Republican-era moon-white peony long qipao'],
+  ['costume-historic-dunhuang','敦煌飞天彩带舞裙','/assets/costume-historic-dunhuang-apsara.webp','中国历代','精灵长裙','薄纱','天青','古代','Dunhuang flying apsara ribbon dance dress'],
+  ['costume-historic-wuxia','江湖侠客灰白劲装佩刀','/assets/costume-historic-wuxia-swordsman.webp','中国历代','侠客装','棉麻','雾灰','古代','wuxia swordsman grey-white outfit with saber'],
+];
+const batch2CostumeAssets: Asset[] = BATCH2_COSTUMES.map(([id,name,image,cat,outfit,material,color,era,en]): Asset => ({
+  id, category:'服装', name, image, taxonomyCategory:cat, subcategory:cat, season:cat,
+  tags:['服装',cat,outfit,material,color,'真实素材'],
+  promptZh:`服装：${name}，${material}材质，${era}风格，隐形人台整套展示、面料纹理真实`,
+  promptEn:`outfit: ${en}, ${MATERIAL_EN[material]||material}, invisible mannequin full set, realistic fabric texture`,
+  colors:['#e8e4da','#c9a45c','#7a7f8a'],
+  apply: patch(c => { c.costume={outfit,material,color,era}; }),
+}));
+
+type PoseTuple = [string,string,string,string,string,string,'posture'|'gesture'|'signature',string];
+const BATCH2_POSES: PoseTuple[] = [
+  ['pose-full-standing','全身站姿白模','/assets/pose-full-standing.webp','站姿','全身单人·标准','斜前','posture','挺拔站姿'],
+  ['pose-full-walking','全身行走白模','/assets/pose-full-walking.webp','行走','全身单人·标准','斜前','posture','潇洒迈步'],
+  ['pose-full-running','全身奔跑白模','/assets/pose-full-running.webp','奔跑','全身单人·标准','侧面','posture','奔跑追逐'],
+  ['pose-full-jumping','全身跃起举臂白模','/assets/pose-full-jumping.webp','跳跃','全身单人·标准','正面','posture','跃起腾空'],
+  ['pose-full-sitting','全身坐姿白模','/assets/pose-full-sitting.webp','坐姿','全身单人·标准','斜前','posture','端庄坐姿'],
+  ['pose-full-kneeling','全身跪姿白模','/assets/pose-full-kneeling.webp','跪姿','全身单人·标准','斜前','posture','跪坐行礼'],
+  ['pose-full-back','全身背面站姿白模','/assets/pose-full-back-standing.webp','站姿','全身单人·标准','背面','posture','侧身回望'],
+  ['pose-full-dance','全身舞蹈白模','/assets/pose-full-dance.webp','舞蹈','全身单人·标准','正面','posture','起舞旋转'],
+  ['pose-upper-crossed','上半身抱臂白模','/assets/pose-upper-crossed-arms.webp','抱臂','上半身单人','正面','posture','抱臂而立'],
+  ['pose-upper-chin','上半身托腮沉思白模','/assets/pose-upper-chin-think.webp','托腮','上半身单人','正面','gesture','托腮'],
+  ['pose-upper-waving','上半身挥手白模','/assets/pose-upper-waving.webp','挥手','上半身单人','正面','gesture','挥手'],
+  ['pose-upper-pointing','上半身指向镜头白模','/assets/pose-upper-pointing.webp','指向','上半身单人','正面','gesture','手势丰富'],
+  ['pose-upper-hips','上半身叉腰白模','/assets/pose-upper-hands-on-hips.webp','上半身特写','上半身单人','正面','posture','单手叉腰'],
+  ['pose-upper-prayer','上半身双手合十白模','/assets/pose-upper-prayer-hands.webp','手势','上半身单人','正面','signature','抱拳行礼'],
+  ['pose-upper-phone','上半身低头看手机白模','/assets/pose-upper-holding-phone.webp','手势','上半身单人','正面','gesture','举手机自拍'],
+  ['pose-upper-chin-side','上半身侧托下巴审视白模','/assets/pose-upper-chin-think-side.webp','托腮','上半身单人','斜前','gesture','托下巴'],
+];
+const batch2PoseAssets: Asset[] = BATCH2_POSES.map(([id,name,image,cat,system,angle,field,value],i): Asset => ({
+  id, category:'姿势动作', name, image, taxonomyCategory:cat, subcategory:cat, system, angle,
+  poseNo:`B2-${String(i+1).padStart(2,'0')}`, groupId:`pose-${cat}`,
+  depthImage:image.replace('.webp','-depth.webp'),
+  tags:['姿势动作',cat,system,angle,'白模','深度图','真实素材'],
+  promptZh:`姿势动作：${name}，${system}，${angle}视角，素体白模参考，肢体比例自然、重心稳定`,
+  promptEn:`pose reference: ${name}, featureless white mannequin, ${angle} view, natural proportions, stable balance`,
+  colors:['#e8e8ea','#b8bcc4','#23232a'],
+  apply: patch(c => { c.action[field]=value; }),
+}));
+
+type PortraitTuple = [string,string,string,string,string,string];
+const BATCH2_PORTRAITS: PortraitTuple[] = [
+  ['portrait-long-straight','乌黑超长直发正脸','/assets/portrait-long-straight.webp','长发','长直发','乌黑'],
+  ['portrait-long-waves','乌黑大波浪长发造型','/assets/portrait-long-waves.webp','长发','大波浪','乌黑'],
+  ['portrait-long-high-pony','乌黑高马尾长发正脸','/assets/portrait-long-high-ponytail.webp','长发','高马尾','乌黑'],
+  ['portrait-long-low-pony','乌黑侧低马尾长发','/assets/portrait-long-low-ponytail.webp','长发','低马尾','乌黑'],
+  ['portrait-long-braids','乌黑双麻花辫正脸','/assets/portrait-long-twin-braids.webp','长发','编发','乌黑'],
+  ['portrait-long-curls','乌黑半扎公主卷长发','/assets/portrait-long-princess-curls.webp','长发','大波浪','乌黑'],
+  ['portrait-long-wet','乌黑湿发长发造型','/assets/portrait-long-wet-look.webp','长发','长直发','乌黑'],
+  ['portrait-long-layered','乌黑空气刘海层次长发','/assets/portrait-long-layered-bangs.webp','长发','空气刘海长发','乌黑'],
+  ['portrait-short-pixie','乌黑精灵短发正脸','/assets/portrait-short-pixie.webp','短发','短发','乌黑'],
+  ['portrait-short-sleek-bob','乌黑顺直波波头正脸','/assets/portrait-short-sleek-bob.webp','短发','波波头','乌黑'],
+  ['portrait-short-messy-bob','乌黑碎刘海蓬松短发','/assets/portrait-short-messy-bob.webp','短发','短发','乌黑'],
+  ['portrait-short-ear','乌黑耳下顺直短发','/assets/portrait-short-ear-length.webp','短发','波波头','乌黑'],
+  ['portrait-short-silver-pixie','银白精灵短发正脸','/assets/portrait-short-silver-pixie.webp','短发','短发','银白'],
+  ['portrait-short-mushroom','乌黑齐刘海蘑菇头','/assets/portrait-short-mushroom-bob.webp','短发','波波头','乌黑'],
+  ['portrait-short-curly','乌黑羊毛卷短发','/assets/portrait-short-curly-short.webp','短发','羊毛卷','乌黑'],
+  ['portrait-short-slicked','乌黑湿感背头短发','/assets/portrait-short-slicked-back.webp','短发','背头','乌黑'],
+];
+const batch2PortraitAssets: Asset[] = BATCH2_PORTRAITS.map(([id,name,image,hairLength,style,color],i): Asset => ({
+  id, category:'发型', name, image, taxonomyCategory:i%2?'造型氛围':'正脸参考',
+  subcategory:hairLength, section:i%2?'造型氛围':'正脸参考', hairLength, hairstyle:style,
+  featured:i%4===0, popular:i%3===0,
+  tags:['人像',hairLength,style,color,'真实素材'],
+  promptZh:`人像发型：${name}，${hairLength}，发丝根根分明、光泽自然，正脸参考`,
+  promptEn:`portrait hairstyle reference: ${name}, individual strands, natural shine, front-facing reference`,
+  colors:[color==='银白'?'#d8d8dc':'#1a1512','#c9a45c','#f0d2b8'],
+  apply: patch(c => { c.hair={style,color,length:hairLength==='长发'?'长发':'短发'}; }),
+}));
+const BATCH2_ASSETS: Asset[] = [...batch2CostumeAssets, ...batch2PoseAssets, ...batch2PortraitAssets];
+
 const LIBRARY_OF: Record<AssetCategory, [string, string]> = {
   '角色卡': ['character','角色卡'], '姿势动作': ['pose','姿势'], '服装': ['costume','服装'],
   '发型': ['portrait','人像'], '妆容': ['makeup','妆容'], '表情': ['expression','表情'],
@@ -821,15 +921,15 @@ function enrichAsset(a: Asset, idx: number): Asset {
       nsfw: cat === '纯欲辣妹' || cat === '泳装度假' };
   }
   if (library === 'pose') {
-    const cat = poseCategory(a);
+    const cat = a.taxonomyCategory || poseCategory(a);
     const upper = /托腮|手势|挑眉|扶额|比心|推眼镜|撩发|抵唇|特写/.test(a.name);
     return { ...base, taxonomyCategory: cat, subcategory: cat,
-      system: upper ? '上半身单人' : '全身单人·标准',
-      poseNo: `P${String(idx + 1).padStart(3, '0')}`, angle: '正面',
-      groupId: `pose-${cat}`, depthImage: undefined };
+      system: a.system || (upper ? '上半身单人' : '全身单人·标准'),
+      poseNo: a.poseNo || `P${String(idx + 1).padStart(3, '0')}`, angle: a.angle || '正面',
+      groupId: a.groupId || `pose-${cat}`, depthImage: a.depthImage };
   }
   if (library === 'costume') {
-    const cat = costumeCategory(a);
+    const cat = a.taxonomyCategory || costumeCategory(a);
     return { ...base, taxonomyCategory: cat, subcategory: cat, season: cat,
       items: a.tags.filter(t => COSTUME_TAG_SYSTEM.includes(t)),
       colorNames: a.tags.filter(t => COSTUME_TAG_SYSTEM.includes(t)),
@@ -838,11 +938,12 @@ function enrichAsset(a: Asset, idx: number): Asset {
   }
   if (library === 'portrait') {
     const lenTag = a.tags.find(t => ['超长','长发','中长','短发'].includes(t)) || '长发';
-    const hairLength = lenTag === '超长' ? '长发' : lenTag === '中长' ? '中长发' : lenTag;
-    const style = a.tags[1] || a.name;
-    return { ...base, taxonomyCategory: idx % 2 ? '造型氛围' : '正脸参考',
-      subcategory: hairLength, section: idx % 2 ? '造型氛围' : '正脸参考',
-      hairLength, hairstyle: style, featured: idx % 7 === 0, popular: idx % 5 === 0 };
+    const hairLength = a.hairLength || (lenTag === '超长' ? '长发' : lenTag === '中长' ? '中长发' : lenTag);
+    const style = a.hairstyle || a.tags[1] || a.name;
+    const section = a.section || (idx % 2 ? '造型氛围' : '正脸参考');
+    return { ...base, taxonomyCategory: a.taxonomyCategory || section,
+      subcategory: hairLength, section,
+      hairLength, hairstyle: style, featured: a.featured ?? idx % 7 === 0, popular: a.popular ?? idx % 5 === 0 };
   }
   return { ...base, taxonomyCategory: a.category, subcategory: a.tags[1] || a.category };
 }
@@ -864,8 +965,10 @@ export function costumeRealImage(costume: { outfit: string; color: string }): st
   return map[key];
 }
 
-export const SEED_ASSETS: Asset[] = [
+export const SEED_ASSETS: Asset[] = (() => {
+  const all = [
   ...NEW_CARD_ASSETS,
+  ...BATCH2_ASSETS,
   ...cardAssets,
   ...bodyAssets,
   ...hairAssets,
@@ -877,3 +980,13 @@ export const SEED_ASSETS: Asset[] = [
   ...accessoryAssets,
   ...styleAssets,
 ].map((a, i) => enrichAsset({ ...a, image: a.image || realImage(a) }, i));
+  // 角色卡去重：同名真实卡与色卡合并，只保留带真实图的一条
+  const seenCard = new Set<string>();
+  return all.filter(a => {
+    if (a.category !== '角色卡') return true;
+    const base = a.name.split(' · ')[0].trim();
+    if (seenCard.has(base)) return false;
+    seenCard.add(base);
+    return true;
+  });
+})();
