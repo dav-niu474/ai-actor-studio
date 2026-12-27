@@ -759,6 +759,43 @@ const NEW_CARD_ASSETS: Asset[] = [
       c.costume={outfit:'晚礼服',material:'缎面',color:'玄黑',era:'现代'}; c.hair={style:'盘发',color:'乌黑',length:'中长'};
       c.makeup={style:'精致舞台',intensity:70,lip:'正红',brow:'柳叶眉'}; c.body.temperament='贵气';
       c.imageUrl='/assets/card-gown-black.webp'; c.accessory='流苏耳坠'; c.style='写实摄影'; }) },
+
+  { id: 'card-real-street', category: '角色卡', name: '街头少女阿澈 · 街头潮酷/炭灰卫衣工装裤',
+    tags: ['角色卡','街头潮酷','卫衣街头','炭灰','英气','写实摄影'],
+    promptZh: '角色卡：街头潮酷少女，炭灰做旧连帽卫衣配灰色工装裤，低马尾，正/侧/背三视图+服装拆解+5色卡',
+    promptEn: 'character card: streetwear girl, washed charcoal hoodie with grey cargo pants, low ponytail, front/side/back views with outfit breakdown and 5-color palette',
+    colors: ['#23232a','#e8e4da','#a89f92','#b8bcc4','#d8d8dc'], image: '/assets/card-street.webp',
+    apply: patch(c => { c.name='街头少女阿澈'; c.persona='街头滑板少女，酷飒随性，炭灰卫衣工装裤'; c.tags=['现代','街头','英气'];
+      c.costume={outfit:'卫衣街头',material:'棉麻',color:'炭灰',era:'现代'}; c.hair={style:'低马尾',color:'乌黑',length:'长发'};
+      c.makeup={style:'清透日常',intensity:30,lip:'豆沙',brow:'自然眉'}; c.body.temperament='英气';
+      c.imageUrl='/assets/card-street.webp'; c.accessory='耳机'; c.style='写实摄影'; }) },
+  { id: 'card-real-gothic', category: '角色卡', name: '哥特少女小夜 · 甜美哥特/黑粉洛丽塔',
+    tags: ['角色卡','甜美哥特','连衣裙','玄黑','甜美','写实摄影'],
+    promptZh: '角色卡：甜美哥特少女，黑粉蕾丝洛丽塔裙配蝴蝶结头饰，乌黑大波浪，正/侧/背三视图+服装拆解+5色卡',
+    promptEn: 'character card: sweet gothic lolita girl, black and pink lace dress with bow headdress, long black waves, front/side/back views with outfit breakdown and 5-color palette',
+    colors: ['#d9a7b8','#17171c','#f2eee2','#5e1f2a','#b8bcc4'], image: '/assets/card-gothic.webp',
+    apply: patch(c => { c.name='哥特少女小夜'; c.persona='甜美哥特少女，黑粉洛丽塔，神秘又软萌'; c.tags=['幻想','哥特','甜美'];
+      c.costume={outfit:'连衣裙',material:'薄纱',color:'玄黑',era:'现代'}; c.hair={style:'大波浪',color:'乌黑',length:'长发'};
+      c.makeup={style:'精致舞台',intensity:55,lip:'玫红',brow:'柳叶眉'}; c.body.temperament='神秘';
+      c.imageUrl='/assets/card-gothic.webp'; c.accessory='蝴蝶结发夹'; c.style='写实摄影'; }) },
+  { id: 'card-real-fantasy-elf', category: '角色卡', name: '精灵剑姬 · 幻想立绘/白金精灵战裙',
+    tags: ['角色卡','幻想立绘','精灵长裙','月白','清冷','写实摄影'],
+    promptZh: '角色卡：精灵剑姬，白金刺绣精灵战裙配青色披风与长剑，乌黑长直发尖耳，正/侧/背三视图+服装拆解+5色卡',
+    promptEn: 'character card: elven swordswoman, white and gold embroidered battle gown with teal cape and longsword, long black hair and pointed ears, front/side/back views with outfit breakdown and 5-color palette',
+    colors: ['#f2eee2','#14555c','#17171c','#c9a45c','#e8e4da'], image: '/assets/card-fantasy-elf.webp',
+    apply: patch(c => { c.name='精灵剑姬'; c.persona='精灵王国剑姬，清冷凌厉，白金战裙佩长剑'; c.tags=['幻想','精灵','清冷'];
+      c.costume={outfit:'精灵长裙',material:'薄纱',color:'月白',era:'幻想'}; c.hair={style:'长直发',color:'乌黑',length:'超长'};
+      c.makeup={style:'韩式水光',intensity:40,lip:'豆沙',brow:'弯月眉'}; c.body.temperament='清冷';
+      c.imageUrl='/assets/card-fantasy-elf.webp'; c.accessory='佩剑'; c.style='写实摄影'; }) },
+  { id: 'card-real-academy', category: '角色卡', name: '学院少女林小满 · 学院制服/藏青校服',
+    tags: ['角色卡','学院制服','校服','藏青','甜美','写实摄影'],
+    promptZh: '角色卡：学院少女，藏青西装校服配格纹百褶裙红领结，乌黑长直发，正/侧/背三视图+服装拆解+5色卡',
+    promptEn: 'character card: academy schoolgirl, navy blazer uniform with plaid pleated skirt and red bow, long black straight hair, front/side/back views with outfit breakdown and 5-color palette',
+    colors: ['#1c2a4a','#f2eee2','#3a4666','#7a1f2d','#17171c'], image: '/assets/card-academy.webp',
+    apply: patch(c => { c.name='学院少女林小满'; c.persona='学院少女，藏青校服格纹裙，清纯甜美'; c.tags=['现代','校园','甜美'];
+      c.costume={outfit:'校服',material:'棉麻',color:'藏青',era:'现代'}; c.hair={style:'长直发',color:'乌黑',length:'长发'};
+      c.makeup={style:'日系透明感',intensity:35,lip:'蜜桃',brow:'平眉'}; c.body.temperament='甜美';
+      c.imageUrl='/assets/card-academy.webp'; c.accessory='蝴蝶结发夹'; c.style='写实摄影'; }) },
 ];
 
 
