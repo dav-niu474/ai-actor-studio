@@ -1022,7 +1022,7 @@ function costumeCategory(a: Asset): string {
 }
 function enrichAsset(a: Asset, idx: number): Asset {
   const [library, libraryLabel] = LIBRARY_OF[a.category];
-  const base: Asset = { ...a, library, libraryLabel, palette: a.colors, thumb: a.image,
+  const base: Asset = { ...a, tags: [...new Set(a.tags)], library, libraryLabel, palette: a.colors, thumb: a.image,
     source: 'self-generated', searchText: `${a.name} ${a.tags.join(' ')} ${a.promptZh} ${a.promptEn}`.toLowerCase(),
     angle: '正面', groupId: a.id, nsfw: false };
   if (library === 'character') {
@@ -1047,7 +1047,7 @@ function enrichAsset(a: Asset, idx: number): Asset {
       items: a.tags.filter(t => COSTUME_TAG_SYSTEM.includes(t)),
       colorNames: a.tags.filter(t => COSTUME_TAG_SYSTEM.includes(t)),
       materials: a.tags.filter(t => COSTUME_TAG_SYSTEM.includes(t)),
-      nsfw: cat === '内衣睡衣' || cat === '性感穿搭' || cat === '泳装度假' };
+      nsfw: a.nsfw ?? (cat === '内衣睡衣' || cat === '性感穿搭' || cat === '泳装度假') };
   }
   if (library === 'portrait') {
     const lenTag = a.tags.find(t => ['超长','长发','中长','短发'].includes(t)) || '长发';
@@ -1156,6 +1156,223 @@ const batch4Assets: Asset[] = [
   })),
 ];
 
+/* ================= 新批：甜美少女/日韩日常/运动休闲角色卡 + 家居服装8 ================= */
+const BATCH5_CARDS: Asset[] = [
+  { id: 'card-real-sweet-pink', category: '角色卡', name: '甜美少女苏桃桃 · 甜美少女/藕粉连衣裙',
+    tags: ['角色卡','甜美少女','连衣裙','藕粉','甜美','写实摄影'],
+    promptZh: '角色卡：甜美少女，藕粉泡泡袖蛋糕连衣裙配奶白针织开衫与蝴蝶结发夹，乌黑长卷发，正/侧/背三视图+服装拆解+5色卡',
+    promptEn: 'character card: sweet girl, pink puff-sleeve tiered dress with cream cardigan and bow hairclip, long black waves, front/side/back views with outfit breakdown and 5-color palette',
+    colors: ['#f0c4ce','#f5efe0','#e8a7b8','#ffffff','#d9a7a0'], image: '/assets/card-sweet-pink.webp',
+    apply: patch(c => { c.persona='甜美少女，藕粉蛋糕裙配奶白开衫，软糯治愈'; c.tags=['现代','甜美','清新'];
+      c.body={gender:'女',age:'22岁青年',faceShape:'心形脸',eyes:'圆眼',skin:'冷白皮',height:'标准',build:'纤细',feature:'酒窝',temperament:'甜美'};
+      c.costume={outfit:'连衣裙',material:'雪纺',color:'藕粉',era:'现代'}; c.hair={style:'大波浪',color:'乌黑',length:'长发'};
+      c.makeup={style:'日系透明感',intensity:35,lip:'蜜桃',brow:'平眉'}; c.expression={base:'微笑',intensity:55};
+      c.voice={timbre:'清亮少女音',pitch:1.08,rate:1.02,accent:'标准普通话',emotion:'兴奋'};
+      c.action={posture:'挺拔站姿',gesture:'手势丰富',signature:'回眸'};
+      c.personaLayer={personality:'活泼开朗',speech:'软糯撒娇',catchphrase:'今天也要甜甜的哦。',background:'甜品店店员，笑起来有酒窝，是街坊的开心果。'};
+      c.imageUrl=undefined; c.accessory='蝴蝶结发夹'; c.style='写实摄影'; }) },
+  { id: 'card-real-korean-daily', category: '角色卡', name: '日韩日常韩素希 · 日韩日常/奶白针织牛仔裤',
+    tags: ['角色卡','日韩日常','毛衣休闲','奶白','清冷','写实摄影'],
+    promptZh: '角色卡：日韩日常女生，奶白针织开衫配白吊带与浅蓝阔腿牛仔裤，乌黑长直发，正/侧/背三视图+服装拆解+5色卡',
+    promptEn: 'character card: Korean daily look girl, cream knit cardigan with white tank and light-blue wide-leg jeans, long black straight hair, front/side/back views with outfit breakdown and 5-color palette',
+    colors: ['#f5efe0','#a8c4dc','#ffffff','#17171c','#e8e4da'], image: '/assets/card-korean-daily.webp',
+    apply: patch(c => { c.persona='日韩日常清冷女生，奶白针织配浅蓝牛仔裤，松弛高级'; c.tags=['现代','日韩','清冷'];
+      c.body={gender:'女',age:'25岁青年',faceShape:'鹅蛋脸',eyes:'杏眼',skin:'冷白皮',height:'标准',build:'纤细',feature:'下颌线分明',temperament:'清冷'};
+      c.costume={outfit:'毛衣休闲',material:'针织',color:'奶白',era:'现代'}; c.hair={style:'长直发',color:'乌黑',length:'长发'};
+      c.makeup={style:'韩式水光',intensity:40,lip:'蜜桃',brow:'平眉'}; c.expression={base:'中性',intensity:40};
+      c.voice={timbre:'温柔治愈音',pitch:0.98,rate:0.94,accent:'标准普通话',emotion:'平静'};
+      c.action={posture:'挺拔站姿',gesture:'手势克制',signature:'撩发'};
+      c.personaLayer={personality:'沉稳内敛',speech:'轻声细语',catchphrase:'慢慢来，比较快。',background:'首尔留学回来的插画师，喜欢咖啡馆和胶片相机。'};
+      c.imageUrl=undefined; c.accessory='项链'; c.style='韩系清新'; }) },
+  { id: 'card-real-sport-yoga', category: '角色卡', name: '运动少女江一诺 · 运动休闲/玄黑瑜伽套装',
+    tags: ['角色卡','运动休闲','运动套装','玄黑','英气','写实摄影'],
+    promptZh: '角色卡：运动少女，浅灰短款拉链外套配玄黑运动内衣与瑜伽裤，乌黑高马尾，正/侧/背三视图+服装拆解+5色卡',
+    promptEn: 'character card: sporty girl, light-grey cropped zip jacket with black sports bra and leggings, high ponytail, front/side/back views with outfit breakdown and 5-color palette',
+    colors: ['#17171c','#e8e8ea','#b8bcc4','#8a9a8a','#ffffff'], image: '/assets/card-sport-yoga.webp',
+    apply: patch(c => { c.persona='运动少女，瑜伽套装高马尾，自律阳光'; c.tags=['现代','运动','英气'];
+      c.body={gender:'女',age:'24岁青年',faceShape:'鹅蛋脸',eyes:'杏眼',skin:'自然白',height:'高挑',build:'健美',feature:'下颌线分明',temperament:'阳光'};
+      c.costume={outfit:'运动套装',material:'机能面料',color:'玄黑',era:'现代'}; c.hair={style:'高马尾',color:'乌黑',length:'长发'};
+      c.makeup={style:'素颜',intensity:15,lip:'裸粉',brow:'自然眉'}; c.expression={base:'微笑',intensity:45};
+      c.voice={timbre:'清亮少女音',pitch:1.02,rate:1.05,accent:'标准普通话',emotion:'兴奋'};
+      c.action={posture:'挺拔站姿',gesture:'手势丰富',signature:'握拳蓄势'};
+      c.personaLayer={personality:'活泼开朗',speech:'直爽利落',catchphrase:'动起来，别躺平。',background:'健身教练兼马拉松跑者，清晨五点准时开练。'};
+      c.imageUrl=undefined; c.accessory='腕表'; c.style='写实摄影'; }) },
+];
+const BATCH5_HOME: CostumeTuple[] = [
+  ['costume-home-pink-satin','藕粉缎面睡衣套装','/assets/costume-home-pink-satin-pajama.webp','内衣睡衣','睡衣居家','缎面','藕粉','现代','pink satin pajama set'],
+  ['costume-home-floral-nightdress','月白碎花长睡裙','/assets/costume-home-floral-nightdress.webp','内衣睡衣','睡衣居家','棉麻','月白','现代','white floral long nightdress'],
+  ['costume-home-oat-knit','燕麦针织家居套装','/assets/costume-home-oat-knit-set.webp','内衣睡衣','睡衣居家','针织','奶白','现代','oat knit lounge set'],
+  ['costume-home-lavender-robe','雾紫睡袍家居套装','/assets/costume-home-lavender-robe.webp','内衣睡衣','睡衣居家','棉麻','雾紫','现代','lavender robe lounge set'],
+  ['costume-home-tee-stripe','白T灰条纹家居裤','/assets/costume-home-tee-stripe-pants.webp','内衣睡衣','睡衣居家','棉麻','月白','现代','white tee with grey striped lounge pants'],
+  ['costume-home-pink-fleece','藕粉摇粒绒家居套装','/assets/costume-home-pink-fleece-set.webp','内衣睡衣','睡衣居家','针织','藕粉','现代','pink fleece lounge set'],
+  ['costume-home-linen','奶白亚麻家居套装','/assets/costume-home-linen-set.webp','内衣睡衣','睡衣居家','棉麻','奶白','现代','cream linen lounge set'],
+  ['costume-home-burgundy-robe','酒红丝绒睡袍长裙','/assets/costume-home-burgundy-velvet-robe.webp','内衣睡衣','睡衣居家','缎面','酒红','现代','burgundy velvet robe dress'],
+];
+const batch5Assets: Asset[] = [
+  ...BATCH5_CARDS,
+  ...BATCH5_HOME.map(([id,name,image,cat,outfit,material,color,era,en]): Asset => ({
+    id, category:'服装', name, image, taxonomyCategory:cat, subcategory:'家居服', season:cat, nsfw:false,
+    tags:['服装',cat,'家居服',outfit,material,color,'真实素材'],
+    promptZh:`服装：${name}，${material}材质，家居日常整套展示、面料垂感真实`,
+    promptEn:`outfit: ${en}, homewear full set, realistic fabric drape`,
+    colors:['#e8e4da','#c9a45c','#7a7f8a'],
+    apply: patch(c => { c.costume={outfit,material,color,era}; }),
+  })),
+];
+
+/* ================= 追加四表：坐姿/表情/泳装度假/脸型 + 扩容二期 ================= */
+const BATCH6_POSES: PoseTuple[] = [
+  ['pose-sit-chair','椅上端坐白模','/assets/pose-sit-chair.webp','坐姿','全身单人·标准','斜前','posture','端庄坐姿'],
+  ['pose-sit-crosslegged','盘腿打坐白模','/assets/pose-sit-crosslegged.webp','坐姿','全身单人·标准','正面','posture','盘腿打坐'],
+  ['pose-sit-side','侧坐撑地白模','/assets/pose-sit-side.webp','坐姿','全身单人·标准','斜前','posture','慵懒倚靠'],
+  ['pose-kneel-seiza','正跪坐白模','/assets/pose-kneel-seiza.webp','跪姿','全身单人·标准','正面','posture','跪坐行礼'],
+  ['pose-crouch-low','低蹲垂手白模','/assets/pose-crouch-low.webp','蹲姿','全身单人·标准','斜前','posture','端庄坐姿'],
+  ['pose-lie-side','侧卧枕臂白模','/assets/pose-lie-side.webp','侧卧','全身单人·标准','侧面','posture','沙发瘫坐'],
+  ['pose-sit-lean','斜倚撑地坐白模','/assets/pose-sit-lean.webp','倚靠','全身单人·标准','斜前','posture','慵懒倚靠'],
+  ['pose-sit-hug-knees','抱膝而坐白模','/assets/pose-sit-hug-knees.webp','坐姿','全身单人·标准','正面','posture','抱臂而立'],
+];
+type ExprTuple = [string,string,string,string,number,string];
+const BATCH6_EXPRS: ExprTuple[] = [
+  ['expr-soft-smile','含笑表情','/assets/expr-soft-smile.webp','微笑',45,'soft gentle smile'],
+  ['expr-laugh','大笑表情','/assets/expr-laugh.webp','大笑',85,'big joyful laugh'],
+  ['expr-pout-sad','委屈噘嘴表情','/assets/expr-pout-sad.webp','悲伤',60,'pouting sad expression'],
+  ['expr-crying','落泪哭泣表情','/assets/expr-crying.webp','悲伤',90,'crying with tears'],
+  ['expr-angry','愤怒瞪视表情','/assets/expr-angry.webp','愤怒',80,'angry glare'],
+  ['expr-shocked','惊讶张口表情','/assets/expr-shocked.webp','惊讶',85,'shocked open-mouth expression'],
+  ['expr-shy','害羞托腮表情','/assets/expr-shy.webp','害羞',55,'shy blushing expression'],
+  ['expr-bittersweet','苦笑表情','/assets/expr-bittersweet.webp','苦笑',50,'bittersweet smile'],
+];
+const BATCH6_RESORT: CostumeTuple[] = [
+  ['costume-resort-swimsuit','宝蓝连体泳装白纱罩衫','/assets/costume-resort-swimsuit-cover.webp','泳装度假','泳装','机能面料','宝蓝','现代','blue one-piece swimsuit with white cover-up'],
+  ['costume-resort-floral-maxi','天青碎花度假长裙','/assets/costume-resort-floral-maxi.webp','泳装度假','连衣裙','雪纺','天青','现代','blue floral resort maxi dress'],
+  ['costume-resort-leaf-linen','月白叶纹亚麻度假套装','/assets/costume-resort-leaf-linen.webp','泳装度假','牛仔套装','棉麻','月白','现代','white leaf-print linen resort set'],
+  ['costume-resort-white-eyelet','月白镂空刺绣度假长裙','/assets/costume-resort-white-eyelet.webp','泳装度假','连衣裙','棉麻','月白','现代','white eyelet resort dress with straw hat'],
+  ['costume-resort-tropical','热带印花扭结长裙','/assets/costume-resort-tropical-wrap.webp','泳装度假','连衣裙','雪纺','墨绿','现代','tropical print twist maxi dress'],
+  ['costume-resort-crochet','月白钩针度假阔腿套装','/assets/costume-resort-crochet-white.webp','泳装度假','牛仔套装','针织','月白','现代','white crochet resort wide-leg set'],
+  ['costume-resort-sailor','藏青条纹海军领连衣裙','/assets/costume-resort-sailor-stripe.webp','泳装度假','连衣裙','棉麻','藏青','现代','navy striped sailor-collar dress'],
+  ['costume-resort-blush','藕粉雪纺度假长裙','/assets/costume-resort-blush-chiffon.webp','泳装度假','连衣裙','雪纺','藕粉','现代','blush chiffon resort maxi dress'],
+];
+type FaceTuple = [string,string,string,string,string];
+const BATCH6_FACES: FaceTuple[] = [
+  ['face-oval','鹅蛋脸正脸参考','/assets/face-oval.webp','鹅蛋脸','oval face'],
+  ['face-round','圆脸正脸参考','/assets/face-round.webp','圆脸','round face'],
+  ['face-square','方脸正脸参考','/assets/face-square.webp','方脸','square face'],
+  ['face-long','长脸正脸参考','/assets/face-long.webp','长脸','long face'],
+  ['face-diamond','菱形脸正脸参考','/assets/face-diamond.webp','菱形脸','diamond face'],
+  ['face-heart','心形脸正脸参考','/assets/face-heart.webp','心形脸','heart-shaped face'],
+  ['face-pear','梨形脸正脸参考','/assets/face-pear.webp','梨形脸','pear-shaped face'],
+  ['face-almond','瓜子脸正脸参考','/assets/face-almond.webp','瓜子脸','almond pointed-chin face'],
+];
+const batch6Assets: Asset[] = [
+  ...BATCH6_POSES.map(([id,name,image,cat,system,angle,field,value],i): Asset => ({
+    id, category:'姿势动作', name, image, taxonomyCategory:cat, subcategory:cat, system, angle,
+    poseNo:`B6-${String(i+1).padStart(2,'0')}`, groupId:`pose-${cat}`,
+    depthImage:image.replace('.webp','-depth.webp'),
+    tags:['姿势动作',cat,system,angle,'白模','深度图','真实素材'],
+    promptZh:`姿势动作：${name}，${system}，${angle}视角，素体白模参考，肢体比例自然、重心稳定`,
+    promptEn:`pose reference: ${name}, featureless white mannequin, ${angle} view`,
+    colors:['#e8e8ea','#b8bcc4','#23232a'],
+    apply: patch(c => { c.action[field]=value; }),
+  })),
+  ...BATCH6_EXPRS.map(([id,name,image,base,intensity,en]): Asset => ({
+    id, category:'表情', name, image, tags:['表情',base,'真实素材'],
+    promptZh:`表情：${name}，强度${intensity}%，五官肌肉走向真实、眼神到位`,
+    promptEn:`expression: ${en}, intensity ${intensity}%, realistic facial muscles`,
+    colors:['#e88a7a','#f0d2b8','#b01e28'],
+    apply: patch(c => { c.expression={base,intensity}; }),
+  })),
+  ...BATCH6_RESORT.map(([id,name,image,cat,outfit,material,color,era,en]): Asset => ({
+    id, category:'服装', name, image, taxonomyCategory:cat, subcategory:cat, season:cat,
+    tags:['服装',cat,outfit,material,color,'真实素材'],
+    promptZh:`服装：${name}，${material}材质，度假整套展示、面料垂感真实`,
+    promptEn:`outfit: ${en}, resort full set, realistic fabric drape`,
+    colors:['#e8e4da','#7fb3c8','#c9a45c'],
+    apply: patch(c => { c.costume={outfit,material,color,era}; }),
+  })),
+  ...BATCH6_FACES.map(([id,name,image,faceShape,en]): Asset => ({
+    id, category:'本体脸型', name, image, tags:['本体','脸型',faceShape,'真实素材'],
+    promptZh:`脸型：${faceShape}，正脸参考，轮廓清晰、比例协调、素颜真实皮肤`,
+    promptEn:`face shape reference: ${en}, front view, clean contour, bare realistic skin`,
+    colors:['#f0d2b8','#c9a45c','#e88a7a'],
+    apply: patch(c => { c.body.faceShape=faceShape; }),
+  })),
+];
+
+/* 扩容二期：组合条目继续扩（结构化，无图标注色卡示意） */
+function expansion2Assets(): Asset[] {
+  const out: Asset[] = [];
+  const cats = LIBRARIES[0].categories;
+  const outfits: [string,string,string][] = [
+    ['连衣裙','雪纺','现代'],['西装套装','羊毛','现代'],['汉服','雪纺','古代'],['旗袍','丝绸','民国'],
+    ['卫衣街头','棉麻','现代'],['晚礼服','缎面','现代'],['运动套装','机能面料','现代'],['校服','棉麻','现代'],
+    ['毛衣休闲','针织','现代'],['风衣','棉麻','现代'],['襦裙','刺绣锦缎','古代'],['机能服','机能面料','近未来'],
+  ];
+  const colors = COSTUME_COLORS.map(([n]) => n);
+  const temps = TEMPERAMENTS.map(([n]) => n);
+  cats.forEach((cat, ci) => {
+    for (let i = 0; i < 10; i++) {
+      const [outfit, material, era] = outfits[(ci * 3 + i) % outfits.length];
+      const color = colors[(ci * 5 + i * 3) % colors.length];
+      const temp = temps[(ci + i * 2) % temps.length];
+      const name = `${cat}参考${String(i+1).padStart(2,'0')} · ${color}${outfit}`;
+      out.push({ id:`exp2-card-${ci}-${i}`, category:'角色卡', name,
+        tags:['角色卡',cat,outfit,color,temp], taxonomyCategory:cat, subcategory:cat,
+        style:'写实摄影', gender:'女', outfitSummary:`${temp}气质，${color}${material}${outfit}`,
+        breakdown:'三视图 + 隐形人台服装拆解 + 材质特写 + 5色卡',
+        promptZh:`角色卡：${cat}造型，${temp}气质，${color}${material}${outfit}，正/侧/背三视图+服装拆解+5色卡`,
+        promptEn:`character card: ${cat} look, ${color} ${outfit}, front/side/back views with outfit breakdown`,
+        colors:['#e8e4da','#c9a45c','#23232a','#b51f2d','#7fb3c8'],
+        apply: patch(c => { c.persona=`${cat}造型，${temp}气质，${color}${outfit}`; c.tags=[cat,temp,era];
+          c.body.temperament=temp; c.costume={outfit,material,color,era};
+          c.makeup={style:'清透日常',intensity:40,lip:'蜜桃',brow:'自然眉'};
+          c.voice={timbre:'温柔治愈音',pitch:0.98,rate:0.95,accent:'标准普通话',emotion:'平静'}; c.imageUrl=undefined; }) });
+    }
+  });
+  const seasons = ['春季','夏季','秋季','冬季','派对礼服','中国历代','泳装度假','内衣睡衣','性感穿搭'];
+  seasons.forEach((cat, ci) => {
+    for (let i = 0; i < 14; i++) {
+      const [outfit, material, era] = outfits[(ci * 2 + i) % outfits.length];
+      const color = colors[(ci * 7 + i * 4) % colors.length];
+      out.push({ id:`exp2-costume-${ci}-${i}`, category:'服装',
+        name:`${cat} · ${color}${material}${outfit}款${i+1}`,
+        tags:['服装',cat,outfit,material,color], taxonomyCategory:cat, subcategory:cat, season:cat,
+        promptZh:`服装：${cat}，${color}${material}${outfit}，整套展示、面料纹理真实`,
+        promptEn:`outfit: ${cat}, ${color} ${material} ${outfit}, full set`,
+        colors:['#e8e4da','#c9a45c','#7a7f8a'],
+        apply: patch(c => { c.costume={outfit,material,color,era: cat==='中国历代'?'古代':era}; }) });
+    }
+  });
+  LIBRARIES[1].categories.forEach((cat, ci) => {
+    POSE_ANGLES.forEach((angle, ai) => {
+      const [field, value] = POSE_APPLY[cat] || ['posture','挺拔站姿'];
+      out.push({ id:`exp2-pose-${ci}-${ai}`, category:'姿势动作',
+        name:`${cat}姿势 · ${angle}视角`, tags:['姿势动作',cat,angle,'白模'],
+        taxonomyCategory:cat, subcategory:cat, system: ai===4?'上半身单人':'全身单人·标准',
+        poseNo:`E2-${ci}-${ai}`, groupId:`pose-${cat}`, angle,
+        promptZh:`姿势动作：${cat}，${angle}视角，素体白模参考，肢体比例自然`,
+        promptEn:`pose reference: ${cat}, ${angle} view, featureless white mannequin`,
+        colors:['#e8e8ea','#b8bcc4','#23232a'],
+        apply: patch(c => { c.action[field]=value; }) });
+    });
+  });
+  Object.entries(HAIRSTYLE_CATALOG).forEach(([len, styles], li) => {
+    styles.forEach((style, si) => {
+      ['乌黑','深棕'].forEach((color, ki) => {
+        out.push({ id:`exp2-portrait-${li}-${si}-${ki}`, category:'发型',
+          name:`${color}${style}${ki?'造型氛围':'正脸参考'}`,
+          tags:['人像',len,style,color], taxonomyCategory: ki?'造型氛围':'正脸参考',
+          subcategory:len, section: ki?'造型氛围':'正脸参考', hairLength:len, hairstyle:style,
+          featured:(si+ki)%5===0, popular:(si+ki)%4===0,
+          promptZh:`人像发型：${color}${style}，${len}，发丝根根分明、光泽自然`,
+          promptEn:`portrait hairstyle reference: ${color} ${style}, ${len}`,
+          colors:['#1a1512','#c9a45c','#f0d2b8'],
+          apply: patch(c => { c.hair={style: parseHair(style).style, color, length: len==='中长发'?'中长':len}; }) });
+      });
+    });
+  });
+  return out;
+}
+
 /* ================= 扩容集成：docs/expansion 四库 964 条 =================
    结构化条目无图，明确标注色卡示意；apply 按字段推导写入角色参数。 */
 interface ExpansionItem {
@@ -1259,6 +1476,9 @@ export const SEED_ASSETS: Asset[] = (() => {
   ...BATCH2_ASSETS,
   ...batch3Assets,
   ...batch4Assets,
+  ...batch5Assets,
+  ...batch6Assets,
+  ...expansion2Assets(),
   ...cardAssets,
   ...bodyAssets,
   ...hairAssets,

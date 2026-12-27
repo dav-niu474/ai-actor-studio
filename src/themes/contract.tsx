@@ -62,6 +62,7 @@ export interface ThemeProps {
   prompts: { image: string; video: string; voice: string };
   triRef: RefObject<HTMLDivElement | null>;
   notify: (s: string) => void;
+  openAssetDetail: (a: Asset) => void;
 }
 
 export const STYLES = ['写实摄影','电影胶片','日系动漫','国风水墨','3D渲染','油画','赛博霓虹','复古港风','韩系清新','暗黑哥特','水彩','像素'];

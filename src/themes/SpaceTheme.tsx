@@ -500,10 +500,10 @@ export function SpaceTheme(props: ThemeProps | { p: ThemeProps }) {
           {dockItems.map(item => (
             <button
               key={item.id} type="button" className="sp-dock-item"
-              title={`${item.label}（点击应用，或拖到人物身上）`}
+              title={`${item.label}（点击看详情，拖到人物身上应用）`}
               draggable
               onDragStart={e => onDockDragStart(e, item)}
-              onClick={() => applyDock(item)}
+              onClick={() => item.kind === 'asset' ? p.openAssetDetail(item.asset) : applyDock(item)}
             >
               <img src={item.img} alt={item.label} loading="lazy" draggable={false} />
               <span>{item.label}</span>

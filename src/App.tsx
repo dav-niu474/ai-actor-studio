@@ -83,8 +83,21 @@ export default function App() {
   const [stylePreset, setStylePreset] = useState(STYLE_PRESETS_12[1]);
   const [assetQ, setAssetQ] = useState('');
   const [assetLimit, setAssetLimit] = useState(120);
-  useEffect(() => { setAssetLimit(120); }, [assetQ, libKey, taxCat, safeMode]);
+  useEffect(() => { setAssetLimit(120); }, [assetQ, libKey, taxCat]); // 安全模式切换保持分页
   const [showExport, setShowExport] = useState(false);
+  const [detail, setDetail] = useState<{ list: Asset[]; index: number } | null>(null);
+  const detailScroll = useRef(0);
+  const [poseDepth, setPoseDepth] = useState(false);
+  function openDetail(list: Asset[], asset: Asset) {
+    const index = list.findIndex(a => a.id === asset.id);
+    detailScroll.current = window.scrollY;
+    setPoseDepth(false);
+    setDetail({ list, index: index >= 0 ? index : 0 });
+  }
+  function closeDetail() {
+    setDetail(null);
+    requestAnimationFrame(() => window.scrollTo({ top: detailScroll.current }));
+  }
   const [angle, setAngle] = useState(0);
   const [autoRotate, setAutoRotate] = useState(false);
   const [light, setLight] = useState<'warm'|'cool'|'neon'|'dark'>('warm');
@@ -98,6 +111,16 @@ export default function App() {
   useEffect(() => { localStorage.setItem(LS_S, JSON.stringify(settings)); }, [settings]);
   useEffect(() => { localStorage.setItem(LS_A, JSON.stringify(myAssets)); }, [myAssets]);
   useEffect(() => { window.scrollTo({top:0}); setShowExport(false); }, [view]);
+  useEffect(() => {
+    if (!detail) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeDetail();
+      if (e.key === 'ArrowLeft') { setPoseDepth(false); setDetail(d => d && d.index > 0 ? { ...d, index: d.index - 1 } : d); }
+      if (e.key === 'ArrowRight') { setPoseDepth(false); setDetail(d => d && d.index < d.list.length - 1 ? { ...d, index: d.index + 1 } : d); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [detail]);
 
   // 舞台自动旋转 + 惯性
   useEffect(() => {
@@ -149,7 +172,24 @@ export default function App() {
     setChars(cs => cs.map(c => {
       if (c.id !== current.id) return c;
       const next = a.apply(c);
-      if (a.category === '角色卡') next.name = a.name.replace(/^我的资产 · /, '').split(' · ')[0];
+      next.id = c.id; next.name = c.name; // 所有角色卡应用一律不改名
+      next.tags = [...new Set(next.tags)];
+      if (a.category === '角色卡') {
+        // 补齐唇形等缺失字段，完整度 100
+        const fill = (obj: Record<string, unknown>, defaults: Record<string, string>) => {
+          for (const [k, v] of Object.entries(defaults))
+            if (!obj[k] || obj[k] === '无') obj[k] = v;
+        };
+        fill(next.body as unknown as Record<string, unknown>, { gender:'女', age:'25岁青年', faceShape:'鹅蛋脸', eyes:'杏眼', skin:'自然白', height:'标准', build:'纤细', feature:'眼下泪痣', temperament:'温柔' });
+        fill(next.hair as unknown as Record<string, unknown>, { style:'长直发', color:'乌黑', length:'长发' });
+        fill(next.makeup as unknown as Record<string, unknown>, { style:'清透日常', lip:'裸粉', brow:'自然眉' });
+        fill(next.costume as unknown as Record<string, unknown>, { outfit:'连衣裙', material:'雪纺', color:'月白', era:'现代' });
+        fill(next.expression as unknown as Record<string, unknown>, { base:'中性' });
+        fill(next.voice as unknown as Record<string, unknown>, { timbre:'温柔治愈音', accent:'标准普通话', emotion:'平静' });
+        fill(next.action as unknown as Record<string, unknown>, { posture:'挺拔站姿', gesture:'手势克制', signature:'回眸' });
+        fill(next.personaLayer as unknown as Record<string, unknown>, { personality:'沉稳内敛', speech:'轻声细语', catchphrase:'好戏，才刚开始。', background: next.persona || '待补充背景故事' });
+        if (!next.persona) next.persona = a.promptZh;
+      }
       return { ...next, updatedAt: Date.now(), version: c.version + 1 };
     }));
     setNotice(`已应用参考：${a.name}`);
@@ -402,6 +442,7 @@ export default function App() {
           angle, setAngle: fn => setAngle(fn), autoRotate, setAutoRotate,
           light, setLight, stageView, flip, squash, stageImg, norm,
           checks, prompts, triRef, notify: setNotice,
+          openAssetDetail: (a: Asset) => openDetail(allAssets.filter(x => x.image), a),
         };
         return <SpaceTheme {...p}/>;
       })()}
@@ -471,10 +512,10 @@ export default function App() {
           <section className="asset-grid">
             {filteredAssets.slice(0, assetLimit).map(a => (
               <article key={a.id} className="asset">
-                <div className="asset-thumb" role="button" tabIndex={0} title={`点击选中应用：${a.name}`}
+                <div className="asset-thumb" role="button" tabIndex={0} title={`点击查看详情：${a.name}`}
                   style={{background:`linear-gradient(150deg, ${a.colors[0]||'#888'} 0%, ${a.colors[1]||'#333'} 78%)`, cursor:'pointer'}}
-                  onClick={()=>{applyAsset(a); setView('workbench');}}
-                  onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();applyAsset(a);setView('workbench');}}}>
+                  onClick={()=>openDetail(filteredAssets, a)}
+                  onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDetail(filteredAssets, a);}}}>
                   {a.image
                     ? <><img className={`asset-img${a.category==='表情'||a.category==='妆容'?' face':''}`} src={a.image} alt={a.name} loading="lazy"/><span className="real-badge">真实素材</span></>
                     : <><span className="thumb-glyph">{(a.libraryLabel||a.category).slice(0,2)}</span>
@@ -538,6 +579,67 @@ export default function App() {
           <p className="hint">角色与资产保存在本地浏览器（localStorage），刷新不丢；换设备不互通。</p>
         </main>
       )}
+
+{detail && (() => {
+        const a = detail.list[detail.index];
+        if (!a) return null;
+        const fields: [string, string | undefined][] = [
+          ['所属库', a.libraryLabel || a.category], ['分类', a.taxonomyCategory || a.category],
+          ['子分类', a.subcategory], ['画风', a.style], ['性别', a.gender],
+          ['穿搭摘要', a.outfitSummary], ['拆解版式', a.breakdown],
+          ['姿势体系', a.system], ['姿势编号', a.poseNo], ['视角/角度', a.angle], ['组编号', a.groupId],
+          ['季节/分类', a.season], ['单品', a.items?.join('、')], ['颜色', a.colorNames?.join('、')], ['材质', a.materials?.join('、')],
+          ['分区', a.section], ['发长', a.hairLength], ['发型', a.hairstyle],
+          ['精选/热门', [a.featured && '精选', a.popular && '热门'].filter(Boolean).join('、') || undefined],
+          ['来源', a.source === 'self-generated' ? 'AI 自生成' : a.source],
+        ];
+        const copy = (text: string, label: string) =>
+          navigator.clipboard?.writeText(text).then(() => setNotice(`已复制${label}提示词`)).catch(() => setNotice('复制失败，请手动选中'));
+        const img = a.library === 'pose' && poseDepth && a.depthImage ? a.depthImage : a.image;
+        return (
+        <div className="modal detail-modal" onClick={closeDetail} role="dialog" aria-label={`素材详情：${a.name}`}>
+          <div className="modal-box detail-box" onClick={e=>e.stopPropagation()}>
+            <button className="detail-close" aria-label="关闭详情" onClick={closeDetail}>×</button>
+            <div className="detail-media" style={{background:`linear-gradient(150deg, ${a.colors[0]||'#888'}, ${a.colors[1]||'#333'})`}}>
+              {img
+                ? <img src={img} alt={a.name}/>
+                : <div className="detail-swatches">{(a.palette || a.colors).map((col,i)=><i key={i} style={{background:col}}/>) }
+                    <span>色卡示意（暂无真实图）</span></div>}
+              {a.image && <span className="real-badge">{a.library==='pose' && poseDepth ? '深度图' : '真实素材'}</span>}
+            </div>
+            <div className="detail-info">
+              <span className="badge">{a.mine?'我的资产':`${a.libraryLabel||a.category} · ${a.taxonomyCategory||a.category}`}{a.image?' · 真实图':' · 色卡示意'}</span>
+              <h3>{a.name}</h3>
+              <div className="tags">{[...new Set(a.tags)].map(t=><span key={t}>{t}</span>)}</div>
+              <div className="detail-palette" aria-label="色卡">
+                {(a.palette || a.colors).map((col,i)=><span key={i}><i style={{background:col}}/>{col}</span>)}
+              </div>
+              <dl className="detail-fields">
+                {fields.filter(([,v])=>v).map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+              </dl>
+              <div className="detail-prompt"><strong>中文提示词</strong><p>{a.promptZh}</p>
+                <button onClick={()=>copy(a.promptZh,'中文')}>复制中文</button></div>
+              <div className="detail-prompt"><strong>英文提示词</strong><p>{a.promptEn}</p>
+                <button onClick={()=>copy(a.promptEn,'英文')}>复制英文</button></div>
+              {a.library==='pose' && a.depthImage && (
+                <div className="cta-row">
+                  <button className={!poseDepth?'primary':''} onClick={()=>setPoseDepth(false)}>白模</button>
+                  <button className={poseDepth?'primary':''} onClick={()=>setPoseDepth(true)}>深度图</button>
+                </div>)}
+              <div className="cta-row detail-actions">
+                <button disabled={detail.index<=0} onClick={()=>{setPoseDepth(false);setDetail(d=>d&&{...d,index:d.index-1});}}>← 上一条</button>
+                <span>{detail.index+1} / {detail.list.length}</span>
+                <button disabled={detail.index>=detail.list.length-1} onClick={()=>{setPoseDepth(false);setDetail(d=>d&&{...d,index:d.index+1});}}>下一条 →</button>
+              </div>
+              <div className="cta-row">
+                <button className="primary" onClick={()=>{applyAsset(a); closeDetail(); setView('workbench');}}>应用到角色「{current.name}」</button>
+                <button onClick={()=>addToRecipe(a)}>加入配方</button>
+                <button onClick={closeDetail}>返回列表</button>
+              </div>
+            </div>
+          </div>
+        </div>);
+      })()}
 
       {showExport && (
         <div className="modal" onClick={()=>setShowExport(false)}>
