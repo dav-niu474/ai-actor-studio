@@ -15,7 +15,7 @@ export function parsePersonaLocal(input: string): Character {
   const c = clone(base);
   c.id = uid(); c.example = false; c.lockedBody = false; c.version = 1;
   c.createdAt = Date.now(); c.updatedAt = Date.now(); c.imageUrl = undefined;
-  c.persona = s;
+  c.persona = s; c.style = c.style || '写实摄影'; c.accessory = c.accessory || '无';
 
   const male = /男|他|总裁|王爷|将军|少年|大叔|先生|侠客|公子/.test(s) && !/女/.test(s);
   const female = /女|她|少女|御姐|公主|小姐|歌女|特工/.test(s);
@@ -124,7 +124,8 @@ export function compilePrompts(c: Character) {
     `身穿${c.costume.color}${c.costume.material}${c.costume.outfit}，${c.costume.era}风格`,
     `${c.expression.base}表情强度${c.expression.intensity}%`,
     `${c.action.posture}，${c.action.signature}`,
-    '角色设定图，头像特写+正侧背三视图，纯色背景，影视级打光，高清细节',
+    `${c.accessory && c.accessory!=='无' ? '配饰：'+c.accessory+'，' : ''}画风：${c.style||'写实摄影'}`,
+    '人物三视图设定图，正面/侧面/背面全身，纯色背景，影视级打光，高清细节',
   ].join('；');
   const video = `${c.name}（${c.body.temperament}，${c.hair.color}${c.hair.style}，${c.costume.color}${c.costume.outfit}）${c.action.posture}，${c.action.gesture}，${c.expression.base}表情，标志动作：${c.action.signature}。性格${c.personaLayer.personality}，说话${c.personaLayer.speech}。保持同一张脸、同一发型服装，电影感镜头。`;
   const voice = `音色：${c.voice.timbre}；音调 ${c.voice.pitch}；语速 ${c.voice.rate}；口音：${c.voice.accent}；情绪：${c.voice.emotion}；口头禅：「${c.personaLayer.catchphrase}」`;

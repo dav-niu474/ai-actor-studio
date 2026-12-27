@@ -2,6 +2,7 @@ export interface Character {
   id: string; name: string; persona: string; tags: string[];
   example?: boolean; lockedBody: boolean; version: number;
   createdAt: number; updatedAt: number; imageUrl?: string;
+  style?: string; accessory?: string;
   body: { gender: string; age: string; faceShape: string; eyes: string; skin: string; height: string; build: string; feature: string; temperament: string };
   hair: { style: string; color: string; length: string };
   makeup: { style: string; intensity: number; lip: string; brow: string };
