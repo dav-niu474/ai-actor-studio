@@ -861,6 +861,78 @@ const batch2PortraitAssets: Asset[] = BATCH2_PORTRAITS.map(([id,name,image,hairL
 }));
 const BATCH2_ASSETS: Asset[] = [...batch2CostumeAssets, ...batch2PoseAssets, ...batch2PortraitAssets];
 
+/* 追加批：秋季/冬季服装、中发人像、动态姿势（名称与图严格对应） */
+const BATCH3_COSTUMES: CostumeTuple[] = [
+  ['costume-autumn-camel-coat','秋季驼色长大衣套装','/assets/costume-autumn-camel-coat.webp','秋季','风衣','羊毛','驼色','现代','camel long wool coat outfit'],
+  ['costume-autumn-plaid','秋季格纹西装百褶裙套装','/assets/costume-autumn-plaid-skirt-suit.webp','秋季','职业套裙','粗花呢','酒红','现代','plaid blazer and pleated skirt suit'],
+  ['costume-autumn-cable-knit','秋季米色麻花毛衣牛仔裤','/assets/costume-autumn-cable-knit-jeans.webp','秋季','毛衣休闲','针织','奶白','现代','cream cable-knit sweater with jeans'],
+  ['costume-autumn-leather','秋季黑色皮夹克套装','/assets/costume-autumn-leather-jacket.webp','秋季','皮夹克','皮革','玄黑','现代','black leather biker jacket outfit'],
+  ['costume-autumn-wine-dress','秋季酒红裹身长裙','/assets/costume-autumn-wine-wrap-dress.webp','秋季','连衣裙','针织','酒红','现代','wine-red wrap maxi dress'],
+  ['costume-autumn-tweed','秋季粗花呢西装套装','/assets/costume-autumn-tweed-suit.webp','秋季','西装套装','粗花呢','驼色','现代','brown tweed suit set'],
+  ['costume-autumn-scarf','秋季格纹围巾开衫套装','/assets/costume-autumn-cardigan-scarf.webp','秋季','毛衣休闲','针织','驼色','现代','plaid scarf with cardigan outfit'],
+  ['costume-autumn-leather-skirt','秋季针织上衣皮百褶裙长靴','/assets/costume-autumn-knit-leather-skirt.webp','秋季','毛衣休闲','皮革','驼色','现代','knit sweater with brown leather pleated skirt and boots'],
+  ['costume-winter-puffer','冬季白色连帽羽绒服套装','/assets/costume-winter-white-puffer.webp','冬季','羽绒服','羽绒面料','月白','现代','white hooded puffer jacket set'],
+  ['costume-winter-black-coat','冬季黑色系带羊毛大衣','/assets/costume-winter-black-wool-coat.webp','冬季','风衣','羊毛','玄黑','现代','black belted wool coat'],
+  ['costume-winter-parka','冬季毛领派克大衣','/assets/costume-winter-fur-parka.webp','冬季','羽绒服','棉麻','驼色','现代','fur-hood parka coat'],
+  ['costume-winter-red-knit','冬季正红针织套装长靴','/assets/costume-winter-red-knit-set.webp','冬季','毛衣休闲','针织','正红','现代','red knit sweater and skirt set with boots'],
+  ['costume-winter-ski','冬季红白蓝滑雪服','/assets/costume-winter-ski-suit.webp','冬季','运动套装','机能面料','正红','现代','red white blue ski suit'],
+  ['costume-winter-camel-scarf','冬季驼色大衣格纹围巾','/assets/costume-winter-camel-coat-scarf.webp','冬季','风衣','羊毛','驼色','现代','camel coat with plaid scarf'],
+  ['costume-winter-vest','冬季黑色长款羽绒马甲','/assets/costume-winter-black-puffer-vest.webp','冬季','羽绒服','羽绒面料','玄黑','现代','black long puffer vest outfit'],
+  ['costume-winter-cream-coat','冬季奶白系带长大衣','/assets/costume-winter-cream-wrap-coat.webp','冬季','风衣','羊毛','奶白','现代','cream belted wrap coat'],
+];
+const BATCH3_POSES: PoseTuple[] = [
+  ['pose-dynamic-kick','动态高抬腿踢击白模','/assets/pose-dynamic-high-kick.webp','武术','全身单人·标准','侧面','posture','跃起腾空'],
+  ['pose-dynamic-sword','动态持剑弓步白模','/assets/pose-dynamic-sword.webp','持械','全身单人·标准','斜前','signature','拔剑出鞘'],
+  ['pose-dynamic-stretch','动态坐地侧拉伸白模','/assets/pose-dynamic-stretch.webp','伸展','全身单人·标准','侧面','posture','盘腿打坐'],
+  ['pose-dynamic-crouch','动态蹲姿白模','/assets/pose-dynamic-crouch.webp','蹲姿','全身单人·标准','斜前','posture','端庄坐姿'],
+  ['pose-dynamic-lean','动态倚墙站姿白模','/assets/pose-dynamic-leaning-wall.webp','倚靠','全身单人·标准','斜前','posture','慵懒倚靠'],
+  ['pose-dynamic-dance','动态长裙旋转舞白模','/assets/pose-dynamic-skirt-dance.webp','舞蹈','全身单人·标准','斜前','posture','起舞旋转'],
+  ['pose-dynamic-archery','动态拉弓射箭白模','/assets/pose-dynamic-archery.webp','持械','全身单人·标准','正面','signature','拔剑出鞘'],
+  ['pose-dynamic-ballet','动态芭蕾抬腿白模','/assets/pose-dynamic-ballet.webp','舞蹈','全身单人·标准','侧面','posture','芭蕾踮脚'],
+];
+const BATCH3_PORTRAITS: PortraitTuple[] = [
+  ['portrait-mid-straight','乌黑中分锁骨直发','/assets/portrait-mid-straight.webp','中发','长直发','乌黑'],
+  ['portrait-mid-waves','乌黑锁骨大波浪中发','/assets/portrait-mid-waves.webp','中发','大波浪','乌黑'],
+  ['portrait-mid-low-pony','乌黑低马尾中发','/assets/portrait-mid-low-ponytail.webp','中发','低马尾','乌黑'],
+  ['portrait-mid-half-up','乌黑半扎发中发','/assets/portrait-mid-half-up.webp','中发','丸子头','乌黑'],
+  ['portrait-mid-curly','乌黑羊毛卷中发','/assets/portrait-mid-curly.webp','中发','羊毛卷','乌黑'],
+  ['portrait-mid-side-part','乌黑侧分内扣中发','/assets/portrait-mid-side-part.webp','中发','长直发','乌黑'],
+  ['portrait-mid-braid','乌黑侧麻花辫中发','/assets/portrait-mid-side-braid.webp','中发','编发','乌黑'],
+  ['portrait-mid-bangs','乌黑空气刘海中发','/assets/portrait-mid-bangs.webp','中发','空气刘海长发','乌黑'],
+];
+
+const batch3Assets: Asset[] = [
+  ...BATCH3_COSTUMES.map(([id,name,image,cat,outfit,material,color,era,en]): Asset => ({
+    id, category:'服装', name, image, taxonomyCategory:cat, subcategory:cat, season:cat,
+    tags:['服装',cat,outfit,material,color,'真实素材'],
+    promptZh:`服装：${name}，${material}材质，${era}风格，隐形人台整套展示、面料纹理真实`,
+    promptEn:`outfit: ${en}, invisible mannequin full set, realistic fabric texture`,
+    colors:['#e8e4da','#c9a45c','#7a7f8a'],
+    apply: patch(c => { c.costume={outfit,material,color,era}; }),
+  })),
+  ...BATCH3_POSES.map(([id,name,image,cat,system,angle,field,value],i): Asset => ({
+    id, category:'姿势动作', name, image, taxonomyCategory:cat, subcategory:cat, system, angle,
+    poseNo:`B3-${String(i+1).padStart(2,'0')}`, groupId:`pose-${cat}`,
+    depthImage:image.replace('.webp','-depth.webp'),
+    tags:['姿势动作',cat,system,angle,'白模','深度图','真实素材'],
+    promptZh:`姿势动作：${name}，${system}，${angle}视角，素体白模参考，肢体比例自然、重心稳定`,
+    promptEn:`pose reference: ${name}, featureless white mannequin, ${angle} view`,
+    colors:['#e8e8ea','#b8bcc4','#23232a'],
+    apply: patch(c => { c.action[field]=value; }),
+  })),
+  ...BATCH3_PORTRAITS.map(([id,name,image,hairLength,style,color],i): Asset => ({
+    id, category:'发型', name, image, taxonomyCategory:i%2?'造型氛围':'正脸参考',
+    subcategory:hairLength, section:i%2?'造型氛围':'正脸参考', hairLength, hairstyle:style,
+    featured:i%4===0, popular:i%3===0,
+    tags:['人像',hairLength,style,color,'真实素材'],
+    promptZh:`人像发型：${name}，${hairLength}，发丝根根分明、光泽自然，正脸参考`,
+    promptEn:`portrait hairstyle reference: ${name}, individual strands, natural shine`,
+    colors:['#1a1512','#c9a45c','#f0d2b8'],
+    apply: patch(c => { c.hair={style,color,length:'中长'}; }),
+  })),
+];
+
+
 const LIBRARY_OF: Record<AssetCategory, [string, string]> = {
   '角色卡': ['character','角色卡'], '姿势动作': ['pose','姿势'], '服装': ['costume','服装'],
   '发型': ['portrait','人像'], '妆容': ['makeup','妆容'], '表情': ['expression','表情'],
@@ -969,6 +1041,7 @@ export const SEED_ASSETS: Asset[] = (() => {
   const all = [
   ...NEW_CARD_ASSETS,
   ...BATCH2_ASSETS,
+  ...batch3Assets,
   ...cardAssets,
   ...bodyAssets,
   ...hairAssets,
