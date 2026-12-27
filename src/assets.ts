@@ -4,7 +4,7 @@ import { PRESETS } from './data';
 /**
  * 角匠 · 参考素材库种子资产
  * 分类法借鉴 ai-pose-gallery-zh 的资产组织思路（按本体/发型/妆容/服装/姿势/表情…分库），
- * 条目全部为自生成的结构化数据（中英提示词 + 色卡 + 一键 apply），不含任何外部图片。
+ * 精选条目带 AI 生成真实素材缩略图（public/assets/），其余为结构化色卡示意。
  * 生成方式：精选数据表 × 程序化合理组合（发色轮换、配色轮换、强度分档等），
  * apply 只写字符串/数值，不依赖 data.ts OPTIONS 是否已扩充对应选项。
  */
@@ -16,7 +16,7 @@ export type AssetCategory =
 export interface Asset {
   id: string; category: AssetCategory; name: string; tags: string[];
   promptZh: string; promptEn: string; colors: string[];
-  apply: (c: Character) => Character; mine?: boolean;
+  apply: (c: Character) => Character; mine?: boolean; image?: string;
 }
 
 export const ASSET_CATEGORIES: AssetCategory[] = [
@@ -623,6 +623,56 @@ const cardAssets: Asset[] = [
 
 /* ============================ 汇总导出 ============================ */
 
+/* 真实素材图（AI 生成自有素材，切自 4 张素材表，存 public/assets/）：
+   精选条目映射真实缩略图，其余条目保留色卡示意。 */
+const REAL_RULES: [AssetCategory, string[], string][] = [
+  ['发型', ['大波浪'], '/assets/hair-waves.webp'],
+  ['发型', ['高马尾'], '/assets/hair-ponytail.webp'],
+  ['发型', ['丸子头'], '/assets/hair-lowbun.webp'],
+  ['发型', ['手推波纹'], '/assets/hair-fingerwave.webp'],
+  ['发型', ['波波头', '短发'], '/assets/hair-bob.webp'],
+  ['发型', ['编发', '双马尾'], '/assets/hair-braids.webp'],
+  ['发型', ['银白'], '/assets/hair-silver.webp'],
+  ['发型', ['盘发'], '/assets/hair-updo.webp'],
+  ['服装', ['旗袍'], '/assets/costume-qipao.webp'],
+  ['服装', ['汉服', '襦裙', '宫装'], '/assets/costume-hanfu.webp'],
+  ['服装', ['西装套装', '职业套裙'], '/assets/costume-suit.webp'],
+  ['服装', ['机能服', '赛博装', '机甲战衣'], '/assets/costume-techwear.webp'],
+  ['服装', ['晚礼服'], '/assets/costume-gown.webp'],
+  ['服装', ['卫衣街头', '牛仔套装'], '/assets/costume-street.webp'],
+  ['服装', ['铠甲', '飞鱼服'], '/assets/costume-armor.webp'],
+  ['服装', ['连衣裙', '精灵长裙'], '/assets/costume-lolita.webp'],
+  ['表情', ['中性'], '/assets/face-neutral.webp'],
+  ['表情', ['微笑'], '/assets/face-smile.webp'],
+  ['表情', ['冷漠'], '/assets/face-cold.webp'],
+  ['表情', ['愤怒'], '/assets/face-anger.webp'],
+  ['表情', ['悲伤', '委屈'], '/assets/face-tears.webp'],
+  ['表情', ['惊讶', '恐惧'], '/assets/face-surprise.webp'],
+  ['妆容', ['烟熏'], '/assets/face-smoky.webp'],
+  ['妆容', ['复古红唇'], '/assets/face-redlip.webp'],
+  ['角色卡', ['汉服', '古装', '江湖', '仙侠'], '/assets/threeview-hanfu.webp'],
+];
+function realImage(a: Asset): string | undefined {
+  const hay = a.name + ' ' + a.tags.join(' ');
+  for (const [cat, keys, img] of REAL_RULES)
+    if (a.category === cat && keys.some(k => hay.includes(k))) return img;
+  return undefined;
+}
+/** 工作台/舞台参数选项的真实缩略图（layer -> field -> value -> 图片）。 */
+export const OPTION_THUMBS: Record<string, Record<string, Record<string, string>>> = {
+  hair: { style: { '大波浪':'/assets/hair-waves.webp','高马尾':'/assets/hair-ponytail.webp','丸子头':'/assets/hair-lowbun.webp',
+    '手推波纹':'/assets/hair-fingerwave.webp','波波头':'/assets/hair-bob.webp','短发':'/assets/hair-bob.webp',
+    '编发':'/assets/hair-braids.webp','双马尾':'/assets/hair-braids.webp','盘发':'/assets/hair-updo.webp' },
+    color: { '银白':'/assets/hair-silver.webp' } },
+  costume: { outfit: { '旗袍':'/assets/costume-qipao.webp','汉服':'/assets/costume-hanfu.webp','襦裙':'/assets/costume-hanfu.webp',
+    '西装套装':'/assets/costume-suit.webp','职业套裙':'/assets/costume-suit.webp','机能服':'/assets/costume-techwear.webp',
+    '赛博装':'/assets/costume-techwear.webp','晚礼服':'/assets/costume-gown.webp','卫衣街头':'/assets/costume-street.webp',
+    '铠甲':'/assets/costume-armor.webp','连衣裙':'/assets/costume-lolita.webp','精灵长裙':'/assets/costume-lolita.webp' } },
+  makeup: { style: { '烟熏':'/assets/face-smoky.webp','复古红唇':'/assets/face-redlip.webp' } },
+  expression: { base: { '中性':'/assets/face-neutral.webp','微笑':'/assets/face-smile.webp','冷漠':'/assets/face-cold.webp',
+    '愤怒':'/assets/face-anger.webp','悲伤':'/assets/face-tears.webp','惊讶':'/assets/face-surprise.webp' } },
+};
+
 export const SEED_ASSETS: Asset[] = [
   ...cardAssets,
   ...bodyAssets,
@@ -634,4 +684,4 @@ export const SEED_ASSETS: Asset[] = [
   ...voiceAssets,
   ...accessoryAssets,
   ...styleAssets,
-];
+].map(a => ({ ...a, image: realImage(a) }));

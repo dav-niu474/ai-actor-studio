@@ -95,4 +95,17 @@ export const PRESETS: Character[] = [
     action:{posture:'潇洒迈步',gesture:'手势丰富',signature:'抱拳行礼'},
     personaLayer:{personality:'热血正义',speech:'江湖气',catchphrase:'路见不平，拔剑相助！',background:'青城山下长大，师父临终托付她护送一封能掀翻武林的密信下山。'},
   },
+  {
+    id:'preset-4', name:'林清遥', persona:'仙侠宗门大师姐，清冷出尘，月白汉服', tags:['古装','仙侠','清冷'], example:true,
+    lockedBody:true, version:1, style:'写实摄影', accessory:'发簪', createdAt:now, updatedAt:now,
+    imageUrl:'/assets/threeview-hanfu.webp',
+    body:{gender:'女',age:'22岁青年',faceShape:'鹅蛋脸',eyes:'杏眼',skin:'冷白皮',height:'高挑',build:'纤细',feature:'无',temperament:'清冷'},
+    hair:{style:'盘发',color:'乌黑',length:'长发'},
+    makeup:{style:'古风妆',intensity:45,lip:'豆沙',brow:'弯月眉'},
+    costume:{outfit:'汉服',material:'雪纺',color:'月白',era:'古代'},
+    expression:{base:'中性',intensity:35},
+    voice:{timbre:'空灵仙气音',pitch:1.1,rate:0.9,accent:'标准普通话',emotion:'平静'},
+    action:{posture:'挺拔站姿',gesture:'手势克制',signature:'回眸'},
+    personaLayer:{personality:'沉稳内敛',speech:'文绉绉',catchphrase:'道心如水，不惹尘埃。',background:'青云宗大师姐，闭关十年出关，只为查清师门旧案。'},
+  },
 ];

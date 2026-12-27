@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Character, LayerKey, Settings } from './types';
 import { OPTIONS, FIELD_LABELS, PRESETS } from './data';
 import { parsePersonaLocal, completeness, qualityChecks, compilePrompts, uid } from './engine';
-import { SEED_ASSETS, ASSET_CATEGORIES, type Asset, type AssetCategory } from './assets';
+import { SEED_ASSETS, ASSET_CATEGORIES, OPTION_THUMBS, type Asset, type AssetCategory } from './assets';
 import Figure, { type FigureView } from './Figure';
 
 type View = 'workbench' | 'stage' | 'library' | 'assets' | 'settings';
@@ -67,7 +67,7 @@ export default function App() {
   useEffect(() => { localStorage.setItem(LS_C, JSON.stringify(chars)); }, [chars]);
   useEffect(() => { localStorage.setItem(LS_S, JSON.stringify(settings)); }, [settings]);
   useEffect(() => { localStorage.setItem(LS_A, JSON.stringify(myAssets)); }, [myAssets]);
-  useEffect(() => { window.scrollTo({top:0}); }, [view]);
+  useEffect(() => { window.scrollTo({top:0}); setShowExport(false); }, [view]);
 
   // 舞台自动旋转 + 惯性
   useEffect(() => {
@@ -248,14 +248,22 @@ export default function App() {
     : norm < 68 || norm >= 292 ? 'three-quarter'
     : norm < 112 || norm >= 248 ? 'side' : 'back';
   const flip = norm > 180 ? -1 : 1;
+  const stageImg = current.imageUrl
+    ? (current.imageUrl.includes('threeview')
+        ? (stageView==='side' ? '/assets/threeview-side.webp' : stageView==='back' ? '/assets/threeview-back.webp' : '/assets/threeview-front.webp')
+        : current.imageUrl)
+    : '';
   const squash = 0.72 + 0.28 * Math.abs(Math.cos(norm * Math.PI / 180));
 
   const chipRow = (layer: LayerKey, field: string) => (
     <div className="field" key={field}>
       <label>{FIELD_LABELS[field] || field}</label>
-      <div className="chips">{(OPTIONS[layer]?.[field] || []).map(o =>
-        <button key={o} className={(current[layer] as Record<string,unknown>)[field]===o?'chip on':'chip'}
-          onClick={()=>setField(layer,field,o)}>{COLOR_DOT[o] && <i className="cdot" style={{background:COLOR_DOT[o]}}/>}{o}</button>)}</div>
+      <div className="chips">{(OPTIONS[layer]?.[field] || []).map(o => {
+        const thumb = OPTION_THUMBS[layer]?.[field]?.[o];
+        return <button key={o} className={((current[layer] as Record<string,unknown>)[field]===o?'chip on':'chip')+(thumb?' chip-thumb':'')}
+          onClick={()=>setField(layer,field,o)}>{thumb
+            ? <img className="chip-img" src={thumb} alt={o} loading="lazy"/>
+            : COLOR_DOT[o] && <i className="cdot" style={{background:COLOR_DOT[o]}}/>}{o}</button>; })}</div>
     </div>
   );
 
@@ -319,7 +327,9 @@ export default function App() {
                 <div className="asset-strip">
                   {tabAssets.slice(0, 40).map(a => (
                     <button key={a.id} className="asset-mini" title={a.promptZh} onClick={()=>applyAsset(a)}>
-                      <span className="mini-thumb" style={{background:`linear-gradient(145deg, ${a.colors[0]||'#888'}, ${a.colors[1]||'#333'})`}}>{a.category.slice(0,1)}</span>
+                      {a.image
+                        ? <img className="mini-thumb mini-img" src={a.image} alt={a.name} loading="lazy"/>
+                        : <span className="mini-thumb" style={{background:`linear-gradient(145deg, ${a.colors[0]||'#888'}, ${a.colors[1]||'#333'})`}}>{a.category.slice(0,1)}</span>}
                       <span>{a.name}</span>
                     </button>))}
                 </div>
@@ -339,7 +349,7 @@ export default function App() {
               </div>
             </div>
             {current.imageUrl
-              ? <div className="tri-photo"><img src={current.imageUrl} alt={`${current.name}三视图定妆图`}/><p className="hint">AI 生成三视图定妆图</p></div>
+              ? <div className="tri-photo"><img src={current.imageUrl} alt={`${current.name}三视图定妆图`}/><p className="hint">AI 生成示例素材 · 真实三视图定妆图（正 / 侧 / 背）</p></div>
               : <div className={`tri-view ${generating?'generating':''}`} ref={triRef}>
                   {(['front','side','back'] as FigureView[]).map((v,i) => (
                     <figure key={v} className="tri-cell" style={{animationDelay:`${i*0.12}s`}}>
@@ -360,7 +370,8 @@ export default function App() {
             </div>
             {generated && <div className="dossier">
               <h3>角色档案 · {current.name}</h3>
-              <p>{current.personaLayer.background}</p>
+              <p>{current.persona}。{current.personaLayer.background}</p>
+              <p className="dossier-look">人设同步：{current.body.temperament}的{current.body.gender}，{current.hair.color}{current.hair.style}，{current.makeup.style}，身着{current.costume.color}{current.costume.outfit}，{current.expression.base}神情，标志动作{current.action.signature}。</p>
               <p className="dossier-look">当前造型：{current.hair.color}{current.hair.style} · {current.makeup.style}（{current.makeup.lip}唇）· 一身{current.costume.color}{current.costume.material}{current.costume.outfit}（{current.costume.era}）· {current.expression.base}表情 · {current.action.signature} · {current.voice.timbre}</p>
               <p>性格 {current.personaLayer.personality} · 说话 {current.personaLayer.speech} · 口头禅「{current.personaLayer.catchphrase}」</p>
               <div className="checks">{checks.map((ch,i)=>
@@ -393,9 +404,9 @@ export default function App() {
             onPointerDown={e=>{drag.current={x:e.clientX,v:0,on:true,last:performance.now()};(e.target as HTMLElement).setPointerCapture?.(e.pointerId);}}
             onPointerMove={e=>{ if(!drag.current.on) return;
               const now=performance.now(); const dx=e.clientX-drag.current.x;
-              drag.current.v = dx/Math.max(1,now-drag.current.last)*16;
+              drag.current.v = Math.max(-3,Math.min(3,dx/Math.max(1,now-drag.current.last)*16));
               drag.current.x=e.clientX; drag.current.last=now;
-              setAngle(a=>a+dx*0.45); }}
+              setAngle(a=>a+dx*0.18); }}
             onPointerUp={()=>{drag.current.on=false;}}
             onPointerCancel={()=>{drag.current.on=false;}}>
             <div className="spotlight"/><div className="viewfinder" aria-hidden><i className="vf tl"/><i className="vf tr"/><i className="vf bl"/><i className="vf br"/><span>● REC · CAM A · 35MM</span></div>
@@ -404,13 +415,15 @@ export default function App() {
               {Array.from({length:24}).map((_,i)=><i key={i} style={{transform:`rotate(${i*15}deg) translateY(-248px)`}} className={i%6===0?'major':''}/>)}
             </div>
             <div className="stage-figure" style={{transform:`scaleX(${flip*squash})`}}>
-              <Figure c={current} view={stageView} height={470}/>
+              {stageImg ? <img className="stage-photo" src={stageImg} alt={`${current.name}舞台展示`}/>
+                : <Figure c={current} view={stageView} height={470}/>}
             </div>
             <div className="stage-reflection" style={{transform:`scaleX(${flip*squash}) scaleY(-1)`}}>
-              <Figure c={current} view={stageView} height={470}/>
+              {stageImg ? <img className="stage-photo" src={stageImg} alt=""/>
+                : <Figure c={current} view={stageView} height={470}/>}
             </div>
             <p className="drag-hint">← 拖拽旋转 360° · 方向键微调 · 空格自动旋转 →</p>
-            <p className="stage-note">示意舞台：多视角参数化人物模拟旋转{settings.apiKey?'，可回工作台生成真人三视图图':''}</p>
+            <p className="stage-note">{stageImg ? '真实素材展示：AI 生成三视图切图随角度切换正/侧/背' : '示意舞台：多视角参数化人物模拟旋转'}</p>
           </div>
 
           <div className="stage-panel">
@@ -429,8 +442,8 @@ export default function App() {
 
       {view==='assets' && (
         <main className="page">
-          <h2>参考素材库 <span className="count">{allAssets.length} 条</span></h2>
-          <p className="hint">本体脸型 / 发型 / 妆容 / 服装 / 姿势动作 / 表情 / 声音 / 配饰 / 画风 / 角色卡，点选直接应用到当前角色「{current.name}」的三视图参数。种子资产为自生成结构化条目（标签+双语提示词+色卡），不含第三方图片。</p>
+          <h2>参考素材库 <span className="count">{filteredAssets.length} / {allAssets.length} 条</span></h2>
+          <p className="hint">本体脸型 / 发型 / 妆容 / 服装 / 姿势动作 / 表情 / 声音 / 配饰 / 画风 / 角色卡，点选直接应用到当前角色「{current.name}」的三视图参数。精选条目带 AI 生成真实素材缩略图（发型/服装/表情/妆容/角色卡），其余为色卡示意；全部为自有素材，不含第三方图片。</p>
           <div className="persona-row search">
             <input value={assetQ} onChange={e=>setAssetQ(e.target.value)} placeholder="搜索素材：旗袍 / 民国 / 回眸 / 烟熏 / 佩剑 / 赛博…"/>
           </div>
@@ -444,10 +457,12 @@ export default function App() {
             {filteredAssets.slice(0, 240).map(a => (
               <article key={a.id} className="asset">
                 <div className="asset-thumb" style={{background:`linear-gradient(150deg, ${a.colors[0]||'#888'} 0%, ${a.colors[1]||'#333'} 78%)`}}>
-                  <span className="thumb-glyph">{a.category.slice(0,2)}</span>
-                  <span className="swatches">{a.colors.map((col,i)=><i key={i} style={{background:col}}/>)}</span>
+                  {a.image
+                    ? <><img className="asset-img" src={a.image} alt={a.name} loading="lazy"/><span className="real-badge">真实素材</span></>
+                    : <><span className="thumb-glyph">{a.category.slice(0,2)}</span>
+                      <span className="swatches">{a.colors.map((col,i)=><i key={i} style={{background:col}}/>)}</span></>}
                 </div>
-                <span className="badge">{a.mine?'我的资产':a.category}</span>
+                <span className="badge">{a.mine?'我的资产':a.category}{a.image?' · 真实图':' · 色卡示意'}</span>
                 <h3>{a.name}</h3>
                 <div className="tags">{a.tags.slice(0,5).map(t=><span key={t}>{t}</span>)}</div>
                 <p className="prompt-zh">{a.promptZh}</p>
@@ -509,7 +524,7 @@ export default function App() {
           </div>
         </div>
       )}
-      <footer>角匠 · 三视图设计工作台 × 360° 旋转舞台 · 参考素材为自生成结构化种子库</footer>
+      <footer>角匠 · 三视图设计工作台 × 360° 旋转舞台 · 精选素材为 AI 生成真实图，其余色卡示意</footer>
     </div>
   );
 }

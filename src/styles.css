@@ -289,3 +289,32 @@ footer{text-align:center;color:#5d6276;font-size:12px;padding:22px;letter-spacin
 .theme-cinema .viewfinder span{position:absolute;top:4px;left:46px;color:rgba(244,241,234,.75);font-size:11px;letter-spacing:.3em}
 .theme-cinema .stage-panel{background:rgba(12,12,14,.82);border:1px solid rgba(255,255,255,.13);border-radius:12px}
 .theme-cinema .badge{background:rgba(232,201,138,.16);color:#e8c98a}
+
+/* ===== 真实素材缩略图 + 核验修复 ===== */
+.chip{display:inline-flex;align-items:center;gap:6px}
+.chip-img{width:26px;height:26px;border-radius:50%;object-fit:cover;object-position:top;flex:0 0 26px}
+.chip-thumb{padding:3px 12px 3px 4px}
+.mini-img{object-fit:cover;object-position:top;padding:0}
+.asset-thumb:has(.asset-img){height:150px;padding:0}
+.asset-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.real-badge{position:absolute;left:10px;bottom:10px;z-index:2;background:rgba(10,10,16,.72);color:#ffe9bb;
+  font-size:11px;padding:3px 9px;border-radius:999px;letter-spacing:.12em}
+.stage-photo{height:470px;width:auto;max-width:300px;object-fit:contain;border-radius:18px;
+  -webkit-mask-image:linear-gradient(180deg,#000 88%,transparent);mask-image:linear-gradient(180deg,#000 88%,transparent)}
+.stage-reflection .stage-photo{height:470px}
+/* 空间定妆舱：三视图对比与文字对比修复 */
+.theme-space{--muted:#4d5270}
+.theme-space .tri-cell{background:radial-gradient(420px 300px at 50% 0%,rgba(255,255,255,.75),transparent 68%),linear-gradient(180deg,#d9deee,#c3cbE4);border-color:rgba(110,120,180,.35)}
+.theme-space .tri-figure{filter:contrast(1.14) saturate(1.22) drop-shadow(0 18px 22px rgba(70,80,140,.45))}
+.theme-space .tri-cell figcaption{color:#3d4266;font-weight:600}
+.theme-space .hint,.theme-space .persona,.theme-space footer{color:#4d5270}
+.theme-space .prompt-zh{color:#33375a}
+.theme-space .stage-figure{filter:contrast(1.1) saturate(1.18) drop-shadow(0 24px 30px rgba(70,80,140,.4))}
+/* 舞台一屏：面板不超首屏 */
+.stage-page{display:flex;flex-direction:column;height:calc(100dvh - 73px);overflow:hidden}
+.stage-floor{flex:1;min-height:0}
+.stage-panel{flex:0 0 auto;max-height:34dvh;overflow:hidden}
+.stage-chips{max-height:calc(34dvh - 64px);overflow-y:auto}
+.stage-figure svg,.stage-reflection svg{max-height:52dvh;width:auto}
+.stage-photo{max-height:52dvh}
+@media(max-height:820px){.stage-figure{bottom:72px}.ring1{bottom:62px}.ring2{bottom:50px}.dial{bottom:16px}.drag-hint{bottom:28px}.stage-note{display:none}}
