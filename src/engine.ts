@@ -89,6 +89,12 @@ export function completeness(c: Character): number {
 }
 
 /** 完整度缺失项清单（与 completeness 同口径：空/无 视为缺失）。 */
+const FIELD_ZH: Record<string,string> = {
+  gender:'性别',age:'年龄',faceShape:'脸型',eyes:'眼型',skin:'肤色',height:'身高',build:'体型',feature:'标志特征',temperament:'气质',
+  style:'款式',color:'颜色',length:'长度',intensity:'强度',lip:'唇色',brow:'眉形',outfit:'服装款式',material:'材质',era:'年代风格',
+  base:'基础表情',timbre:'音色',pitch:'音调',rate:'语速',accent:'口音',emotion:'情绪',posture:'体态',gesture:'手势',signature:'标志动作',
+  personality:'性格',speech:'说话方式',catchphrase:'口头禅',background:'背景故事',
+};
 export function completenessMissing(c: Character): string[] {
   const layers: [string, Record<string, unknown>][] = [
     ['本体', c.body], ['发型', c.hair], ['妆容', c.makeup], ['服装', c.costume],
@@ -97,7 +103,7 @@ export function completenessMissing(c: Character): string[] {
   const missing: string[] = [];
   for (const [label, layer] of layers)
     for (const [k, v] of Object.entries(layer))
-      if (v === '' || v === undefined || v === null || v === '无') missing.push(`${label}.${k}`);
+      if (v === '' || v === undefined || v === null || v === '无') missing.push(`${label}·${FIELD_ZH[k] || k}`);
   if (!c.name) missing.push('姓名');
   if (!c.persona) missing.push('人设');
   return missing;

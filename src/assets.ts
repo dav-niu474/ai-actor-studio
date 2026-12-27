@@ -723,6 +723,19 @@ export const COSTUME_TAG_SYSTEM: string[] = [
   '现代','民国','古代','江湖','宫廷','职场','校园','街头','运动','度假','派对','幻想','科幻','赛博','复古','国风','甜美','冷艳','英气','清冷',
   '修身','宽松','高腰','开衩','露肩','长袖','短袖','无袖','立领','盘扣','刺绣','印花',
 ];
+export const COSTUME_ITEM_TAGS = COSTUME_TAG_SYSTEM.slice(0,20);
+export const COSTUME_COLOR_TAGS = COSTUME_TAG_SYSTEM.slice(20,40);
+export const COSTUME_MATERIAL_TAGS = COSTUME_TAG_SYSTEM.slice(40,54);
+const EXTRA_ITEMS=['运动套装','晚礼服','襦裙','宫装','侠客装','精灵长裙','家居服','连衣裙','西装套装','卫衣街头','睡衣居家'];
+const EXTRA_MATERIALS=['雪纺','刺绣锦缎','机能面料','缎面','薄纱','棉麻','丝绸'];
+function costumeFields(a:Asset){
+  const hay=`${a.name} ${a.tags.join(' ')} ${a.promptZh}`;
+  const pick=(list:string[])=>[...new Set(list.filter(t=>a.tags.includes(t)||hay.includes(t)))];
+  const items=a.items?.length?a.items:pick([...COSTUME_ITEM_TAGS,...EXTRA_ITEMS]);
+  const colorNames=a.colorNames?.length?a.colorNames:pick(COSTUME_COLOR_TAGS);
+  const materials=a.materials?.length?a.materials:pick([...COSTUME_MATERIAL_TAGS,...EXTRA_MATERIALS]);
+  return {items:items.length?items:undefined,colorNames:colorNames.length?colorNames:undefined,materials:materials.length?materials:undefined};
+}
 export const STYLE_PRESETS_12 = ['无预设','写实人像写真','日韩杂志画报','复古胶片写真','2.5D游戏原画','日系二次元插画','新海诚动画电影','黑白漫画网点','3D次世代渲染','3D潮玩手办','赛博朋克霓虹','角色设定集白底'];
 
 /** 第一批角色卡真实图（3:2 设定卡，自生成）。 */
@@ -1027,7 +1040,7 @@ function enrichAsset(a: Asset, idx: number): Asset {
     angle: '正面', groupId: a.id, nsfw: false };
   if (library === 'character') {
     const cat = a.tags.find(t => LIBRARIES[0].categories.includes(t)) || characterCategory(a);
-    return { ...base, taxonomyCategory: cat, subcategory: cat,
+    return { ...base, taxonomyCategory: cat, subcategory: a.tags.find(t=>t!==cat&&t!=='角色卡'&&t!=='真实素材') || a.style || '写实摄影',
       style: a.tags.includes('电影胶片') ? '电影胶片' : '写实摄影',
       gender: /总裁|侠客|军阀|王爷|道士|电竞|宇航/.test(a.name) && !/女/.test(a.name) ? '男' : '女',
       outfitSummary: a.promptZh, breakdown: '三视图 + 隐形人台服装拆解 + 材质特写 + 5色卡',
@@ -1036,17 +1049,15 @@ function enrichAsset(a: Asset, idx: number): Asset {
   if (library === 'pose') {
     const cat = a.taxonomyCategory || poseCategory(a);
     const upper = /托腮|手势|挑眉|扶额|比心|推眼镜|撩发|抵唇|特写/.test(a.name);
-    return { ...base, taxonomyCategory: cat, subcategory: cat,
+    return { ...base, taxonomyCategory: cat, subcategory: a.system || (upper ? '上半身单人' : '全身单人·标准'),
       system: a.system || (upper ? '上半身单人' : '全身单人·标准'),
       poseNo: a.poseNo || `P${String(idx + 1).padStart(3, '0')}`, angle: a.angle || '正面',
       groupId: a.groupId || `pose-${cat}`, depthImage: a.depthImage };
   }
   if (library === 'costume') {
     const cat = a.taxonomyCategory || costumeCategory(a);
-    return { ...base, taxonomyCategory: cat, subcategory: cat, season: cat,
-      items: a.tags.filter(t => COSTUME_TAG_SYSTEM.includes(t)),
-      colorNames: a.tags.filter(t => COSTUME_TAG_SYSTEM.includes(t)),
-      materials: a.tags.filter(t => COSTUME_TAG_SYSTEM.includes(t)),
+    const cf = costumeFields(a);
+    return { ...base, taxonomyCategory: cat, subcategory: cf.items?.[0] || '整套穿搭', season: cat, ...cf,
       nsfw: a.nsfw ?? (cat === '内衣睡衣' || cat === '性感穿搭' || cat === '泳装度假') };
   }
   if (library === 'portrait') {

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import type { Character, LayerKey, Settings } from './types';
 import { OPTIONS, FIELD_LABELS, PRESETS } from './data';
 import { parsePersonaLocal, completeness, completenessMissing, qualityChecks, compilePrompts, uid } from './engine';
@@ -88,6 +89,7 @@ export default function App() {
   const [detail, setDetail] = useState<{ list: Asset[]; index: number } | null>(null);
   const detailScroll = useRef(0);
   const [poseDepth, setPoseDepth] = useState(false);
+  const [copied, setCopied] = useState('');
   function openDetail(list: Asset[], asset: Asset) {
     const index = list.findIndex(a => a.id === asset.id);
     detailScroll.current = window.scrollY;
@@ -113,13 +115,15 @@ export default function App() {
   useEffect(() => { window.scrollTo({top:0}); setShowExport(false); }, [view]);
   useEffect(() => {
     if (!detail) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') closeDetail();
       if (e.key === 'ArrowLeft') { setPoseDepth(false); setDetail(d => d && d.index > 0 ? { ...d, index: d.index - 1 } : d); }
       if (e.key === 'ArrowRight') { setPoseDepth(false); setDetail(d => d && d.index < d.list.length - 1 ? { ...d, index: d.index + 1 } : d); }
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = prevOverflow; };
   }, [detail]);
 
   // 舞台自动旋转 + 惯性
@@ -585,18 +589,20 @@ export default function App() {
         if (!a) return null;
         const fields: [string, string | undefined][] = [
           ['所属库', a.libraryLabel || a.category], ['分类', a.taxonomyCategory || a.category],
-          ['子分类', a.subcategory], ['画风', a.style], ['性别', a.gender],
+          ['子分类', a.subcategory !== (a.taxonomyCategory || a.category) ? a.subcategory : undefined], ['画风', a.style], ['性别', a.gender],
           ['穿搭摘要', a.outfitSummary], ['拆解版式', a.breakdown],
           ['姿势体系', a.system], ['姿势编号', a.poseNo], ['视角/角度', a.angle], ['组编号', a.groupId],
-          ['季节/分类', a.season], ['单品', a.items?.join('、')], ['颜色', a.colorNames?.join('、')], ['材质', a.materials?.join('、')],
+          ['季节', a.season && a.season !== (a.taxonomyCategory || a.category) ? a.season : undefined], ['单品', a.items?.join('、')], ['颜色', a.colorNames?.join('、')], ['材质', a.materials?.join('、')],
           ['分区', a.section], ['发长', a.hairLength], ['发型', a.hairstyle],
           ['精选/热门', [a.featured && '精选', a.popular && '热门'].filter(Boolean).join('、') || undefined],
           ['来源', a.source === 'self-generated' ? 'AI 自生成' : a.source],
         ];
         const copy = (text: string, label: string) =>
-          navigator.clipboard?.writeText(text).then(() => setNotice(`已复制${label}提示词`)).catch(() => setNotice('复制失败，请手动选中'));
+          navigator.clipboard?.writeText(text)
+            .then(() => { setCopied(`已复制${label}提示词`); setTimeout(()=>setCopied(''), 2500); })
+            .catch(() => { setCopied('复制失败，请手动选中文本'); setTimeout(()=>setCopied(''), 2500); });
         const img = a.library === 'pose' && poseDepth && a.depthImage ? a.depthImage : a.image;
-        return (
+        return createPortal(
         <div className="modal detail-modal" onClick={closeDetail} role="dialog" aria-label={`素材详情：${a.name}`}>
           <div className="modal-box detail-box" onClick={e=>e.stopPropagation()}>
             <button className="detail-close" aria-label="关闭详情" onClick={closeDetail}>×</button>
@@ -626,6 +632,7 @@ export default function App() {
                   <button className={!poseDepth?'primary':''} onClick={()=>setPoseDepth(false)}>白模</button>
                   <button className={poseDepth?'primary':''} onClick={()=>setPoseDepth(true)}>深度图</button>
                 </div>)}
+              {copied && <p className="detail-copied" role="status">{copied}</p>}
               <div className="cta-row detail-actions">
                 <button disabled={detail.index<=0} onClick={()=>{setPoseDepth(false);setDetail(d=>d&&{...d,index:d.index-1});}}>← 上一条</button>
                 <span>{detail.index+1} / {detail.list.length}</span>
@@ -638,7 +645,7 @@ export default function App() {
               </div>
             </div>
           </div>
-        </div>);
+        </div>, document.body);
       })()}
 
       {showExport && (
