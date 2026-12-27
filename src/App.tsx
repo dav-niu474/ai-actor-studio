@@ -2,20 +2,13 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Character, LayerKey, Settings } from './types';
 import { OPTIONS, FIELD_LABELS, PRESETS } from './data';
 import { parsePersonaLocal, completeness, qualityChecks, compilePrompts, uid } from './engine';
-import { SEED_ASSETS, ASSET_CATEGORIES, OPTION_THUMBS, type Asset, type AssetCategory } from './assets';
+import { SEED_ASSETS, ASSET_CATEGORIES, OPTION_THUMBS, LIBRARIES, POSE_SYSTEMS, POSE_ANGLES, HAIR_LENGTHS, COSTUME_TAG_SYSTEM, STYLE_PRESETS_12, costumeRealImage, type Asset, type AssetCategory } from './assets';
+import { lookText } from './themes/contract';
 import Figure, { type FigureView } from './Figure';
 import type { ThemeProps } from './themes/contract';
 import SpaceTheme from './themes/SpaceTheme';
-import GameTheme from './themes/GameTheme';
-import CinemaTheme from './themes/CinemaTheme';
 
 type View = 'workbench' | 'stage' | 'library' | 'assets' | 'settings';
-type Theme = 'space' | 'game' | 'cinema';
-const THEMES: {key:Theme;label:string;desc:string}[] = [
-  {key:'space',label:'空间定妆舱',desc:'珍珠白雾 · 毛玻璃'},
-  {key:'game',label:'游戏级换装',desc:'梦幻花园 · 衣柜收集'},
-  {key:'cinema',label:'电影片场',desc:'黑舞台 · 单束追光'},
-];
 const COLOR_DOT: Record<string,string> = {乌黑:'#1c1512',深棕:'#3a2417',栗色:'#6b3a22',酒红:'#7a1f2d',银白:'#e6e6ea',金色:'#d9b45b',雾蓝:'#7d9bb8',樱粉:'#f2b8c6',雾紫:'#a58bc4',奶茶棕:'#b08a63',亚麻灰:'#b8b0a0',玄黑:'#17171c',正红:'#b51f2d',月白:'#f2eee2',藏青:'#22355c',墨绿:'#1f4d3a',香槟金:'#d9bc7a',雾灰:'#9aa0a8',天青:'#7fb3c8',藕粉:'#e3b7bd',焦糖:'#a96a35',奶白:'#f5efe0',炭灰:'#3c3f45',军绿:'#4c5b3a',驼色:'#b08d5f',宝蓝:'#2456b8',玫红:'#c22a6b',紫棠:'#6d3a6e',裸粉:'#e8b7a8',豆沙:'#b76e63',枫叶红:'#b04a2f',浆果色:'#7e2a4a',奶茶色:'#c49a72',梅子色:'#8e3a5c',冷白皮:'#f6e3d3',自然白:'#f0d3b8',暖黄皮:'#e5bd92',小麦色:'#c98f5f',蜜糖色:'#b57a45',古铜色:'#96603a'};
 const LS_C = 'actor-studio-characters-v1';
 const LS_S = 'actor-studio-settings-v1';
@@ -41,14 +34,26 @@ const ACCESSORIES = ['无','珍珠耳环','金耳环','项链','眼镜','墨镜'
 
 export default function App() {
   const [view, setView] = useState<View>('workbench');
-  const [theme, setTheme] = useState<Theme>(() => load<Theme>(LS_T, 'space'));
-  useEffect(() => { localStorage.setItem(LS_T, JSON.stringify(theme)); document.documentElement.dataset.theme = theme; }, [theme]);
-  const [chars, setChars] = useState<Character[]>(() => { const cs = load<Character[]>(LS_C, PRESETS);
-    const demo = PRESETS.find(c => c.imageUrl);
-    return demo && !cs.some(c => c.id === demo.id) ? [demo, ...cs] : cs; });
+  // 唯一体验：空间定妆舱。存量主题选择自动回空间舱。
+  useEffect(() => { localStorage.setItem(LS_T, JSON.stringify('space')); document.documentElement.dataset.theme = 'space'; }, []);
+  const [chars, setChars] = useState<Character[]>(() => {
+    const demo = PRESETS.find(c => c.id === 'preset-4')!;
+    let cs = load<Character[]>(LS_C, PRESETS);
+    // 存量修正：演示角色统一林清遥（名称/人设/真实图一致）
+    cs = cs.map(c => (c.id === 'preset-4' || c.imageUrl?.includes('threeview-hanfu'))
+      ? { ...c, id: 'preset-4', name: demo.name, persona: demo.persona, tags: demo.tags, example: true,
+          imageUrl: c.imageUrl?.startsWith('/assets/card-') ? c.imageUrl : demo.imageUrl }
+      : c);
+    // 去重 preset-4 并置顶为默认演示
+    const seen = new Set<string>();
+    cs = cs.filter(c => (seen.has(c.id) ? false : (seen.add(c.id), true)));
+    if (!cs.some(c => c.id === 'preset-4')) cs = [demo, ...cs];
+    else cs = [cs.find(c => c.id === 'preset-4')!, ...cs.filter(c => c.id !== 'preset-4')];
+    return cs;
+  });
   const [settings, setSettings] = useState<Settings>(() => load(LS_S, { baseUrl:'https://api.openai.com/v1', apiKey:'', model:'gpt-4o-mini', imageModel:'gpt-image-1' }));
   const [myAssets, setMyAssets] = useState<{id:string;name:string;tags:string[];snapshot:Character}[]>(() => load(LS_A, []));
-  const [currentId, setCurrentId] = useState<string>(() => { const cs = load<Character[]>(LS_C, PRESETS); return (cs.find(c => c.imageUrl) || cs[0])?.id || ''; });
+  const [currentId, setCurrentId] = useState<string>(() => { const cs = load<Character[]>(LS_C, PRESETS); return (cs.find(c => c.id === 'preset-4') || cs[0])?.id || ''; });
   const [tab, setTab] = useState('body');
   const [personaInput, setPersonaInput] = useState('');
   const [notice, setNotice] = useState('');
@@ -59,6 +64,12 @@ export default function App() {
   const [generating, setGenerating] = useState(false);
   const [line, setLine] = useState('好戏，才刚开始。');
   const [assetCat, setAssetCat] = useState<AssetCategory|'全部'|'我的资产'>('全部');
+  const [libKey, setLibKey] = useState<string>('all');
+  const [taxCat, setTaxCat] = useState<string>('全部');
+  const [safeMode, setSafeMode] = useState(true);
+  const [recipeMode, setRecipeMode] = useState<'free'|'card'>('free');
+  const [recipe, setRecipe] = useState<Record<string, Asset | undefined>>({});
+  const [stylePreset, setStylePreset] = useState(STYLE_PRESETS_12[1]);
   const [assetQ, setAssetQ] = useState('');
   const [showExport, setShowExport] = useState(false);
   const [angle, setAngle] = useState(0);
@@ -168,7 +179,7 @@ export default function App() {
   function generateCharacter() {
     setGenerating(true); setGenerated(false);
     setTimeout(() => { setGenerating(false); setGenerated(true);
-      setNotice(`角色「${current?.name}」已生成：三视图定妆 + 角色档案完成，满意就进入 360° 舞台。`); }, 900);
+      setNotice(`角色「${current?.name}」已生成：三视图定妆 + 角色档案完成，满意就进入 360° 多视角舞台（正/斜侧/侧/背切换）。`); }, 900);
   }
 
   async function generateImage() {
@@ -218,7 +229,7 @@ export default function App() {
     const ctx = canvas.getContext('2d')!;
     ctx.fillStyle='#0b0c12'; ctx.fillRect(0,0,1500,900);
     ctx.fillStyle='#f2ead8'; ctx.font='bold 46px sans-serif'; ctx.fillText(`${current.name} · 三视图定妆卡`,56,78);
-    ctx.fillStyle='#9aa0b4'; ctx.font='24px sans-serif'; ctx.fillText(current.persona.slice(0,40),56,120);
+    ctx.fillStyle='#9aa0b4'; ctx.font='24px sans-serif'; ctx.fillText(lookText(current).slice(0,52),56,120);
     const drawInfo = () => {
       ctx.font='23px sans-serif'; ctx.fillStyle='#c8ccda';
       const lines=[`本体 ${current.body.gender} ${current.body.age} ${current.body.faceShape} ${current.body.temperament}　发型 ${current.hair.color}${current.hair.style}　妆容 ${current.makeup.style}`,
@@ -246,15 +257,67 @@ export default function App() {
 
   const allAssets: Asset[] = useMemo(() => [
     ...myAssets.map(m => ({ id:m.id, category:'角色卡' as AssetCategory, name:`我的资产 · ${m.name}`, tags:m.tags, mine:true,
-      promptZh:`我的角色资产：${m.name}`, promptEn:`my actor asset: ${m.name}`, colors:['#8b7cf6','#23232a'],
+      promptZh:`我的角色资产：${m.name}`, promptEn:`my actor asset: ${m.name}`, colors:['#8b7cf6','#23232a'], library:'character', libraryLabel:'角色卡', taxonomyCategory:'都市职场', subcategory:'我的资产', palette:['#8b7cf6','#23232a'], source:'self-generated', nsfw:false, searchText:`我的资产 ${m.name} ${m.tags.join(' ')}`.toLowerCase(),
       apply:(c:Character)=>{ const keep={id:c.id,name:c.name}; return {...JSON.parse(JSON.stringify(m.snapshot)),...keep,example:false}; } })),
     ...SEED_ASSETS,
   ], [myAssets]);
-  const matchQ = (a: Asset) => !assetQ || (a.name+a.tags.join(' ')+a.promptZh).toLowerCase().includes(assetQ.toLowerCase());
-  const inCat = allAssets.filter(a =>
-    (assetCat==='全部' || (assetCat==='我的资产' ? a.mine : a.category===assetCat)) && matchQ(a));
-  const crossCat = !!assetQ && assetCat!=='全部' && inCat.length===0;
-  const filteredAssets = crossCat ? allAssets.filter(matchQ) : inCat;
+  const matchQ = (a: Asset) => !assetQ || (a.searchText || (a.name+a.tags.join(' ')+a.promptZh).toLowerCase()).includes(assetQ.toLowerCase());
+  const visibleAssets = allAssets.filter(a => !safeMode || !a.nsfw);
+  const inCat = visibleAssets.filter(a =>
+    (libKey==='all' || (libKey==='mine' ? a.mine : a.library===libKey)) &&
+    (taxCat==='全部' || a.taxonomyCategory===taxCat || a.subcategory===taxCat || a.section===taxCat || a.hairLength===taxCat || a.system===taxCat) &&
+    matchQ(a));
+  const crossCat = !!assetQ && libKey!=='all' && inCat.length===0;
+  const filteredAssets = crossCat ? visibleAssets.filter(matchQ) : inCat;
+  const activeLib = LIBRARIES.find(l => l.key === libKey);
+  const recipeSlots = recipeMode==='free'
+    ? [['portrait','人像'],['costume','服装'],['pose','姿势']] as const
+    : [['character','角色卡'],['pose','姿势'],['costume','换装(可选)']] as const;
+  function addToRecipe(a: Asset) {
+    const slot = a.library==='portrait' ? 'portrait' : a.library==='costume' ? 'costume'
+      : a.library==='pose' ? 'pose' : a.library==='character' ? 'character' : '';
+    if (!slot) { applyAsset(a); setNotice(`已直接应用定妆素材：${a.name}`); return; }
+    if (slot==='character') setRecipeMode('card');
+    if (slot==='portrait') setRecipeMode('free');
+    setRecipe(r => ({ ...r, [slot]: a }));
+    setNotice(`已加入配方（${slot}）：${a.name}`);
+  }
+  function applyRecipe() {
+    const order = recipeMode==='free' ? ['portrait','costume','pose'] : ['character','pose','costume'];
+    const picked = order.map(k => recipe[k]).filter(Boolean) as Asset[];
+    if (!picked.length) { setNotice('配方是空的，先在素材卡上点「加入配方」。'); return; }
+    picked.forEach(a => applyAsset(a));
+    setNotice(`配方已应用到「${current.name}」：${picked.map(a=>a.name).join(' + ')} · 画风 ${stylePreset}`);
+    setView('workbench');
+  }
+  function exportRecipeSheet() {
+    const picked = (recipeMode==='free' ? ['portrait','costume','pose'] : ['character','pose','costume'])
+      .map(k => recipe[k]).filter(Boolean) as Asset[];
+    const canvas = document.createElement('canvas'); canvas.width=1800; canvas.height=1200;
+    const ctx = canvas.getContext('2d')!;
+    ctx.fillStyle='#111116'; ctx.fillRect(0,0,1800,1200);
+    ctx.fillStyle='#f2ead8'; ctx.font='bold 52px sans-serif';
+    ctx.fillText(`角匠参考拼图 · ${current.name}`,64,92);
+    ctx.font='26px sans-serif'; ctx.fillStyle='#9aa0b4';
+    ctx.fillText(`${recipeMode==='free'?'自由组合 人像+服装+姿势':'角色卡模式 角色卡+姿势'} · 画风 ${stylePreset} · ${lookText(current)}`,64,140);
+    const finish = () => {
+      ctx.font='24px sans-serif'; ctx.fillStyle='#c8ccda';
+      const prompt = `结构化提示词：${stylePreset}，${lookText(current)}。${picked.map(a=>a.promptZh).join('；')}${recipeMode==='card'?'。保持同一角色一致性，不要网格拼贴、不要拆解图。':''}`;
+      for (let i=0;i<Math.ceil(prompt.length/62);i++) ctx.fillText(prompt.slice(i*62,(i+1)*62),64,1010+i*36);
+      canvas.toBlob(b=>b&&download(b,`${current.name}-参考拼图.png`));
+    };
+    if (!picked.length) { finish(); return; }
+    let done=0;
+    picked.forEach((a,i)=>{
+      const x=64+i*580, y=190, w=540, h=760;
+      ctx.fillStyle=a.colors[0]||'#333'; ctx.fillRect(x,y,w,h);
+      ctx.fillStyle='#fff'; ctx.font='bold 30px sans-serif'; ctx.fillText(a.name.slice(0,18),x+24,y+h-64);
+      ctx.font='22px sans-serif'; ctx.fillText(`${a.libraryLabel||a.category} · ${a.taxonomyCategory||''}${a.image?' · 真实图':' · 色卡示意'}`,x+24,y+h-26);
+      if (a.image) { const img=new Image(); img.onload=()=>{ctx.drawImage(img,x,y,w,h-110); if(++done===picked.length)finish();};
+        img.onerror=()=>{if(++done===picked.length)finish();}; img.src=a.image; }
+      else if (++done===picked.length) finish();
+    });
+  }
 
   const checks = current ? qualityChecks(current) : [];
   const prompts = current ? compilePrompts(current) : {image:'',video:'',voice:''};
@@ -267,11 +330,16 @@ export default function App() {
     : norm < 68 || norm >= 292 ? 'three-quarter'
     : norm < 112 || norm >= 248 ? 'side' : 'back';
   const flip = norm > 180 ? -1 : 1;
-  const stageImg = current.imageUrl
-    ? (current.imageUrl.includes('threeview')
-        ? (stageView==='side' ? '/assets/threeview-side.webp' : stageView==='back' ? '/assets/threeview-back.webp' : '/assets/threeview-front.webp')
-        : current.imageUrl)
-    : '';
+  const stageImg = (() => {
+    const costumeImg = costumeRealImage(current.costume);
+    const isDemoHanfu = current.costume.outfit === '汉服' && current.costume.color === '月白'
+      && (current.id === 'preset-4' || current.imageUrl?.includes('threeview'));
+    if (isDemoHanfu) return stageView==='side' ? '/assets/threeview-side.webp'
+      : stageView==='back' ? '/assets/threeview-back.webp' : '/assets/threeview-front.webp';
+    if (costumeImg) return costumeImg; // 舞台延续当前服装真实图，不回月白汉服
+    if (current.imageUrl?.startsWith('/assets/card-')) return '';
+    return current.imageUrl && !current.imageUrl.includes('threeview') ? current.imageUrl : '';
+  })();
   const squash = 0.72 + 0.28 * Math.abs(Math.cos(norm * Math.PI / 180));
 
   const chipRow = (layer: LayerKey, field: string) => (
@@ -289,18 +357,15 @@ export default function App() {
   if (!current) return <div className="app"><p style={{padding:40}}>暂无角色，请刷新。</p></div>;
 
   return (
-    <div className={`app theme-${theme}`} data-theme={theme}>
+    <div className="app theme-space" data-theme="space">
       <div className="ambient" aria-hidden>{Array.from({length:26}).map((_,i)=><i key={i} style={{left:`${(i*37)%100}%`,top:`${(i*53)%100}%`,animationDelay:`${(i%9)*0.7}s`,animationDuration:`${7+(i%6)}s`}}/>)}</div>
       <header className="topbar">
         <div className="brand"><span className="logo">角</span>
-          <div><h1>角匠</h1><p>AI 演员 · 三视图定妆 × 360° 舞台</p></div></div>
+          <div><h1>角匠</h1><p>AI 演员 · 三视图定妆 × 360° 多视角舞台</p></div></div>
         <nav>
-          {([['workbench','三视图工作台'],['stage','360° 舞台'],['assets',`参考素材库 ${allAssets.length}`],['library','我的角色'],['settings','设置']] as [View,string][]).map(([v,l]) =>
+          {([['workbench','三视图工作台'],['stage','360° 多视角舞台'],['assets',`参考素材库 ${allAssets.length}`],['library','我的角色'],['settings','设置']] as [View,string][]).map(([v,l]) =>
             <button key={v} className={view===v?'nav on':'nav'} onClick={()=>setView(v)}>{l}</button>)}
         </nav>
-        <div className="theme-switch" role="group" aria-label="主题切换">
-          {THEMES.map(t => <button key={t.key} title={t.desc} className={theme===t.key?'tsw on':'tsw'} onClick={()=>setTheme(t.key)}>{t.label}</button>)}
-        </div>
       </header>
       {notice && <div className="notice">{notice}<button onClick={()=>setNotice('')}>×</button></div>}
       {busy && <div className="notice busy">{busy}</div>}
@@ -321,41 +386,92 @@ export default function App() {
           light, setLight, stageView, flip, squash, stageImg, norm,
           checks, prompts, triRef, notify: setNotice,
         };
-        return theme==='space' ? <SpaceTheme {...p}/> : theme==='game' ? <GameTheme {...p}/> : <CinemaTheme {...p}/>;
+        return <SpaceTheme {...p}/>;
       })()}
 
       {view==='assets' && (
         <main className="page">
-          <h2>参考素材库 <span className="count">{filteredAssets.length} / {allAssets.length} 条</span></h2>
-          {crossCat && <p className="hint">当前分类「{assetCat}」无匹配，已自动跨全库搜索到 {filteredAssets.length} 条。</p>}
-          <p className="hint">本体脸型 / 发型 / 妆容 / 服装 / 姿势动作 / 表情 / 声音 / 配饰 / 画风 / 角色卡，点选直接应用到当前角色「{current.name}」的三视图参数。精选条目带 AI 生成真实素材缩略图（发型/服装/表情/妆容/角色卡），其余为色卡示意；全部为自有素材，不含第三方图片。</p>
+          <h2>参考素材库 <span className="count">{filteredAssets.length} / {visibleAssets.length} 条{safeMode && allAssets.length>visibleAssets.length ? `（安全模式隐藏 ${allAssets.length-visibleAssets.length}）` : ''}</span></h2>
+          <p className="hint">结构复刻四库（角色卡13分类 / 姿势4体系26分类5视角白模+Depth字段 / 服装8分类{COSTUME_TAG_SYSTEM.length}标签 / 人像2分区4发长51发型）+ 定妆五库（妆容/表情/声音/配饰/本体）。图片全部自生成：带真实图为真实素材，无图明确标注色卡示意，不冒充。点选应用到「{current.name}」，或加入配方双模式组合。</p>
           <div className="persona-row search">
-            <input value={assetQ} onChange={e=>setAssetQ(e.target.value)} placeholder="搜索素材：旗袍 / 民国 / 回眸 / 烟熏 / 佩剑 / 赛博…"/>
+            <input value={assetQ} onChange={e=>setAssetQ(e.target.value)} placeholder="跨库搜索：旗袍 / 汉服 / 回眸 / 烟熏 / 国风雅韵 / 正脸参考…"/>
+            <label className="safe-toggle"><input type="checkbox" checked={safeMode} onChange={e=>setSafeMode(e.target.checked)}/> 安全模式（隐藏性感系）</label>
+            <button onClick={()=>{const a=visibleAssets[Math.floor(Math.random()*visibleAssets.length)]; if(a) addToRecipe(a);}}>随机</button>
+            <button onClick={()=>{const pool=visibleAssets.filter(a=>a.image); const a=pool[Math.floor(Math.random()*pool.length)]; if(a){applyAsset(a); setView('workbench');}}}>手气不错</button>
           </div>
-          <div className="chips big">
-            {(['全部','我的资产',...ASSET_CATEGORIES] as const).map(cat =>
-              <button key={cat} className={assetCat===cat?'chip on':'chip'} onClick={()=>setAssetCat(cat)}>
-                {cat} {cat==='全部'?allAssets.length:cat==='我的资产'?myAssets.length:allAssets.filter(a=>a.category===cat).length}
-              </button>)}
-          </div>
+          {crossCat && <p className="hint">当前库无匹配，已自动跨全库搜索到 {filteredAssets.length} 条。</p>}
+          {(['四库','定妆五库','预设'] as const).map(group => (
+            <div key={group} className="lib-group">
+              <span className="lib-group-label">{group}</span>
+              <div className="chips big">
+                {group==='四库' && <button className={libKey==='all'?'chip on':'chip'} onClick={()=>{setLibKey('all');setTaxCat('全部');}}>全部 {visibleAssets.length}</button>}
+                {group==='四库' && <button className={libKey==='mine'?'chip on':'chip'} onClick={()=>{setLibKey('mine');setTaxCat('全部');}}>我的资产 {myAssets.length}</button>}
+                {LIBRARIES.filter(l=>l.group===group).map(l =>
+                  <button key={l.key} title={l.note} className={libKey===l.key?'chip on':'chip'}
+                    onClick={()=>{setLibKey(l.key);setTaxCat('全部');}}>
+                    {l.label} {visibleAssets.filter(a=>a.library===l.key).length}
+                  </button>)}
+              </div>
+            </div>
+          ))}
+          {activeLib && <p className="hint">{activeLib.label}：{activeLib.note}</p>}
+          {activeLib && (
+            <div className="chips">
+              <button className={taxCat==='全部'?'chip on':'chip'} onClick={()=>setTaxCat('全部')}>全部分类</button>
+              {activeLib.categories.map(cat =>
+                <button key={cat} className={taxCat===cat?'chip on':'chip'} onClick={()=>setTaxCat(cat)}>
+                  {cat} {visibleAssets.filter(a=>a.library===activeLib.key && (a.taxonomyCategory===cat||a.subcategory===cat||a.section===cat)).length}
+                </button>)}
+              {activeLib.key==='pose' && POSE_SYSTEMS.map(sys =>
+                <button key={sys} className={taxCat===sys?'chip on':'chip'} onClick={()=>setTaxCat(sys)}>{sys}</button>)}
+              {activeLib.key==='portrait' && HAIR_LENGTHS.map(len =>
+                <button key={len} className={taxCat===len?'chip on':'chip'} onClick={()=>setTaxCat(len)}>{len}</button>)}
+            </div>
+          )}
+          {activeLib?.key==='pose' && <p className="hint">姿势字段：体系 / 分类 / 姿势编号 / 视角（{POSE_ANGLES.join('/')}）/ 白模图 / Depth图（派生字段，真实白模图逐批补齐中，无图条目为色卡示意）。</p>}
+          <section className="recipe-bar" aria-label="一键加入配方">
+            <div className="chips">
+              <button className={recipeMode==='free'?'chip on':'chip'} onClick={()=>setRecipeMode('free')}>自由组合：人像+服装+姿势</button>
+              <button className={recipeMode==='card'?'chip on':'chip'} onClick={()=>setRecipeMode('card')}>角色卡模式：角色卡+姿势</button>
+              <select value={stylePreset} onChange={e=>setStylePreset(e.target.value)} aria-label="画风预设">
+                {STYLE_PRESETS_12.map(s=><option key={s}>{s}</option>)}
+              </select>
+            </div>
+            <div className="recipe-slots">
+              {recipeSlots.map(([slot,label]) => (
+                <span key={slot} className="recipe-slot">{label}：{recipe[slot]
+                  ? <>{recipe[slot]!.image && <img src={recipe[slot]!.image} alt=""/>}{recipe[slot]!.name}
+                      <button aria-label={`移除${label}`} onClick={()=>setRecipe(r=>({...r,[slot]:undefined}))}>×</button></>
+                  : '未选'}</span>
+              ))}
+              <button className="primary" onClick={applyRecipe}>应用配方到角色</button>
+              <button onClick={exportRecipeSheet}>导出参考拼图 1800×1200</button>
+            </div>
+          </section>
           <section className="asset-grid">
             {filteredAssets.slice(0, 240).map(a => (
               <article key={a.id} className="asset">
                 <div className="asset-thumb" style={{background:`linear-gradient(150deg, ${a.colors[0]||'#888'} 0%, ${a.colors[1]||'#333'} 78%)`}}>
                   {a.image
                     ? <><img className={`asset-img${a.category==='表情'||a.category==='妆容'?' face':''}`} src={a.image} alt={a.name} loading="lazy"/><span className="real-badge">真实素材</span></>
-                    : <><span className="thumb-glyph">{a.category.slice(0,2)}</span>
+                    : <><span className="thumb-glyph">{(a.libraryLabel||a.category).slice(0,2)}</span>
                       <span className="swatches">{a.colors.map((col,i)=><i key={i} style={{background:col}}/>)}</span></>}
                 </div>
-                <span className="badge">{a.mine?'我的资产':a.category}{a.image?' · 真实图':' · 色卡示意'}</span>
+                <span className="badge">{a.mine?'我的资产':`${a.libraryLabel||a.category} · ${a.taxonomyCategory||a.category}`}{a.image?' · 真实图':' · 色卡示意'}</span>
                 <h3>{a.name}</h3>
                 <div className="tags">{a.tags.slice(0,5).map(t=><span key={t}>{t}</span>)}</div>
                 <p className="prompt-zh">{a.promptZh}</p>
-                <button className="primary" onClick={()=>{applyAsset(a); setView('workbench');}}>应用到三视图</button>
+                {a.library==='pose' && <p className="hint">{a.system} · {a.poseNo} · 视角{a.angle} · 白模{a.image?'真实图':'示意'} / Depth{a.depthImage?'有':'待派生'}</p>}
+                {a.library==='portrait' && <p className="hint">{a.section} · {a.hairLength} · {a.hairstyle}{a.featured?' · 精选':''}{a.popular?' · 热门':''}</p>}
+                {a.library==='character' && <p className="hint">{a.style} · {a.gender} · {a.breakdown}</p>}
+                <div className="cta-row">
+                  <button className="primary" onClick={()=>{applyAsset(a); setView('workbench');}}>应用到三视图</button>
+                  <button onClick={()=>addToRecipe(a)}>加入配方</button>
+                </div>
               </article>))}
           </section>
           {filteredAssets.length > 240 && <p className="hint">已显示前 240 条，共 {filteredAssets.length} 条，用搜索/分类缩小范围。</p>}
-          {filteredAssets.length===0 && <p className="hint">没有匹配素材，换个关键词。</p>}
+          {filteredAssets.length===0 && <p className="hint">没有匹配素材，换个关键词{safeMode?'，或关闭安全模式看性感系分类':''}。</p>}
         </main>
       )}
 
@@ -372,7 +488,7 @@ export default function App() {
                   <div className="tags">{c.tags.map(t=><span key={t}>{t}</span>)}</div>
                   <p className="hint">完整度 {completeness(c)}% · v{c.version}</p>
                   <div className="card-actions" onClick={e=>e.stopPropagation()}>
-                    <button onClick={()=>{setCurrentId(c.id);setView('stage');setAutoRotate(true);}}>360° 舞台</button>
+                    <button onClick={()=>{setCurrentId(c.id);setView('stage');setAutoRotate(true);}}>360° 多视角舞台</button>
                     <button onClick={()=>{const n=JSON.parse(JSON.stringify(c));n.id=uid();n.name+=' 副本';n.example=false;setChars(cs=>[n,...cs]);}}>复制</button>
                     <button onClick={()=>{setMyAssets(a=>[{id:uid(),name:c.name,tags:c.tags,snapshot:JSON.parse(JSON.stringify(c))},...a]);setNotice('已存入我的资产。');}}>存资产</button>
                     {!c.example && <button className="danger" onClick={()=>{if(confirm('删除该角色？'))setChars(cs=>cs.filter(x=>x.id!==c.id));}}>删除</button>}
@@ -409,7 +525,7 @@ export default function App() {
           </div>
         </div>
       )}
-      <footer>角匠 · 三视图设计工作台 × 360° 旋转舞台 · 精选素材为 AI 生成真实图，其余色卡示意</footer>
+      <footer>角匠 · 三视图设计工作台 × 360° 多视角舞台（视角切换，非连续3D旋转） · 精选素材为 AI 生成真实图，其余色卡示意</footer>
     </div>
   );
 }

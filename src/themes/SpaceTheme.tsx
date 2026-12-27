@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, DragEvent, WheelEvent } from 'react';
 import {
-  ACCESSORIES, DEMO_COSTUMES, DEMO_EXPRESSIONS, STYLES,
+  ACCESSORIES, DEMO_COSTUMES, DEMO_EXPRESSIONS, STYLES, costumeRealImage, lookText,
   StageFigure, TriFigure, stageDragHandlers,
 } from './contract';
 import type { ThemeProps } from './contract';
@@ -77,7 +77,7 @@ export function SpaceTheme(props: ThemeProps | { p: ThemeProps }) {
 
   const angleNorm = ((Math.round(p.angle) % 360) + 360) % 360;
   const complete = completeness(c);
-  const showSchematic = isStage ? !p.stageImg : !c.imageUrl;
+  const showSchematic = isStage ? !p.stageImg : !(costumeRealImage(c.costume) || c.imageUrl);
 
   /** Dock：带真实图的素材（按图去重、服装/发型/表情优先）+ 演示换装图。 */
   const dockItems = useMemo<DockItem[]>(() => {
@@ -372,7 +372,7 @@ export function SpaceTheme(props: ThemeProps | { p: ThemeProps }) {
       >
         <div className="sp-nameplate">
           <h2>{c.name}</h2>
-          <p>{c.persona}</p>
+          <p title={c.persona}>{lookText(c)}</p>
           <div className="sp-nameplate-meta">
             <span className="sp-complete" title="全套参数完整度">完整度 {complete}%</span>
             {c.tags.slice(0, 3).map(t => <span key={t} className="sp-tag">{t}</span>)}
@@ -386,7 +386,7 @@ export function SpaceTheme(props: ThemeProps | { p: ThemeProps }) {
           className="sp-figure"
           style={{ '--sp-scale': scale } as CSSProperties}
           {...(isStage ? drag : {})}
-          title={isStage ? '拖拽旋转 · 滚轮缩放' : '滚轮缩放 · 可把底部素材拖到人物身上'}
+          title={isStage ? '拖拽切换视角 · 滚轮缩放' : '滚轮缩放 · 可把底部素材拖到人物身上'}
         >
           {isStage
             ? <StageFigure p={p} height={560} />
@@ -485,7 +485,7 @@ export function SpaceTheme(props: ThemeProps | { p: ThemeProps }) {
         ) : (
           <>
             <button type="button" className="sp-action sp-action-primary" onClick={p.goWorkbench}>← 回工作台</button>
-            <span className="sp-action-hint">拖拽旋转 · 滚轮缩放 · 拖素材换装</span>
+            <span className="sp-action-hint">多视角切换（非连续旋转）· 滚轮缩放 · 拖素材换装</span>
           </>
         )}
       </div>

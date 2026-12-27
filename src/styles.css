@@ -167,16 +167,12 @@ footer{text-align:center;color:#5d6276;font-size:12px;padding:22px;letter-spacin
   .topbar{padding:12px 16px}
 }
 
-/* ===== 三主题系统 ===== */
+/* ===== 空间定妆舱（唯一体验） ===== */
 .app{position:relative;min-height:100vh;transition:background .6s,color .4s}
 .ambient{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .ambient i{position:absolute;width:5px;height:5px;border-radius:50%;opacity:0;animation:floaty 9s ease-in-out infinite}
 @keyframes floaty{0%,100%{opacity:0;transform:translateY(14px)}35%{opacity:.75}65%{opacity:.35;transform:translateY(-22px)}}
 .app>*{position:relative;z-index:1}
-.theme-switch{display:flex;gap:4px;padding:4px;border-radius:999px;border:1px solid var(--line);background:rgba(127,127,160,.10);backdrop-filter:blur(12px)}
-.tsw{border:none;background:transparent;border-radius:999px;padding:7px 13px;font-size:12.5px;color:var(--muted);white-space:nowrap}
-.tsw:hover{transform:none;color:var(--text)}
-.tsw.on{background:var(--accent);color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.22)}
 .cdot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1px solid rgba(127,127,160,.45)}
 .asset-thumb{height:92px;border-radius:13px;display:flex;align-items:flex-end;justify-content:space-between;padding:10px;margin-bottom:11px;position:relative;overflow:hidden}
 .asset-thumb::after{content:"";position:absolute;inset:0;background:radial-gradient(180px 90px at 30% 0%,rgba(255,255,255,.38),transparent 65%)}
@@ -196,14 +192,13 @@ footer{text-align:center;color:#5d6276;font-size:12px;padding:22px;letter-spacin
 .stage-chips{max-height:118px}
 @media(max-height:820px){.stage-figure svg,.stage-reflection svg{max-height:44vh;width:auto}}
 
-/* --- 1 空间定妆舱 --- */
+/* --- 空间定妆舱 --- */
 .theme-space{--bg:#eef0f4;--panel:rgba(255,255,255,.62);--panel2:rgba(255,255,255,.78);--line:rgba(90,100,140,.16);--text:#23263a;--muted:#7a7f96;--accent:#7c6cf0;--accent2:#1fa8a0;--warm:#e8d9b8;color:var(--text);
  background:radial-gradient(900px 560px at 18% 8%,rgba(255,205,230,.55),transparent 60%),radial-gradient(1000px 620px at 84% 14%,rgba(178,216,255,.6),transparent 62%),radial-gradient(760px 520px at 55% 96%,rgba(196,255,240,.5),transparent 60%),linear-gradient(180deg,#f6f4f8,#e9edf4)}
 .theme-space .ambient i{background:radial-gradient(circle,#fff,rgba(190,200,255,.1));box-shadow:0 0 14px rgba(180,190,255,.9)}
 .theme-space .topbar{background:rgba(255,255,255,.55);border-bottom:1px solid rgba(255,255,255,.7)}
 .theme-space .logo{background:linear-gradient(135deg,#cfd8ff,#ffd9ec);color:#3a3f66;box-shadow:0 8px 26px rgba(150,160,230,.45)}
 .theme-space .nav.on{background:rgba(255,255,255,.85);color:#23263a;box-shadow:0 4px 18px rgba(120,130,190,.25)}
-.theme-space .tsw.on{background:linear-gradient(135deg,#8f7ff2,#5fb8d8)}
 .theme-space .params{background:rgba(255,255,255,.42);backdrop-filter:blur(18px);border-right:1px solid rgba(255,255,255,.75)}
 .theme-space input{background:rgba(255,255,255,.75);color:#23263a}
 .theme-space button{background:rgba(255,255,255,.66);color:#33375a;border-color:rgba(120,130,180,.22);border-radius:14px}
@@ -227,68 +222,6 @@ footer{text-align:center;color:#5d6276;font-size:12px;padding:22px;letter-spacin
 .theme-space .drag-hint{color:#6a6f8c}
 .theme-space .card-img{background:radial-gradient(360px 240px at 50% 0%,rgba(255,255,255,.95),transparent 68%),#e8ecf6}
 .theme-space footer{color:#9aa0b8}
-
-/* --- 2 游戏级换装 --- */
-.theme-game{--bg:#1b1430;--panel:rgba(38,28,66,.78);--panel2:rgba(52,38,88,.85);--line:rgba(232,201,138,.34);--text:#fdf6e3;--muted:#cbb9e8;--accent:#e8a33d;--accent2:#ff9ecb;--warm:#f2d8a7;
- background:radial-gradient(1000px 560px at 50% -8%,rgba(255,183,220,.4),transparent 60%),radial-gradient(820px 520px at 8% 88%,rgba(120,220,190,.28),transparent 60%),radial-gradient(820px 520px at 94% 84%,rgba(150,140,255,.34),transparent 60%),linear-gradient(180deg,#2a1c4e,#17102c 72%)}
-.theme-game .ambient i{background:radial-gradient(circle,#fff7d6,rgba(255,210,120,.05));box-shadow:0 0 16px rgba(255,214,130,.95);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);width:11px;height:11px}
-.theme-game .topbar{background:rgba(26,17,48,.8);border-bottom:1px solid rgba(232,201,138,.4)}
-.theme-game .logo{background:linear-gradient(135deg,#f6d488,#e8a33d);color:#4a2c08;border-radius:50%;box-shadow:0 0 0 2px rgba(246,212,136,.6),0 8px 26px rgba(232,163,61,.5)}
-.theme-game .brand h1{font-family:"Songti SC","STSong",serif}
-.theme-game .nav.on{background:rgba(232,163,61,.18);box-shadow:inset 0 0 0 1px rgba(246,212,136,.75);color:#ffe9bb}
-.theme-game .tsw.on{background:linear-gradient(135deg,#f2c063,#e07fa8)}
-.theme-game .params{background:rgba(30,20,56,.72);backdrop-filter:blur(14px)}
-.theme-game .primary,.theme-game .ptab.on{background:linear-gradient(135deg,#f2c063,#e07fa8);color:#3d1e33;border:none;font-weight:800}
-.theme-game .chip{color:#f3e6ff;border-radius:12px}
-.theme-game .chip.on{background:rgba(255,158,203,.18);border-color:#f2c063;color:#ffe9bb;box-shadow:0 0 0 1px #f2c063,0 6px 20px rgba(232,163,61,.4)}
-.theme-game .tri-cell{background:radial-gradient(420px 300px at 50% 0%,rgba(255,214,235,.3),transparent 66%),linear-gradient(180deg,#332257,#1c1236);border:1px solid rgba(246,212,136,.55);border-radius:18px;box-shadow:inset 0 0 0 4px rgba(246,212,136,.12),0 22px 50px rgba(0,0,0,.45)}
-.theme-game .tri-cell::before{content:"✦";position:absolute;top:10px;right:14px;color:#f6d488;text-shadow:0 0 12px rgba(246,212,136,.9)}
-.theme-game .asset-mini,.theme-game .asset,.theme-game .card,.theme-game .dossier,.theme-game .modal-box{background:linear-gradient(180deg,rgba(58,42,96,.9),rgba(36,26,64,.92));border:1px solid rgba(246,212,136,.45);box-shadow:inset 0 0 0 3px rgba(246,212,136,.1),0 16px 38px rgba(0,0,0,.4)}
-.theme-game .asset:hover,.theme-game .card:hover{transform:translateY(-5px) scale(1.015);border-color:#f6d488}
-.theme-game .cta{background:linear-gradient(180deg,#4a3578,#322257);border:1px solid rgba(246,212,136,.6);color:#ffe9bb}
-.theme-game .cta.stage-cta{background:linear-gradient(135deg,#f2c063,#e07fa8);color:#3d1e33}
-.theme-game .stage-page{background:radial-gradient(900px 540px at 50% 6%,rgba(255,183,220,.42),transparent 62%),radial-gradient(760px 420px at 50% 108%,rgba(140,230,200,.3),transparent 62%),linear-gradient(180deg,#2e1f56,#150d2a 74%)}
-.theme-game .spotlight{background:conic-gradient(from 180deg at 50% 0%,transparent 40%,rgba(255,226,180,.34) 50%,transparent 60%)}
-.theme-game .ring1{border:2px solid rgba(246,212,136,.8);box-shadow:0 0 44px rgba(246,212,136,.5),inset 0 0 44px rgba(255,183,220,.3);background:radial-gradient(ellipse,rgba(240,236,255,.28),rgba(200,190,230,.1) 62%,transparent 72%)}
-.theme-game .ring2{border-color:rgba(255,158,203,.5)}
-.theme-game .stage-panel{background:rgba(34,24,62,.84);border:1px solid rgba(246,212,136,.5);border-radius:22px}
-.theme-game .badge{background:rgba(242,192,99,.2);color:#ffe1a1}
-
-/* --- 3 电影片场 --- */
-.theme-cinema{--bg:#060607;--panel:#101013;--panel2:#15151a;--line:rgba(255,255,255,.1);--text:#f4f1ea;--muted:#9c978c;--accent:#d8d2c4;--accent2:#e8c98a;--warm:#f2d8a7;
- background:radial-gradient(1000px 600px at 50% -12%,#23201a 0,#060607 58%)}
-.theme-cinema .ambient i{background:#f2e4c4;width:3px;height:3px;box-shadow:0 0 8px rgba(242,228,196,.8)}
-.theme-cinema .topbar{background:rgba(6,6,7,.88);border-bottom:1px solid rgba(255,255,255,.09)}
-.theme-cinema .logo{background:#f4f1ea;color:#0a0a0b;border-radius:4px;box-shadow:none;font-family:"Songti SC","STSong",serif}
-.theme-cinema .brand h1{font-family:"Songti SC","STSong",serif;letter-spacing:.3em}
-.theme-cinema .nav{letter-spacing:.14em}
-.theme-cinema .nav.on{background:transparent;color:#fff;box-shadow:inset 0 -2px 0 #e8c98a;border-radius:0}
-.theme-cinema .tsw.on{background:#f4f1ea;color:#0a0a0b}
-.theme-cinema .params{background:rgba(10,10,12,.9)}
-.theme-cinema button{border-radius:6px}
-.theme-cinema .primary,.theme-cinema .ptab.on{background:#f4f1ea;color:#0a0a0b;border:none;font-weight:700}
-.theme-cinema .chip{border-radius:6px;color:#d8d2c4}
-.theme-cinema .chip.on{background:rgba(232,201,138,.14);border-color:#e8c98a;color:#ffe9bb;box-shadow:0 0 0 1px rgba(232,201,138,.6)}
-.theme-cinema .tri-cell{background:radial-gradient(420px 320px at 50% 0%,rgba(242,216,167,.2),transparent 66%),linear-gradient(180deg,#17161a,#080809);border:1px solid rgba(255,255,255,.12);border-radius:8px}
-.theme-cinema .tri-cell figcaption{font-family:Georgia,serif;letter-spacing:.42em}
-.theme-cinema .asset-mini,.theme-cinema .asset,.theme-cinema .card,.theme-cinema .dossier,.theme-cinema .modal-box{background:#101013;border:1px solid rgba(255,255,255,.1);border-radius:8px}
-.theme-cinema .cta{border-radius:6px;letter-spacing:.2em}
-.theme-cinema .cta.stage-cta{background:#e8c98a;color:#1c1608}
-.theme-cinema .stage-page{background:radial-gradient(820px 520px at 50% 14%,#2a251c 0,#050506 64%)}
-.theme-cinema .stage-page.light-cool{background:radial-gradient(820px 520px at 50% 14%,#1a2432 0,#050608 64%)}
-.theme-cinema .stage-page.light-neon{background:radial-gradient(820px 520px at 50% 14%,#2c1830 0,#070509 64%)}
-.theme-cinema .spotlight{width:640px;background:conic-gradient(from 180deg at 50% 0%,transparent 41%,rgba(255,226,170,.3) 50%,transparent 59%)}
-.theme-cinema .ring1{border-color:rgba(232,201,138,.75);box-shadow:0 0 50px rgba(232,201,138,.4),inset 0 0 50px rgba(232,201,138,.16)}
-.theme-cinema .stage-reflection{opacity:.24}
-.theme-cinema .viewfinder{display:block;position:absolute;inset:18px 26px;pointer-events:none;z-index:3}
-.theme-cinema .vf{position:absolute;width:34px;height:34px;border:2px solid rgba(244,241,234,.55)}
-.theme-cinema .vf.tl{top:0;left:0;border-right:none;border-bottom:none}
-.theme-cinema .vf.tr{top:0;right:0;border-left:none;border-bottom:none}
-.theme-cinema .vf.bl{bottom:0;left:0;border-right:none;border-top:none}
-.theme-cinema .vf.br{bottom:0;right:0;border-left:none;border-top:none}
-.theme-cinema .viewfinder span{position:absolute;top:4px;left:46px;color:rgba(244,241,234,.75);font-size:11px;letter-spacing:.3em}
-.theme-cinema .stage-panel{background:rgba(12,12,14,.82);border:1px solid rgba(255,255,255,.13);border-radius:12px}
-.theme-cinema .badge{background:rgba(232,201,138,.16);color:#e8c98a}
 
 /* ===== 真实素材缩略图 + 核验修复 ===== */
 .chip{display:inline-flex;align-items:center;gap:6px}
@@ -319,3 +252,11 @@ footer{text-align:center;color:#5d6276;font-size:12px;padding:22px;letter-spacin
 .stage-figure svg,.stage-reflection svg{max-height:52dvh;width:auto}
 .stage-photo{max-height:52dvh}
 @media(max-height:820px){.stage-figure{bottom:72px}.ring1{bottom:62px}.ring2{bottom:50px}.dial{bottom:16px}.drag-hint{bottom:28px}.stage-note{display:none}}
+.lib-group{display:flex;align-items:flex-start;gap:10px;margin:8px 0}
+.lib-group-label{flex:none;font-size:12px;letter-spacing:.18em;opacity:.65;padding-top:9px;min-width:64px}
+.safe-toggle{display:inline-flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap}
+.recipe-bar{margin:16px 0;padding:14px;border:1px solid rgba(140,140,160,.35);border-radius:16px}
+.recipe-slots{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.recipe-slot{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(139,124,240,.14);font-size:13px}
+.recipe-slot img{width:30px;height:30px;object-fit:cover;border-radius:8px}
+.recipe-slot button{border:0;background:transparent;cursor:pointer;font-size:15px}

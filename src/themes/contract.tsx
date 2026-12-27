@@ -1,10 +1,28 @@
 import type { RefObject } from 'react';
 import type { Character, LayerKey } from '../types';
-import type { Asset } from '../assets';
+import { costumeRealImage, type Asset } from '../assets';
+
+export { costumeRealImage };
+/** 人设文案随当前造型实时生成（不写死旧造型）。 */
+export function lookText(c: Character): string {
+  return `${c.body.temperament}气质 · ${c.hair.color}${c.hair.style} · ${c.makeup.style} · 一身${c.costume.color}${c.costume.material}${c.costume.outfit} · ${c.expression.base}表情`;
+}
+/** 主图真实图：当前服装真实图优先；月白汉服演示用三视图；无真实图返回空走示意。 */
+export function mainRealImage(c: Character): string {
+  const costume = costumeRealImage(c.costume);
+  if (c.costume.outfit === '汉服' && c.costume.color === '月白' && c.imageUrl?.includes('threeview')) return c.imageUrl;
+  if (costume) return costume;
+  if (c.imageUrl?.startsWith('/assets/card-')) {
+    // 角色卡图只在服装与卡一致时展示，避免换装后主图不跟随
+    const cardCostume: Record<string,string> = {'/assets/card-hanfu-white.webp':'月白汉服','/assets/card-suit-white.webp':'奶白西装套装','/assets/card-qipao-red.webp':'正红旗袍','/assets/card-gown-black.webp':'玄黑晚礼服'};
+    return cardCostume[c.imageUrl] === `${c.costume.color}${c.costume.outfit}` ? c.imageUrl : '';
+  }
+  return c.imageUrl && !c.imageUrl.includes('threeview') ? c.imageUrl : '';
+}
 import type { Check } from '../engine';
 import Figure, { type FigureView } from '../Figure';
 
-/** 三套主题体验共用的状态/动作契约：数据与素材共用，布局与交互各自独立实现。 */
+/** 空间定妆舱状态/动作契约。 */
 export interface ThemeProps {
   mode: 'workbench' | 'stage';
   current: Character;
@@ -49,13 +67,14 @@ export interface ThemeProps {
 export const STYLES = ['写实摄影','电影胶片','日系动漫','国风水墨','3D渲染','油画','赛博霓虹','复古港风','韩系清新','暗黑哥特','水彩','像素'];
 export const ACCESSORIES = ['无','珍珠耳环','金耳环','项链','眼镜','墨镜','礼帽','棒球帽','发簪','步摇','围巾','手套','佩剑','折扇','耳机','面具','腰带'];
 
-/** 三视图人物（真人图或参数化 SVG），各主题自行决定外层排布。 */
+/** 三视图人物（真人图或参数化 SVG），空间舱排布。 */
 export function TriFigure({ p, height = 460, className = '' }: { p: ThemeProps; height?: number; className?: string }) {
   const c = p.current;
-  if (c.imageUrl) {
+  const mainImg = mainRealImage(c);
+  if (mainImg) {
     return (
       <div className={className} ref={p.triRef}>
-        <img src={c.imageUrl} alt={`${c.name}三视图定妆图`} style={{ maxWidth: '100%', maxHeight: height, objectFit: 'contain', borderRadius: 24,
+        <img src={mainImg} alt={`${c.name}当前造型真实图`} style={{ maxWidth: '100%', maxHeight: height, objectFit: 'contain', borderRadius: 24,
           boxShadow: '0 24px 70px rgba(0,0,0,.28)',
           WebkitMaskImage: 'radial-gradient(ellipse 96% 98% at 50% 48%, #000 86%, transparent 100%)',
           maskImage: 'radial-gradient(ellipse 96% 98% at 50% 48%, #000 86%, transparent 100%)' }} />
@@ -74,7 +93,7 @@ export function TriFigure({ p, height = 460, className = '' }: { p: ThemeProps; 
   );
 }
 
-/** 360 舞台人物（按角度视角），各主题自行决定舞台排布；拖拽逻辑由主题实现或用 useStageDrag。 */
+/** 360 舞台人物（按角度视角），空间舱舞台排布。 */
 export function StageFigure({ p, height = 470 }: { p: ThemeProps; height?: number }) {
   return (
     <div style={{ transform: `scaleX(${p.flip * p.squash})`, transition: 'transform .08s linear' }}>

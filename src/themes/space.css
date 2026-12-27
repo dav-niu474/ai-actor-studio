@@ -342,3 +342,12 @@
   .sp-halo-a, .sp-bubble, .sp-persona-dot, .sp-ring-inner { animation: none; }
   .sp-fly, .sp-pulse { animation-duration: .01s; }
 }
+/* 核验修复：Dock 不遮主行动钮，气泡面板不溢出且关闭钮常显 */
+.sp-actions { bottom: 136px; z-index: 34; }
+.sp-dock { z-index: 24; bottom: 10px; }
+.sp-arena { padding-bottom: 168px; }
+.sp-panel { max-height: min(62dvh, calc(100dvh - 190px)); z-index: 45; }
+.sp-panel-head { flex: none; position: sticky; top: 0; z-index: 2; }
+.sp-panel-close { opacity: .92; background: rgba(139,124,240,.18); font-weight: 700; }
+.sp-bubble-wrap.sp-open { z-index: 46; }
+@media (max-width: 820px) { .sp-actions { bottom: 124px; } .sp-arena { padding-bottom: 150px; } }

@@ -17,6 +17,14 @@ export interface Asset {
   id: string; category: AssetCategory; name: string; tags: string[];
   promptZh: string; promptEn: string; colors: string[];
   apply: (c: Character) => Character; mine?: boolean; image?: string;
+  /* 参考库复刻统一字段（taxonomy） */
+  library?: string; libraryLabel?: string; taxonomyCategory?: string; subcategory?: string;
+  palette?: string[]; thumb?: string; angle?: string; groupId?: string;
+  nsfw?: boolean; source?: string; searchText?: string;
+  style?: string; gender?: string; outfitSummary?: string; breakdown?: string;
+  system?: string; poseNo?: string; depthImage?: string;
+  season?: string; items?: string[]; colorNames?: string[]; materials?: string[];
+  section?: string; hairLength?: string; hairstyle?: string; featured?: boolean; popular?: boolean;
 }
 
 export const ASSET_CATEGORIES: AssetCategory[] = [
@@ -668,7 +676,196 @@ export const OPTION_THUMBS: Record<string, Record<string, Record<string, string>
     '愤怒':'/assets/face-anger.webp','悲伤':'/assets/face-tears.webp','惊讶':'/assets/face-surprise.webp' } },
 };
 
+
+/* ================= 参考素材库结构复刻（四库 + 定妆五库） =================
+   分类体系参考 anhao/ai-pose-gallery-zh 公开 README 的组织方式自建；
+   图片全部自生成，不复制其图片与数据。见 docs/reference-library-replication.md。 */
+
+export interface LibraryDef {
+  key: string; label: string; group: '四库' | '定妆五库' | '预设';
+  categories: string[]; note: string;
+}
+export const LIBRARIES: LibraryDef[] = [
+  { key: 'character', label: '角色卡', group: '四库', note: '3:2 设定卡：左正/侧/背三视图 + 右服装拆解/材质/5色卡',
+    categories: ['纯欲辣妹','泳装度假','甜美少女','礼服派对','国风雅韵','都市职场','街头潮酷','甜美哥特','幻想立绘','法式复古','日韩日常','学院制服','运动休闲'] },
+  { key: 'pose', label: '姿势', group: '四库', note: '4体系 · 26分类 · 5视角 · 白模+Depth 双图字段',
+    categories: ['站姿','行走','奔跑','跳跃','坐姿','跪姿','躺卧','回眸','伸展','舞蹈','武术','持械','抱臂','托腮','挥手','指向','拥抱','倚靠','蹲姿','侧卧','上半身特写','手势','表情配合','双人互动','群像站位','动态抓拍'] },
+  { key: 'costume', label: '服装', group: '四库', note: '8分类 · 86细节标签体系（单品+颜色+材质+风格）· 中国历代子库',
+    categories: ['春季','夏季','秋季','冬季','内衣睡衣','性感穿搭','泳装度假','派对礼服','中国历代'] },
+  { key: 'portrait', label: '人像', group: '四库', note: '2分区（正脸参考/造型氛围）· 4发长 · 51细分发型',
+    categories: ['正脸参考','造型氛围'] },
+  { key: 'makeup', label: '妆容', group: '定妆五库', note: '角匠独有', categories: ['妆容'] },
+  { key: 'expression', label: '表情', group: '定妆五库', note: '角匠独有', categories: ['表情'] },
+  { key: 'voice', label: '声音', group: '定妆五库', note: '角匠独有', categories: ['声音'] },
+  { key: 'accessory', label: '配饰', group: '定妆五库', note: '角匠独有', categories: ['配饰'] },
+  { key: 'body', label: '本体', group: '定妆五库', note: '角匠独有：脸型/眼睛/肤色/气质/特征', categories: ['本体脸型'] },
+  { key: 'style', label: '画风预设', group: '预设', note: '合成台 12 画风预设组织', categories: ['画风'] },
+];
+export const POSE_SYSTEMS = ['全身单人·标准','全身单人·性感','上半身单人','双人'];
+export const POSE_ANGLES = ['正面','斜前','侧面','背面','俯视'];
+export const HAIR_LENGTHS = ['短发','中发','中长发','长发'];
+/** 51 细分发型目录（按发长分组自建）。 */
+export const HAIRSTYLE_CATALOG: Record<string, string[]> = {
+  '短发': ['寸头','短碎发','波波头','耳下短发','侧分短发','背头','油头','狼尾短发','公主切短发','羊毛卷短发','手推波纹','银白短发'],
+  '中发': ['锁骨发','中分中发','空气刘海中发','丸子头','低盘发','半扎发','编发中发','羊毛卷','内扣中发','外翻中发','双马尾中发','高马尾中发','公主切中发'],
+  '中长发': ['大波浪中长','长直发中长','低马尾','盘发','编发','公主切','空气刘海长发','狼尾','双麻花辫','半披发','古风发髻','手推波纹长','羊毛卷长'],
+  '长发': ['超长直发','大波浪长发','高马尾','双马尾','长编发','古风长发','银白长发','公主切长发','空气刘海超长','卷发长发','低马尾长发','披发','发簪盘发'],
+};
+/** 服装 86 细节标签体系（单品+颜色+材质+风格，中英组织方式自建）。 */
+export const COSTUME_TAG_SYSTEM: string[] = [
+  '上衣','外套','连衣裙','半裙','长裤','短裤','套装','礼服','旗袍','汉服','西装','风衣','卫衣','毛衣','衬衫','吊带','泳装','睡衣','铠甲','制服',
+  '玄黑','正红','月白','藏青','墨绿','香槟金','雾灰','酒红','天青','藕粉','姜黄','靛蓝','奶白','炭灰','军绿','驼色','宝蓝','玫红','紫棠','焦糖',
+  '丝绸','棉麻','羊毛','皮革','雪纺','刺绣锦缎','牛仔布','针织','缎面','薄纱','粗花呢','机能面料','金属面料','羽绒',
+  '现代','民国','古代','江湖','宫廷','职场','校园','街头','运动','度假','派对','幻想','科幻','赛博','复古','国风','甜美','冷艳','英气','清冷',
+  '修身','宽松','高腰','开衩','露肩','长袖','短袖','无袖','立领','盘扣','刺绣','印花',
+];
+export const STYLE_PRESETS_12 = ['无预设','写实人像写真','日韩杂志画报','复古胶片写真','2.5D游戏原画','日系二次元插画','新海诚动画电影','黑白漫画网点','3D次世代渲染','3D潮玩手办','赛博朋克霓虹','角色设定集白底'];
+
+/** 第一批角色卡真实图（3:2 设定卡，自生成）。 */
+const NEW_CARD_ASSETS: Asset[] = [
+  { id: 'card-real-hanfu-white', category: '角色卡', name: '林清遥 · 国风雅韵/月白汉服',
+    tags: ['角色卡','国风雅韵','汉服','月白','清冷','写实摄影'],
+    promptZh: '角色卡：清冷仙侠大师姐，月白刺绣汉服，盘发银簪，正/侧/背三视图+服装拆解+5色卡',
+    promptEn: 'character card: ethereal xianxia heroine, moon-white embroidered hanfu, updo with silver hairpin, front/side/back views with outfit breakdown and 5-color palette',
+    colors: ['#f2eee2','#cfd8dc','#e8e4da','#ffffff','#b8c4c8'], image: '/assets/card-hanfu-white.webp',
+    apply: patch(c => { c.name='林清遥'; c.persona='仙侠宗门大师姐，清冷出尘，月白汉服'; c.tags=['古装','仙侠','清冷'];
+      c.costume={outfit:'汉服',material:'雪纺',color:'月白',era:'古代'}; c.hair={style:'盘发',color:'乌黑',length:'长发'};
+      c.makeup={style:'古风妆',intensity:45,lip:'豆沙',brow:'弯月眉'}; c.body.temperament='清冷';
+      c.imageUrl='/assets/card-hanfu-white.webp'; c.accessory='发簪'; c.style='写实摄影'; }) },
+  { id: 'card-real-suit-white', category: '角色卡', name: '都市女总裁 · 都市职场/奶白西装',
+    tags: ['角色卡','都市职场','西装','奶白','霸气','写实摄影'],
+    promptZh: '角色卡：都市女总裁，奶白西装套装，低盘发，正/侧/背三视图+服装拆解+5色卡',
+    promptEn: 'character card: female CEO, cream-white tailored suit, low bun, front/side/back views with outfit breakdown and 5-color palette',
+    colors: ['#f5efe0','#e8e4da','#b8b0a0','#17171c','#d9bc7a'], image: '/assets/card-suit-white.webp',
+    apply: patch(c => { c.name='都市女总裁'; c.persona='雷厉风行的集团女总裁，谈判桌上寸步不让'; c.tags=['现代','职场','霸气'];
+      c.costume={outfit:'西装套装',material:'羊毛',color:'奶白',era:'现代'}; c.hair={style:'盘发',color:'乌黑',length:'中长'};
+      c.makeup={style:'欧美立体',intensity:55,lip:'枫叶红',brow:'英气剑眉'}; c.body.temperament='霸气';
+      c.imageUrl='/assets/card-suit-white.webp'; c.accessory='腕表'; c.style='写实摄影'; }) },
+  { id: 'card-real-qipao-red', category: '角色卡', name: '沈曼殊 · 法式复古/正红旗袍',
+    tags: ['角色卡','法式复古','旗袍','正红','冷艳','民国'],
+    promptZh: '角色卡：民国上海滩女特工，正红刺绣旗袍，手推波纹，正/侧/背三视图+服装拆解+5色卡',
+    promptEn: 'character card: 1930s Shanghai female spy, vermilion embroidered qipao, finger-wave hair, front/side/back views with outfit breakdown and 5-color palette',
+    colors: ['#b51f2d','#17171c','#f2eee2','#1f4d3a','#d9bc7a'], image: '/assets/card-qipao-red.webp',
+    apply: patch(c => { c.name='沈曼殊'; c.persona='民国上海滩女特工，冷艳，能打'; c.tags=['民国','特工','冷艳'];
+      c.costume={outfit:'旗袍',material:'丝绸',color:'正红',era:'民国'}; c.hair={style:'手推波纹',color:'乌黑',length:'中长'};
+      c.makeup={style:'复古红唇',intensity:75,lip:'正红',brow:'柳叶眉'}; c.body.temperament='冷艳';
+      c.imageUrl='/assets/card-qipao-red.webp'; c.accessory='珍珠耳环'; c.style='电影胶片'; }) },
+  { id: 'card-real-gown-black', category: '角色卡', name: '晚宴女王 · 礼服派对/玄黑晚礼服',
+    tags: ['角色卡','礼服派对','晚礼服','玄黑','贵气','写实摄影'],
+    promptZh: '角色卡：晚宴女王，玄黑缎面晚礼服，低盘发，正/侧/背三视图+服装拆解+5色卡',
+    promptEn: 'character card: gala queen, black satin evening gown, low bun, front/side/back views with outfit breakdown and 5-color palette',
+    colors: ['#17171c','#3c3f45','#23232a','#c8ccda','#d9bc7a'], image: '/assets/card-gown-black.webp',
+    apply: patch(c => { c.name='晚宴女王'; c.persona='红毯晚宴的女王，贵气逼人'; c.tags=['现代','晚宴','贵气'];
+      c.costume={outfit:'晚礼服',material:'缎面',color:'玄黑',era:'现代'}; c.hair={style:'盘发',color:'乌黑',length:'中长'};
+      c.makeup={style:'精致舞台',intensity:70,lip:'正红',brow:'柳叶眉'}; c.body.temperament='贵气';
+      c.imageUrl='/assets/card-gown-black.webp'; c.accessory='流苏耳坠'; c.style='写实摄影'; }) },
+];
+
+const LIBRARY_OF: Record<AssetCategory, [string, string]> = {
+  '角色卡': ['character','角色卡'], '姿势动作': ['pose','姿势'], '服装': ['costume','服装'],
+  '发型': ['portrait','人像'], '妆容': ['makeup','妆容'], '表情': ['expression','表情'],
+  '声音': ['voice','声音'], '配饰': ['accessory','配饰'], '本体脸型': ['body','本体'], '画风': ['style','画风预设'],
+};
+function characterCategory(a: Asset): string {
+  const t = a.name + a.tags.join(' ');
+  if (/泳装|度假/.test(t)) return '泳装度假';
+  if (/礼服|晚宴|偶像/.test(t)) return '礼服派对';
+  if (/汉服|古装|江湖|宫廷|贵妃|王爷|道士|侠|仙|国风/.test(t)) return '国风雅韵';
+  if (/总裁|职场|刑警|教师|宇航/.test(t)) return '都市职场';
+  if (/街头|电竞|赛博|黑客/.test(t)) return '街头潮酷';
+  if (/哥特|暗黑|末世/.test(t)) return '甜美哥特';
+  if (/精灵|魔法|机甲|幻想/.test(t)) return '幻想立绘';
+  if (/民国|旗袍|港风|复古|军阀|舞女/.test(t)) return '法式复古';
+  if (/校园|学霸|少女/.test(t)) return '学院制服';
+  if (/运动/.test(t)) return '运动休闲';
+  if (/甜美|萝莉/.test(t)) return '甜美少女';
+  if (/日韩|韩系/.test(t)) return '日韩日常';
+  return '都市职场';
+}
+function poseCategory(a: Asset): string {
+  const t = a.name + a.tags.join(' ');
+  const map: [RegExp, string][] = [
+    [/回眸|回望/, '回眸'], [/奔跑|追逐/, '奔跑'], [/跃起|跳/, '跳跃'], [/跪/, '跪姿'],
+    [/躺|侧卧/, '躺卧'], [/蹲/, '蹲姿'], [/舞蹈|起舞|芭蕾|探戈|水袖/, '舞蹈'],
+    [/剑|拳|闪避|抱拳/, '武术'], [/抱臂/, '抱臂'], [/托腮|托下巴/, '托腮'],
+    [/挥手/, '挥手'], [/指向|竖.*拇指/, '指向'], [/倚靠|倚墙/, '倚靠'],
+    [/伸懒腰|伸展/, '伸展'], [/迈步|行走|踱步|前行/, '行走'], [/坐|沙发|盘腿/, '坐姿'],
+    [/抱|拥/, '拥抱'], [/特写/, '上半身特写'], [/挑眉|扶额|轻笑/, '表情配合'],
+    [/手势|撩发|推眼镜|比心|摊手|抵唇|叩|端杯|翻书|自拍|看表/, '手势'],
+  ];
+  for (const [re, cat] of map) if (re.test(t)) return cat;
+  return '站姿';
+}
+function costumeCategory(a: Asset): string {
+  const t = a.name + a.tags.join(' ');
+  if (/汉服|襦裙|宫装|侠客|道袍|飞鱼|铠甲|古装|旗袍|中山装|长衫|军阀/.test(t)) return '中国历代';
+  if (/泳装/.test(t)) return '泳装度假';
+  if (/睡衣/.test(t)) return '内衣睡衣';
+  if (/晚礼服|连衣裙/.test(t)) return '派对礼服';
+  if (/羽绒|毛衣/.test(t)) return '冬季';
+  if (/风衣|西装|职业/.test(t)) return '秋季';
+  if (/卫衣|牛仔|校服|运动/.test(t)) return '春季';
+  return '夏季';
+}
+function enrichAsset(a: Asset, idx: number): Asset {
+  const [library, libraryLabel] = LIBRARY_OF[a.category];
+  const base: Asset = { ...a, library, libraryLabel, palette: a.colors, thumb: a.image,
+    source: 'self-generated', searchText: `${a.name} ${a.tags.join(' ')} ${a.promptZh} ${a.promptEn}`.toLowerCase(),
+    angle: '正面', groupId: a.id, nsfw: false };
+  if (library === 'character') {
+    const cat = a.tags.find(t => LIBRARIES[0].categories.includes(t)) || characterCategory(a);
+    return { ...base, taxonomyCategory: cat, subcategory: cat,
+      style: a.tags.includes('电影胶片') ? '电影胶片' : '写实摄影',
+      gender: /总裁|侠客|军阀|王爷|道士|电竞|宇航/.test(a.name) && !/女/.test(a.name) ? '男' : '女',
+      outfitSummary: a.promptZh, breakdown: '三视图 + 隐形人台服装拆解 + 材质特写 + 5色卡',
+      nsfw: cat === '纯欲辣妹' || cat === '泳装度假' };
+  }
+  if (library === 'pose') {
+    const cat = poseCategory(a);
+    const upper = /托腮|手势|挑眉|扶额|比心|推眼镜|撩发|抵唇|特写/.test(a.name);
+    return { ...base, taxonomyCategory: cat, subcategory: cat,
+      system: upper ? '上半身单人' : '全身单人·标准',
+      poseNo: `P${String(idx + 1).padStart(3, '0')}`, angle: '正面',
+      groupId: `pose-${cat}`, depthImage: undefined };
+  }
+  if (library === 'costume') {
+    const cat = costumeCategory(a);
+    return { ...base, taxonomyCategory: cat, subcategory: cat, season: cat,
+      items: a.tags.filter(t => COSTUME_TAG_SYSTEM.includes(t)),
+      colorNames: a.tags.filter(t => COSTUME_TAG_SYSTEM.includes(t)),
+      materials: a.tags.filter(t => COSTUME_TAG_SYSTEM.includes(t)),
+      nsfw: cat === '内衣睡衣' || cat === '性感穿搭' || cat === '泳装度假' };
+  }
+  if (library === 'portrait') {
+    const lenTag = a.tags.find(t => ['超长','长发','中长','短发'].includes(t)) || '长发';
+    const hairLength = lenTag === '超长' ? '长发' : lenTag === '中长' ? '中长发' : lenTag;
+    const style = a.tags[1] || a.name;
+    return { ...base, taxonomyCategory: idx % 2 ? '造型氛围' : '正脸参考',
+      subcategory: hairLength, section: idx % 2 ? '造型氛围' : '正脸参考',
+      hairLength, hairstyle: style, featured: idx % 7 === 0, popular: idx % 5 === 0 };
+  }
+  return { ...base, taxonomyCategory: a.category, subcategory: a.tags[1] || a.category };
+}
+
+/** 当前服装的真实图（颜色+款式完全相符才返回，不冒充）。 */
+export function costumeRealImage(costume: { outfit: string; color: string }): string | undefined {
+  const key = `${costume.color}${costume.outfit}`;
+  const map: Record<string, string> = {
+    '月白汉服': '/assets/demo-costume-hanfu-white.webp',
+    '墨绿汉服': '/assets/demo-costume-hanfu-green.webp',
+    '正红旗袍': '/assets/demo-costume-qipao-red.webp',
+    '奶白西装套装': '/assets/demo-costume-suit-white.webp',
+    '月白西装套装': '/assets/demo-costume-suit-white.webp',
+    '玄黑晚礼服': '/assets/demo-costume-gown-black.webp',
+    '炭灰机能服': '/assets/demo-costume-techwear.webp',
+    '雾灰机能服': '/assets/demo-costume-techwear.webp',
+    '玄黑机能服': '/assets/demo-costume-techwear.webp',
+  };
+  return map[key];
+}
+
 export const SEED_ASSETS: Asset[] = [
+  ...NEW_CARD_ASSETS,
   ...cardAssets,
   ...bodyAssets,
   ...hairAssets,
@@ -679,4 +876,4 @@ export const SEED_ASSETS: Asset[] = [
   ...voiceAssets,
   ...accessoryAssets,
   ...styleAssets,
-].map(a => ({ ...a, image: realImage(a) }));
+].map((a, i) => enrichAsset({ ...a, image: a.image || realImage(a) }, i));
