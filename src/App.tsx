@@ -6,9 +6,17 @@ import { SEED_ASSETS, ASSET_CATEGORIES, type Asset, type AssetCategory } from '.
 import Figure, { type FigureView } from './Figure';
 
 type View = 'workbench' | 'stage' | 'library' | 'assets' | 'settings';
+type Theme = 'space' | 'game' | 'cinema';
+const THEMES: {key:Theme;label:string;desc:string}[] = [
+  {key:'space',label:'空间定妆舱',desc:'珍珠白雾 · 毛玻璃'},
+  {key:'game',label:'游戏级换装',desc:'梦幻花园 · 衣柜收集'},
+  {key:'cinema',label:'电影片场',desc:'黑舞台 · 单束追光'},
+];
+const COLOR_DOT: Record<string,string> = {乌黑:'#1c1512',深棕:'#3a2417',栗色:'#6b3a22',酒红:'#7a1f2d',银白:'#e6e6ea',金色:'#d9b45b',雾蓝:'#7d9bb8',樱粉:'#f2b8c6',雾紫:'#a58bc4',奶茶棕:'#b08a63',亚麻灰:'#b8b0a0',玄黑:'#17171c',正红:'#b51f2d',月白:'#f2eee2',藏青:'#22355c',墨绿:'#1f4d3a',香槟金:'#d9bc7a',雾灰:'#9aa0a8',天青:'#7fb3c8',藕粉:'#e3b7bd',焦糖:'#a96a35',奶白:'#f5efe0',炭灰:'#3c3f45',军绿:'#4c5b3a',驼色:'#b08d5f',宝蓝:'#2456b8',玫红:'#c22a6b',紫棠:'#6d3a6e',裸粉:'#e8b7a8',豆沙:'#b76e63',枫叶红:'#b04a2f',浆果色:'#7e2a4a',奶茶色:'#c49a72',梅子色:'#8e3a5c',冷白皮:'#f6e3d3',自然白:'#f0d3b8',暖黄皮:'#e5bd92',小麦色:'#c98f5f',蜜糖色:'#b57a45',古铜色:'#96603a'};
 const LS_C = 'actor-studio-characters-v1';
 const LS_S = 'actor-studio-settings-v1';
 const LS_A = 'actor-studio-my-assets-v1';
+const LS_T = 'actor-studio-theme-v1';
 
 function load<T>(key: string, fallback: T): T {
   try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
@@ -29,6 +37,8 @@ const ACCESSORIES = ['无','珍珠耳环','金耳环','项链','眼镜','墨镜'
 
 export default function App() {
   const [view, setView] = useState<View>('workbench');
+  const [theme, setTheme] = useState<Theme>(() => load<Theme>(LS_T, 'space'));
+  useEffect(() => { localStorage.setItem(LS_T, JSON.stringify(theme)); document.documentElement.dataset.theme = theme; }, [theme]);
   const [chars, setChars] = useState<Character[]>(() => load(LS_C, PRESETS));
   const [settings, setSettings] = useState<Settings>(() => load(LS_S, { baseUrl:'https://api.openai.com/v1', apiKey:'', model:'gpt-4o-mini', imageModel:'gpt-image-1' }));
   const [myAssets, setMyAssets] = useState<{id:string;name:string;tags:string[];snapshot:Character}[]>(() => load(LS_A, []));
@@ -36,6 +46,8 @@ export default function App() {
   const [tab, setTab] = useState('body');
   const [personaInput, setPersonaInput] = useState('');
   const [notice, setNotice] = useState('');
+  useEffect(() => { if (!notice) return; const t = setTimeout(() => setNotice(''), 4500); return () => clearTimeout(t); }, [notice]);
+
   const [busy, setBusy] = useState('');
   const [generated, setGenerated] = useState(false);
   const [generating, setGenerating] = useState(false);
@@ -64,9 +76,9 @@ export default function App() {
     const tick = (t: number) => {
       const dt = Math.min(50, t - prev); prev = t;
       if (!drag.current.on) {
-        if (Math.abs(drag.current.v) > 0.02) {
-          setAngle(a => a + drag.current.v * dt * 0.06);
-          drag.current.v *= Math.pow(0.94, dt / 16);
+        if (Math.abs(drag.current.v) > 0.25) {
+          setAngle(a => a + Math.max(-6, Math.min(6, drag.current.v)) * dt * 0.045);
+          drag.current.v *= Math.pow(0.80, dt / 16);
         } else if (autoRotate) setAngle(a => a + dt * 0.045);
       }
       raf = requestAnimationFrame(tick);
@@ -91,7 +103,16 @@ export default function App() {
     setChars(cs => cs.map(c => c.id === current.id ? { ...fn(JSON.parse(JSON.stringify(c))), updatedAt: Date.now(), version: c.version + 1 } : c));
   }
   function setField(layer: LayerKey, field: string, value: string | number) {
-    update(c => { (c[layer] as Record<string,unknown>)[field] = value; return c; });
+    update(c => { (c[layer] as Record<string,unknown>)[field] = value;
+      if (layer==='hair' && field==='style') {
+        const m: Record<string,string> = {'短发':'短发','寸头':'齐耳','波波头':'齐耳','侧分油头':'短发','背头':'短发','狼尾':'中长','丸子头':'中长','盘发':'长发','手推波纹':'中长','高马尾':'长发','低马尾':'长发','双马尾':'长发','编发':'超长','公主切':'长发','大波浪':'长发','羊毛卷':'中长','长直发':'长发','空气刘海长发':'长发'};
+        if (m[String(value)]) c.hair.length = m[String(value)];
+      }
+      if (layer==='makeup' && field==='style') {
+        const brow: Record<string,string> = {'花钿妆':'弯月眉','古风妆':'弯月眉','戏曲妆':'细弯眉','复古红唇':'柳叶眉','烟熏':'平眉','欧美立体':'野生眉','男士修容':'英气剑眉'};
+        if (brow[String(value)]) c.makeup.brow = brow[String(value)];
+      }
+      return c; });
   }
   function applyAsset(a: Asset) {
     if (!current) return;
@@ -234,14 +255,15 @@ export default function App() {
       <label>{FIELD_LABELS[field] || field}</label>
       <div className="chips">{(OPTIONS[layer]?.[field] || []).map(o =>
         <button key={o} className={(current[layer] as Record<string,unknown>)[field]===o?'chip on':'chip'}
-          onClick={()=>setField(layer,field,o)}>{o}</button>)}</div>
+          onClick={()=>setField(layer,field,o)}>{COLOR_DOT[o] && <i className="cdot" style={{background:COLOR_DOT[o]}}/>}{o}</button>)}</div>
     </div>
   );
 
   if (!current) return <div className="app"><p style={{padding:40}}>暂无角色，请刷新。</p></div>;
 
   return (
-    <div className="app">
+    <div className={`app theme-${theme}`} data-theme={theme}>
+      <div className="ambient" aria-hidden>{Array.from({length:26}).map((_,i)=><i key={i} style={{left:`${(i*37)%100}%`,top:`${(i*53)%100}%`,animationDelay:`${(i%9)*0.7}s`,animationDuration:`${7+(i%6)}s`}}/>)}</div>
       <header className="topbar">
         <div className="brand"><span className="logo">角</span>
           <div><h1>角匠</h1><p>AI 演员 · 三视图定妆 × 360° 舞台</p></div></div>
@@ -249,6 +271,9 @@ export default function App() {
           {([['workbench','三视图工作台'],['stage','360° 舞台'],['assets',`参考素材库 ${allAssets.length}`],['library','我的角色'],['settings','设置']] as [View,string][]).map(([v,l]) =>
             <button key={v} className={view===v?'nav on':'nav'} onClick={()=>setView(v)}>{l}</button>)}
         </nav>
+        <div className="theme-switch" role="group" aria-label="主题切换">
+          {THEMES.map(t => <button key={t.key} title={t.desc} className={theme===t.key?'tsw on':'tsw'} onClick={()=>setTheme(t.key)}>{t.label}</button>)}
+        </div>
       </header>
       {notice && <div className="notice">{notice}<button onClick={()=>setNotice('')}>×</button></div>}
       {busy && <div className="notice busy">{busy}</div>}
@@ -294,7 +319,7 @@ export default function App() {
                 <div className="asset-strip">
                   {tabAssets.slice(0, 40).map(a => (
                     <button key={a.id} className="asset-mini" title={a.promptZh} onClick={()=>applyAsset(a)}>
-                      <span className="swatches">{a.colors.slice(0,3).map((col,i)=><i key={i} style={{background:col}}/>)}</span>
+                      <span className="mini-thumb" style={{background:`linear-gradient(145deg, ${a.colors[0]||'#888'}, ${a.colors[1]||'#333'})`}}>{a.category.slice(0,1)}</span>
                       <span>{a.name}</span>
                     </button>))}
                 </div>
@@ -336,6 +361,7 @@ export default function App() {
             {generated && <div className="dossier">
               <h3>角色档案 · {current.name}</h3>
               <p>{current.personaLayer.background}</p>
+              <p className="dossier-look">当前造型：{current.hair.color}{current.hair.style} · {current.makeup.style}（{current.makeup.lip}唇）· 一身{current.costume.color}{current.costume.material}{current.costume.outfit}（{current.costume.era}）· {current.expression.base}表情 · {current.action.signature} · {current.voice.timbre}</p>
               <p>性格 {current.personaLayer.personality} · 说话 {current.personaLayer.speech} · 口头禅「{current.personaLayer.catchphrase}」</p>
               <div className="checks">{checks.map((ch,i)=>
                 <span key={i} className={ch.ok?'ok':'warn'}>{ch.ok?'✓':'⚠'} {ch.text}{ch.fix?`（${ch.fix}）`:''}</span>)}</div>
@@ -372,16 +398,16 @@ export default function App() {
               setAngle(a=>a+dx*0.45); }}
             onPointerUp={()=>{drag.current.on=false;}}
             onPointerCancel={()=>{drag.current.on=false;}}>
-            <div className="spotlight"/>
+            <div className="spotlight"/><div className="viewfinder" aria-hidden><i className="vf tl"/><i className="vf tr"/><i className="vf bl"/><i className="vf br"/><span>● REC · CAM A · 35MM</span></div>
             <div className="ring ring1"/><div className="ring ring2"/>
             <div className="dial" style={{transform:`rotate(${-angle}deg)`}}>
               {Array.from({length:24}).map((_,i)=><i key={i} style={{transform:`rotate(${i*15}deg) translateY(-248px)`}} className={i%6===0?'major':''}/>)}
             </div>
             <div className="stage-figure" style={{transform:`scaleX(${flip*squash})`}}>
-              <Figure c={current} view={stageView} height={560}/>
+              <Figure c={current} view={stageView} height={470}/>
             </div>
             <div className="stage-reflection" style={{transform:`scaleX(${flip*squash}) scaleY(-1)`}}>
-              <Figure c={current} view={stageView} height={560}/>
+              <Figure c={current} view={stageView} height={470}/>
             </div>
             <p className="drag-hint">← 拖拽旋转 360° · 方向键微调 · 空格自动旋转 →</p>
             <p className="stage-note">示意舞台：多视角参数化人物模拟旋转{settings.apiKey?'，可回工作台生成真人三视图图':''}</p>
@@ -417,7 +443,10 @@ export default function App() {
           <section className="asset-grid">
             {filteredAssets.slice(0, 240).map(a => (
               <article key={a.id} className="asset">
-                <div className="swatches big">{a.colors.map((col,i)=><i key={i} style={{background:col}}/>)}</div>
+                <div className="asset-thumb" style={{background:`linear-gradient(150deg, ${a.colors[0]||'#888'} 0%, ${a.colors[1]||'#333'} 78%)`}}>
+                  <span className="thumb-glyph">{a.category.slice(0,2)}</span>
+                  <span className="swatches">{a.colors.map((col,i)=><i key={i} style={{background:col}}/>)}</span>
+                </div>
                 <span className="badge">{a.mine?'我的资产':a.category}</span>
                 <h3>{a.name}</h3>
                 <div className="tags">{a.tags.slice(0,5).map(t=><span key={t}>{t}</span>)}</div>

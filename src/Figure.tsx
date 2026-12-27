@@ -402,9 +402,8 @@ export default function Figure({ c, view = 'front', height = 520 }: {
     : outfit === 'sport' || outfit === 'casual' ? 'sneaker'
     : outfit === 'hanfu' || outfit === 'robe' ? 'cloth'
     : outfit === 'swim' ? 'sandal' : 'loafer';
-  const shoeCol = shoeKind === 'sneaker' ? '#e8e6e0'
-    : shoeKind === 'cloth' ? shade(cloth, -20)
-    : has(costume.color || '', '正红') && shoeKind === 'heel' ? '#8e1f2d' : '#2b2320';
+  const shoeCol = shoeKind === 'sneaker' ? mix('#e8e6e0', cloth, 0.25)
+    : shade(cloth, clothIsLight ? -55 : -28);
 
   /* 发长（后发下摆） */
   const hairLenY = has(hairCfg.length || '', '超长') ? 440
