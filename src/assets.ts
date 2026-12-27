@@ -625,38 +625,33 @@ const cardAssets: Asset[] = [
 
 /* 真实素材图（AI 生成自有素材，切自 4 张素材表，存 public/assets/）：
    精选条目映射真实缩略图，其余条目保留色卡示意。 */
-const REAL_RULES: [AssetCategory, string[], string][] = [
-  ['发型', ['大波浪'], '/assets/hair-waves.webp'],
-  ['发型', ['高马尾'], '/assets/hair-ponytail.webp'],
-  ['发型', ['丸子头'], '/assets/hair-lowbun.webp'],
-  ['发型', ['手推波纹'], '/assets/hair-fingerwave.webp'],
-  ['发型', ['波波头', '短发'], '/assets/hair-bob.webp'],
-  ['发型', ['编发', '双马尾'], '/assets/hair-braids.webp'],
-  ['发型', ['银白'], '/assets/hair-silver.webp'],
-  ['发型', ['盘发'], '/assets/hair-updo.webp'],
-  ['服装', ['旗袍'], '/assets/costume-qipao.webp'],
-  ['服装', ['汉服', '襦裙', '宫装'], '/assets/costume-hanfu.webp'],
-  ['服装', ['西装套装', '职业套裙'], '/assets/costume-suit.webp'],
-  ['服装', ['机能服', '赛博装', '机甲战衣'], '/assets/costume-techwear.webp'],
-  ['服装', ['晚礼服'], '/assets/costume-gown.webp'],
-  ['服装', ['卫衣街头', '牛仔套装'], '/assets/costume-street.webp'],
-  ['服装', ['铠甲', '飞鱼服'], '/assets/costume-armor.webp'],
-  ['服装', ['连衣裙', '精灵长裙'], '/assets/costume-lolita.webp'],
-  ['表情', ['中性'], '/assets/face-neutral.webp'],
-  ['表情', ['微笑'], '/assets/face-smile.webp'],
-  ['表情', ['冷漠'], '/assets/face-cold.webp'],
-  ['表情', ['愤怒'], '/assets/face-anger.webp'],
-  ['表情', ['悲伤', '委屈'], '/assets/face-tears.webp'],
-  ['表情', ['惊讶', '恐惧'], '/assets/face-surprise.webp'],
-  ['妆容', ['烟熏'], '/assets/face-smoky.webp'],
-  ['妆容', ['复古红唇'], '/assets/face-redlip.webp'],
-  ['角色卡', ['汉服', '古装', '江湖', '仙侠'], '/assets/threeview-hanfu.webp'],
-];
+/* 真实图只映射名称完全相符的条目（颜色+款式都对上），其余回色卡示意，不冒充。 */
+const REAL_EXACT: Record<string, string> = {
+  '乌黑大波浪': '/assets/hair-waves.webp',
+  '乌黑高马尾': '/assets/hair-ponytail.webp',
+  '乌黑丸子头': '/assets/hair-lowbun.webp',
+  '乌黑手推波纹': '/assets/hair-fingerwave.webp',
+  '乌黑波波头': '/assets/hair-bob.webp',
+  '乌黑编发': '/assets/hair-braids.webp',
+  '银白短发': '/assets/hair-silver.webp',
+  '乌黑盘发': '/assets/hair-updo.webp',
+  '正红旗袍': '/assets/demo-costume-qipao-red.webp',
+  '月白汉服': '/assets/demo-costume-hanfu-white.webp',
+  '墨绿汉服': '/assets/demo-costume-hanfu-green.webp',
+  '月白西装套装': '/assets/demo-costume-suit-white.webp',
+  '玄黑机能服': '/assets/demo-costume-techwear.webp',
+  '中性表情': '/assets/demo-expr-neutral.webp',
+  '微笑表情': '/assets/demo-expr-smile.webp',
+  '冷漠表情': '/assets/demo-expr-cold.webp',
+  '悲伤表情': '/assets/demo-expr-tears.webp',
+  '惊讶表情': '/assets/demo-expr-surprise.webp',
+  '沉思表情': '/assets/demo-expr-gentle.webp',
+  '烟熏': '/assets/face-smoky.webp',
+  '复古红唇': '/assets/face-redlip.webp',
+};
 function realImage(a: Asset): string | undefined {
-  const hay = a.name + ' ' + a.tags.join(' ');
-  for (const [cat, keys, img] of REAL_RULES)
-    if (a.category === cat && keys.some(k => hay.includes(k))) return img;
-  return undefined;
+  if (a.category === '角色卡') return a.name.startsWith('林清遥') ? '/assets/threeview-hanfu.webp' : undefined;
+  return REAL_EXACT[a.name];
 }
 /** 工作台/舞台参数选项的真实缩略图（layer -> field -> value -> 图片）。 */
 export const OPTION_THUMBS: Record<string, Record<string, Record<string, string>>> = {

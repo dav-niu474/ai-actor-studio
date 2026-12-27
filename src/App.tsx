@@ -4,6 +4,10 @@ import { OPTIONS, FIELD_LABELS, PRESETS } from './data';
 import { parsePersonaLocal, completeness, qualityChecks, compilePrompts, uid } from './engine';
 import { SEED_ASSETS, ASSET_CATEGORIES, OPTION_THUMBS, type Asset, type AssetCategory } from './assets';
 import Figure, { type FigureView } from './Figure';
+import type { ThemeProps } from './themes/contract';
+import SpaceTheme from './themes/SpaceTheme';
+import GameTheme from './themes/GameTheme';
+import CinemaTheme from './themes/CinemaTheme';
 
 type View = 'workbench' | 'stage' | 'library' | 'assets' | 'settings';
 type Theme = 'space' | 'game' | 'cinema';
@@ -39,10 +43,12 @@ export default function App() {
   const [view, setView] = useState<View>('workbench');
   const [theme, setTheme] = useState<Theme>(() => load<Theme>(LS_T, 'space'));
   useEffect(() => { localStorage.setItem(LS_T, JSON.stringify(theme)); document.documentElement.dataset.theme = theme; }, [theme]);
-  const [chars, setChars] = useState<Character[]>(() => load(LS_C, PRESETS));
+  const [chars, setChars] = useState<Character[]>(() => { const cs = load<Character[]>(LS_C, PRESETS);
+    const demo = PRESETS.find(c => c.imageUrl);
+    return demo && !cs.some(c => c.id === demo.id) ? [demo, ...cs] : cs; });
   const [settings, setSettings] = useState<Settings>(() => load(LS_S, { baseUrl:'https://api.openai.com/v1', apiKey:'', model:'gpt-4o-mini', imageModel:'gpt-image-1' }));
   const [myAssets, setMyAssets] = useState<{id:string;name:string;tags:string[];snapshot:Character}[]>(() => load(LS_A, []));
-  const [currentId, setCurrentId] = useState<string>(() => load<Character[]>(LS_C, PRESETS)[0]?.id || '');
+  const [currentId, setCurrentId] = useState<string>(() => { const cs = load<Character[]>(LS_C, PRESETS); return (cs.find(c => c.imageUrl) || cs[0])?.id || ''; });
   const [tab, setTab] = useState('body');
   const [personaInput, setPersonaInput] = useState('');
   const [notice, setNotice] = useState('');
@@ -116,7 +122,12 @@ export default function App() {
   }
   function applyAsset(a: Asset) {
     if (!current) return;
-    setChars(cs => cs.map(c => c.id === current.id ? { ...a.apply(c), updatedAt: Date.now(), version: c.version + 1 } : c));
+    setChars(cs => cs.map(c => {
+      if (c.id !== current.id) return c;
+      const next = a.apply(c);
+      if (a.category === '角色卡') next.name = a.name.replace(/^我的资产 · /, '').split(' · ')[0];
+      return { ...next, updatedAt: Date.now(), version: c.version + 1 };
+    }));
     setNotice(`已应用参考：${a.name}`);
   }
 
@@ -216,7 +227,13 @@ export default function App() {
       lines.forEach((l,i)=>ctx.fillText(l,56,800+i*36));
       canvas.toBlob(b=>b&&download(b,`${current.name}-三视图定妆卡.png`));
     };
-    if (svgs && svgs.length) {
+    const photo = triRef.current?.querySelector('img');
+    if (photo) {
+      const img = new Image();
+      img.onload = () => { ctx.drawImage(img, 180, 140, 1140, 620); drawInfo(); };
+      img.onerror = () => drawInfo();
+      img.src = photo.src;
+    } else if (svgs && svgs.length) {
       let done = 0;
       svgs.forEach((svg,i) => {
         const img = new Image();
@@ -233,9 +250,11 @@ export default function App() {
       apply:(c:Character)=>{ const keep={id:c.id,name:c.name}; return {...JSON.parse(JSON.stringify(m.snapshot)),...keep,example:false}; } })),
     ...SEED_ASSETS,
   ], [myAssets]);
-  const filteredAssets = allAssets.filter(a =>
-    (assetCat==='全部' || (assetCat==='我的资产' ? a.mine : a.category===assetCat)) &&
-    (!assetQ || (a.name+a.tags.join(' ')+a.promptZh).toLowerCase().includes(assetQ.toLowerCase())));
+  const matchQ = (a: Asset) => !assetQ || (a.name+a.tags.join(' ')+a.promptZh).toLowerCase().includes(assetQ.toLowerCase());
+  const inCat = allAssets.filter(a =>
+    (assetCat==='全部' || (assetCat==='我的资产' ? a.mine : a.category===assetCat)) && matchQ(a));
+  const crossCat = !!assetQ && assetCat!=='全部' && inCat.length===0;
+  const filteredAssets = crossCat ? allAssets.filter(matchQ) : inCat;
 
   const checks = current ? qualityChecks(current) : [];
   const prompts = current ? compilePrompts(current) : {image:'',video:'',voice:''};
@@ -286,163 +305,29 @@ export default function App() {
       {notice && <div className="notice">{notice}<button onClick={()=>setNotice('')}>×</button></div>}
       {busy && <div className="notice busy">{busy}</div>}
 
-      {view==='workbench' && (
-        <main className="workbench">
-          <aside className="params">
-            <div className="persona-box">
-              <label>一句话快速配齐（可选）</label>
-              <div className="persona-row">
-                <input value={personaInput} onChange={e=>setPersonaInput(e.target.value)}
-                  onKeyDown={e=>e.key==='Enter'&&createFromPersona()}
-                  placeholder="民国上海滩女特工，冷艳，能打" />
-                <button className="primary" onClick={createFromPersona}>配齐</button>
-              </div>
-              <p className="hint">{settings.apiKey ? `大模型 ${settings.model} 解析` : '本地规则配齐 · 设置填 Key 后大模型生成'}</p>
-            </div>
-            <div className="param-tabs">
-              {PARAM_TABS.map(t =>
-                <button key={t.key} className={tab===t.key?'ptab on':'ptab'} onClick={()=>setTab(t.key)}>{t.label}</button>)}
-            </div>
-            <div className="param-body" key={tab}>
-              {activeTab.layer && activeTab.fields.map(f => chipRow(activeTab.layer!, f))}
-              {tab==='makeup' && <Slider label="妆容强度" value={current.makeup.intensity} min={0} max={100} onChange={v=>setField('makeup','intensity',v)}/>}
-              {tab==='expression' && <Slider label="表情强度" value={current.expression.intensity} min={0} max={100} onChange={v=>setField('expression','intensity',v)}/>}
-              {tab==='voice' && <>
-                <Slider label="音调" value={current.voice.pitch} min={0.5} max={1.6} step={0.01} onChange={v=>setField('voice','pitch',v)}/>
-                <Slider label="语速" value={current.voice.rate} min={0.6} max={1.5} step={0.01} onChange={v=>setField('voice','rate',v)}/>
-                <div className="speak"><input value={line} onChange={e=>setLine(e.target.value)} placeholder="输入台词试听"/>
-                  <button className="primary" onClick={speak}>▶ 试听</button></div>
-              </>}
-              {tab==='style' && <>
-                <div className="field"><label>画风</label><div className="chips">{STYLES.map(s =>
-                  <button key={s} className={(current.style||'写实摄影')===s?'chip on':'chip'}
-                    onClick={()=>update(c=>{c.style=s;return c;})}>{s}</button>)}</div></div>
-                <div className="field"><label>配饰</label><div className="chips">{ACCESSORIES.map(s =>
-                  <button key={s} className={(current.accessory||'无')===s?'chip on':'chip'}
-                    onClick={()=>update(c=>{c.accessory=s;return c;})}>{s}</button>)}</div></div>
-              </>}
-              {tabAssets.length > 0 && <>
-                <div className="asset-strip-head"><span>参考素材 · {activeTab.assetCat}（{tabAssets.length}）</span>
-                  <button className="ghost" onClick={()=>{setAssetCat(activeTab.assetCat!);setView('assets');}}>全部 →</button></div>
-                <div className="asset-strip">
-                  {tabAssets.slice(0, 40).map(a => (
-                    <button key={a.id} className="asset-mini" title={a.promptZh} onClick={()=>applyAsset(a)}>
-                      {a.image
-                        ? <img className="mini-thumb mini-img" src={a.image} alt={a.name} loading="lazy"/>
-                        : <span className="mini-thumb" style={{background:`linear-gradient(145deg, ${a.colors[0]||'#888'}, ${a.colors[1]||'#333'})`}}>{a.category.slice(0,1)}</span>}
-                      <span>{a.name}</span>
-                    </button>))}
-                </div>
-              </>}
-            </div>
-          </aside>
-
-          <section className="tri-stage">
-            <div className="tri-head">
-              <div>
-                <input className="name" value={current.name} onChange={e=>update(c=>{c.name=e.target.value;return c;})} />
-                <p className="persona">{current.persona} · 完整度 {completeness(current)}% · v{current.version}{current.example?' · 示例':''}</p>
-              </div>
-              <div className="tri-actions">
-                <button onClick={generateImage}>生成真人三视图图</button>
-                <button onClick={()=>setShowExport(true)}>导出角色包</button>
-              </div>
-            </div>
-            {current.imageUrl
-              ? <div className="tri-photo"><img src={current.imageUrl} alt={`${current.name}三视图定妆图`}/><p className="hint">AI 生成示例素材 · 真实三视图定妆图（正 / 侧 / 背）</p></div>
-              : <div className={`tri-view ${generating?'generating':''}`} ref={triRef}>
-                  {(['front','side','back'] as FigureView[]).map((v,i) => (
-                    <figure key={v} className="tri-cell" style={{animationDelay:`${i*0.12}s`}}>
-                      <div className="tri-figure"><Figure c={current} view={v} height={520}/></div>
-                      <figcaption>{v==='front'?'正面 FRONT':v==='side'?'侧面 SIDE':'背面 BACK'}</figcaption>
-                    </figure>))}
-                  {generating && <div className="scanline"/>}
-                </div>}
-            <p className="hint center">{current.imageUrl ? '' : '示意预览：参数化人物随参考参数实时变化。设置填图片模型 Key 后可生成真人三视图。'}</p>
-            <div className="recipe-line">
-              {current.body.temperament}{current.body.gender} · {current.hair.color}{current.hair.style} · {current.makeup.style} · {current.costume.color}{current.costume.outfit} · {current.expression.base} · {current.action.signature} · {current.voice.timbre} · {current.style||'写实摄影'}
-            </div>
-            <div className="cta-row">
-              <button className="cta" onClick={generateCharacter} disabled={generating}>
-                {generating ? '生成中…' : generated ? '重新生成角色' : '生成角色'}</button>
-              <button className={`cta stage-cta ${generated?'ready':''}`} onClick={()=>{setView('stage');setAutoRotate(true);}}>
-                进入 360° 舞台 →</button>
-            </div>
-            {generated && <div className="dossier">
-              <h3>角色档案 · {current.name}</h3>
-              <p>{current.persona}。{current.personaLayer.background}</p>
-              <p className="dossier-look">人设同步：{current.body.temperament}的{current.body.gender}，{current.hair.color}{current.hair.style}，{current.makeup.style}，身着{current.costume.color}{current.costume.outfit}，{current.expression.base}神情，标志动作{current.action.signature}。</p>
-              <p className="dossier-look">当前造型：{current.hair.color}{current.hair.style} · {current.makeup.style}（{current.makeup.lip}唇）· 一身{current.costume.color}{current.costume.material}{current.costume.outfit}（{current.costume.era}）· {current.expression.base}表情 · {current.action.signature} · {current.voice.timbre}</p>
-              <p>性格 {current.personaLayer.personality} · 说话 {current.personaLayer.speech} · 口头禅「{current.personaLayer.catchphrase}」</p>
-              <div className="checks">{checks.map((ch,i)=>
-                <span key={i} className={ch.ok?'ok':'warn'}>{ch.ok?'✓':'⚠'} {ch.text}{ch.fix?`（${ch.fix}）`:''}</span>)}</div>
-              <details><summary>提示词编译（生图 / 视频 / 配音）</summary>
-                {([['生图',prompts.image],['视频',prompts.video],['配音',prompts.voice]] as [string,string][]).map(([l,t])=>(
-                  <p key={l} className="prompt"><b>{l}</b> {t}
-                    <button className="ghost" onClick={()=>{navigator.clipboard.writeText(t);setNotice(l+'提示词已复制');}}>复制</button></p>))}
-              </details>
-            </div>}
-          </section>
-        </main>
-      )}
-
-      {view==='stage' && (
-        <main className={`stage-page light-${light}`} ref={stageRef}>
-          <div className="stage-top">
-            <button className="ghost light" onClick={()=>setView('workbench')}>← 回三视图工作台</button>
-            <div className="stage-title"><b>{current.name}</b><span>{Math.round(norm)}° · {stageView==='front'?'正面':stageView==='side'?'侧面':stageView==='back'?'背面':'斜侧'}</span></div>
-            <div className="stage-tools">
-              <button className={autoRotate?'tool on':'tool'} onClick={()=>setAutoRotate(v=>!v)}>{autoRotate?'⏸ 暂停旋转':'▶ 自动旋转'}</button>
-              {([['warm','暖光'],['cool','冷光'],['neon','霓虹'],['dark','暗场']] as const).map(([k,l]) =>
-                <button key={k} className={light===k?'tool on':'tool'} onClick={()=>setLight(k)}>{l}</button>)}
-              <button className="tool" onClick={()=>stageRef.current?.requestFullscreen?.()}>⛶ 全屏展示</button>
-              <button className="tool" onClick={()=>setShowExport(true)}>导出</button>
-            </div>
-          </div>
-
-          <div className="stage-floor"
-            onPointerDown={e=>{drag.current={x:e.clientX,v:0,on:true,last:performance.now()};(e.target as HTMLElement).setPointerCapture?.(e.pointerId);}}
-            onPointerMove={e=>{ if(!drag.current.on) return;
-              const now=performance.now(); const dx=e.clientX-drag.current.x;
-              drag.current.v = Math.max(-3,Math.min(3,dx/Math.max(1,now-drag.current.last)*16));
-              drag.current.x=e.clientX; drag.current.last=now;
-              setAngle(a=>a+dx*0.18); }}
-            onPointerUp={()=>{drag.current.on=false;}}
-            onPointerCancel={()=>{drag.current.on=false;}}>
-            <div className="spotlight"/><div className="viewfinder" aria-hidden><i className="vf tl"/><i className="vf tr"/><i className="vf bl"/><i className="vf br"/><span>● REC · CAM A · 35MM</span></div>
-            <div className="ring ring1"/><div className="ring ring2"/>
-            <div className="dial" style={{transform:`rotate(${-angle}deg)`}}>
-              {Array.from({length:24}).map((_,i)=><i key={i} style={{transform:`rotate(${i*15}deg) translateY(-248px)`}} className={i%6===0?'major':''}/>)}
-            </div>
-            <div className="stage-figure" style={{transform:`scaleX(${flip*squash})`}}>
-              {stageImg ? <img className="stage-photo" src={stageImg} alt={`${current.name}舞台展示`}/>
-                : <Figure c={current} view={stageView} height={470}/>}
-            </div>
-            <div className="stage-reflection" style={{transform:`scaleX(${flip*squash}) scaleY(-1)`}}>
-              {stageImg ? <img className="stage-photo" src={stageImg} alt=""/>
-                : <Figure c={current} view={stageView} height={470}/>}
-            </div>
-            <p className="drag-hint">← 拖拽旋转 360° · 方向键微调 · 空格自动旋转 →</p>
-            <p className="stage-note">{stageImg ? '真实素材展示：AI 生成三视图切图随角度切换正/侧/背' : '示意舞台：多视角参数化人物模拟旋转'}</p>
-          </div>
-
-          <div className="stage-panel">
-            <div className="param-tabs">
-              {PARAM_TABS.filter(t=>['costume','makeup','hair','expression','action'].includes(t.key)).map(t =>
-                <button key={t.key} className={stageTab===t.key?'ptab on':'ptab'} onClick={()=>setStageTab(t.key)}>{t.label}</button>)}
-              <button className="ptab" onClick={speak}>▶ 声音试听</button>
-            </div>
-            <div className="stage-chips" key={stageTab}>
-              {(() => { const t = PARAM_TABS.find(x=>x.key===stageTab)!;
-                return t.layer ? t.fields.map(f => chipRow(t.layer!, f)) : null; })()}
-            </div>
-          </div>
-        </main>
-      )}
+      {(view==='workbench' || view==='stage') && (() => {
+        const p: ThemeProps = {
+          mode: view, current, chars,
+          onSelectChar: id => { setCurrentId(id); setGenerated(false); },
+          setField, update, applyAsset, allAssets,
+          generated, generating, generateCharacter, generateImage,
+          goStage: () => { setView('stage'); setAutoRotate(true); },
+          goWorkbench: () => setView('workbench'),
+          goAssets: () => setView('assets'),
+          openExport: () => setShowExport(true),
+          speak, line, setLine, personaInput, setPersonaInput, createFromPersona,
+          hasApiKey: !!settings.apiKey,
+          angle, setAngle: fn => setAngle(fn), autoRotate, setAutoRotate,
+          light, setLight, stageView, flip, squash, stageImg, norm,
+          checks, prompts, triRef, notify: setNotice,
+        };
+        return theme==='space' ? <SpaceTheme {...p}/> : theme==='game' ? <GameTheme {...p}/> : <CinemaTheme {...p}/>;
+      })()}
 
       {view==='assets' && (
         <main className="page">
           <h2>参考素材库 <span className="count">{filteredAssets.length} / {allAssets.length} 条</span></h2>
+          {crossCat && <p className="hint">当前分类「{assetCat}」无匹配，已自动跨全库搜索到 {filteredAssets.length} 条。</p>}
           <p className="hint">本体脸型 / 发型 / 妆容 / 服装 / 姿势动作 / 表情 / 声音 / 配饰 / 画风 / 角色卡，点选直接应用到当前角色「{current.name}」的三视图参数。精选条目带 AI 生成真实素材缩略图（发型/服装/表情/妆容/角色卡），其余为色卡示意；全部为自有素材，不含第三方图片。</p>
           <div className="persona-row search">
             <input value={assetQ} onChange={e=>setAssetQ(e.target.value)} placeholder="搜索素材：旗袍 / 民国 / 回眸 / 烟熏 / 佩剑 / 赛博…"/>
@@ -458,7 +343,7 @@ export default function App() {
               <article key={a.id} className="asset">
                 <div className="asset-thumb" style={{background:`linear-gradient(150deg, ${a.colors[0]||'#888'} 0%, ${a.colors[1]||'#333'} 78%)`}}>
                   {a.image
-                    ? <><img className="asset-img" src={a.image} alt={a.name} loading="lazy"/><span className="real-badge">真实素材</span></>
+                    ? <><img className={`asset-img${a.category==='表情'||a.category==='妆容'?' face':''}`} src={a.image} alt={a.name} loading="lazy"/><span className="real-badge">真实素材</span></>
                     : <><span className="thumb-glyph">{a.category.slice(0,2)}</span>
                       <span className="swatches">{a.colors.map((col,i)=><i key={i} style={{background:col}}/>)}</span></>}
                 </div>
