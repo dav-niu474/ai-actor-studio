@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Character, LayerKey, Settings } from './types';
 import { OPTIONS, FIELD_LABELS, PRESETS } from './data';
-import { parsePersonaLocal, completeness, qualityChecks, compilePrompts, uid } from './engine';
+import { parsePersonaLocal, completeness, completenessMissing, qualityChecks, compilePrompts, uid } from './engine';
 import { SEED_ASSETS, ASSET_CATEGORIES, OPTION_THUMBS, LIBRARIES, POSE_SYSTEMS, POSE_ANGLES, HAIR_LENGTHS, COSTUME_TAG_SYSTEM, STYLE_PRESETS_12, costumeRealImage, type Asset, type AssetCategory } from './assets';
 import { lookText } from './themes/contract';
 import Figure, { type FigureView } from './Figure';
@@ -82,6 +82,8 @@ export default function App() {
   const [recipe, setRecipe] = useState<Record<string, Asset | undefined>>({});
   const [stylePreset, setStylePreset] = useState(STYLE_PRESETS_12[1]);
   const [assetQ, setAssetQ] = useState('');
+  const [assetLimit, setAssetLimit] = useState(120);
+  useEffect(() => { setAssetLimit(120); }, [assetQ, libKey, taxCat, safeMode]);
   const [showExport, setShowExport] = useState(false);
   const [angle, setAngle] = useState(0);
   const [autoRotate, setAutoRotate] = useState(false);
@@ -279,6 +281,10 @@ export default function App() {
     (taxCat==='全部' || a.taxonomyCategory===taxCat || a.subcategory===taxCat || a.section===taxCat || a.hairLength===taxCat || a.system===taxCat) &&
     matchQ(a));
   const crossCat = !!assetQ && libKey!=='all' && inCat.length===0;
+  const denomAssets = libKey==='all' ? visibleAssets
+    : libKey==='mine' ? visibleAssets.filter(a=>a.mine)
+    : visibleAssets.filter(a=>a.library===libKey &&
+        (taxCat==='全部' || a.taxonomyCategory===taxCat || a.subcategory===taxCat || a.section===taxCat || a.hairLength===taxCat || a.system===taxCat));
   const filteredAssets = crossCat ? visibleAssets.filter(matchQ) : inCat;
   const activeLib = LIBRARIES.find(l => l.key === libKey);
   const recipeSlots = recipeMode==='free'
@@ -402,8 +408,8 @@ export default function App() {
 
       {view==='assets' && (
         <main className="page">
-          <h2>参考素材库 <span className="count">{filteredAssets.length} / {visibleAssets.length} 条{safeMode && allAssets.length>visibleAssets.length ? `（安全模式隐藏 ${allAssets.length-visibleAssets.length}）` : ''}</span></h2>
-          <p className="hint">结构复刻四库（角色卡13分类 / 姿势4体系26分类5视角白模+深度图字段 / 服装8分类{COSTUME_TAG_SYSTEM.length}标签 / 人像2分区4发长51发型）+ 定妆五库（妆容/表情/声音/配饰/本体）。图片全部自生成：带真实图为真实素材，无图明确标注色卡示意，不冒充。点选应用到「{current.name}」，或加入配方双模式组合。</p>
+          <h2>参考素材库 <span className="count">{filteredAssets.length} / {denomAssets.length} 条（当前分类）{safeMode && allAssets.length>visibleAssets.length ? `（安全模式隐藏 ${allAssets.length-visibleAssets.length}）` : ''}</span></h2>
+          <p className="hint">结构复刻四库（角色卡13分类 / 姿势4体系26分类5视角白模+深度图字段 / 服装9分类{COSTUME_TAG_SYSTEM.length}标签 / 人像2分区4发长51发型）+ 定妆五库（妆容/表情/声音/配饰/本体）。图片全部自生成：带真实图为真实素材，无图明确标注色卡示意，不冒充。点选应用到「{current.name}」，或加入配方双模式组合。</p>
           <div className="persona-row search">
             <input value={assetQ} onChange={e=>setAssetQ(e.target.value)} placeholder="跨库搜索：旗袍 / 汉服 / 回眸 / 烟熏 / 国风雅韵 / 正脸参考…"/>
             <label className="safe-toggle"><input type="checkbox" checked={safeMode} onChange={e=>setSafeMode(e.target.checked)}/> 安全模式（隐藏性感系）</label>
@@ -429,10 +435,13 @@ export default function App() {
           {activeLib && (
             <div className="chips">
               <button className={taxCat==='全部'?'chip on':'chip'} onClick={()=>setTaxCat('全部')}>全部分类</button>
-              {activeLib.categories.filter(cat => !safeMode || !['纯欲辣妹','泳装度假','内衣睡衣','性感穿搭'].includes(cat)).map(cat =>
-                <button key={cat} className={taxCat===cat?'chip on':'chip'} onClick={()=>setTaxCat(cat)}>
-                  {cat} {visibleAssets.filter(a=>a.library===activeLib.key && (a.taxonomyCategory===cat||a.subcategory===cat||a.section===cat)).length}
-                </button>)}
+              {activeLib.categories.filter(cat => !safeMode || !['纯欲辣妹','泳装度假','内衣睡衣','性感穿搭'].includes(cat)).map(cat => {
+                const n = visibleAssets.filter(a=>a.library===activeLib.key && (a.taxonomyCategory===cat||a.subcategory===cat||a.section===cat)).length;
+                return (
+                <button key={cat} disabled={n===0} title={n===0?'该分类暂无条目，待补图扩容':''}
+                  className={taxCat===cat?'chip on':'chip'} onClick={()=>setTaxCat(cat)}>
+                  {cat} {n===0 ? '待补' : n}
+                </button>); })}
               {activeLib.key==='pose' && POSE_SYSTEMS.filter(sys => !safeMode || !sys.includes('性感')).map(sys =>
                 <button key={sys} className={taxCat===sys?'chip on':'chip'} onClick={()=>setTaxCat(sys)}>{sys}</button>)}
               {activeLib.key==='portrait' && HAIR_LENGTHS.map(len =>
@@ -460,7 +469,7 @@ export default function App() {
             </div>
           </section>
           <section className="asset-grid">
-            {filteredAssets.slice(0, 240).map(a => (
+            {filteredAssets.slice(0, assetLimit).map(a => (
               <article key={a.id} className="asset">
                 <div className="asset-thumb" role="button" tabIndex={0} title={`点击选中应用：${a.name}`}
                   style={{background:`linear-gradient(150deg, ${a.colors[0]||'#888'} 0%, ${a.colors[1]||'#333'} 78%)`, cursor:'pointer'}}
@@ -484,7 +493,11 @@ export default function App() {
                 </div>
               </article>))}
           </section>
-          {filteredAssets.length > 240 && <p className="hint">已显示前 240 条，共 {filteredAssets.length} 条，用搜索/分类缩小范围。</p>}
+          {filteredAssets.length > assetLimit && (
+            <p className="hint">已显示 {assetLimit} / {filteredAssets.length} 条（分页加载防卡顿）
+              <button onClick={()=>setAssetLimit(n=>n+120)}>加载更多</button>
+              <button onClick={()=>setAssetLimit(filteredAssets.length)}>全部显示</button>
+            </p>)}
           {filteredAssets.length===0 && <p className="hint">没有匹配素材，换个关键词{safeMode?'，或关闭安全模式看性感系分类':''}。</p>}
         </main>
       )}
@@ -500,7 +513,7 @@ export default function App() {
                   <h3>{c.name} {c.example && <span className="badge">示例</span>}</h3>
                   <p>{c.persona}</p>
                   <div className="tags">{c.tags.map(t=><span key={t}>{t}</span>)}</div>
-                  <p className="hint">完整度 {completeness(c)}% · v{c.version}</p>
+                  <p className="hint">完整度 {completeness(c)}% · v{c.version}{completenessMissing(c).length ? ` · 缺失：${completenessMissing(c).join('、')}` : ' · 全套齐备'}</p>
                   <div className="card-actions" onClick={e=>e.stopPropagation()}>
                     <button onClick={()=>{setCurrentId(c.id);setView('stage');setAutoRotate(true);}}>360° 多视角舞台</button>
                     <button onClick={()=>{const n=JSON.parse(JSON.stringify(c));n.id=uid();n.name+=' 副本';n.example=false;setChars(cs=>[n,...cs]);}}>复制</button>

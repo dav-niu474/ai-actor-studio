@@ -364,3 +364,10 @@
   .sp-root { height: calc(100dvh - 118px); min-height: 540px; }
   .sp-arena { padding-top: 104px; }
 }
+
+/* 核验修复：参数面板限高滚动、标题与关闭钮常驻可见 */
+.sp-panel { max-height: min(68dvh, calc(100dvh - 170px)); }
+.sp-panel-head { flex: none; position: sticky; top: 0; z-index: 3;
+  background: inherit; backdrop-filter: blur(14px); }
+.sp-panel-close { flex: none; position: relative; z-index: 4; }
+.sp-panel-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }

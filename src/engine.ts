@@ -88,6 +88,21 @@ export function completeness(c: Character): number {
   return Math.round((filled/total)*100);
 }
 
+/** 完整度缺失项清单（与 completeness 同口径：空/无 视为缺失）。 */
+export function completenessMissing(c: Character): string[] {
+  const layers: [string, Record<string, unknown>][] = [
+    ['本体', c.body], ['发型', c.hair], ['妆容', c.makeup], ['服装', c.costume],
+    ['表情', c.expression], ['声音', c.voice], ['动作', c.action], ['人格', c.personaLayer],
+  ];
+  const missing: string[] = [];
+  for (const [label, layer] of layers)
+    for (const [k, v] of Object.entries(layer))
+      if (v === '' || v === undefined || v === null || v === '无') missing.push(`${label}.${k}`);
+  if (!c.name) missing.push('姓名');
+  if (!c.persona) missing.push('人设');
+  return missing;
+}
+
 export interface Check { ok: boolean; text: string; fix?: string }
 export function qualityChecks(c: Character): Check[] {
   const checks: Check[] = [];
@@ -112,7 +127,7 @@ export function qualityChecks(c: Character): Check[] {
     : {ok:false,text:'本体未锁定',fix:'定妆满意后点「锁定本体」'});
   checks.push(completeness(c)>=90
     ? {ok:true,text:`全套完整度 ${completeness(c)}%`}
-    : {ok:false,text:`完整度仅 ${completeness(c)}%`,fix:'补齐标红字段'});
+    : {ok:false,text:`完整度仅 ${completeness(c)}%，缺失：${completenessMissing(c).join('、') || '无'}`,fix:'补齐缺失字段'});
   return checks;
 }
 

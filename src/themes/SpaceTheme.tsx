@@ -8,7 +8,7 @@ import type { ThemeProps } from './contract';
 import { FIELD_LABELS, OPTIONS } from '../data';
 import { OPTION_THUMBS } from '../assets';
 import type { Asset } from '../assets';
-import { completeness } from '../engine';
+import { completeness, completenessMissing } from '../engine';
 import type { LayerKey } from '../types';
 import './space.css';
 
@@ -374,7 +374,10 @@ export function SpaceTheme(props: ThemeProps | { p: ThemeProps }) {
           <h2>{c.name}</h2>
           <p title={c.persona}>{lookText(c)}</p>
           <div className="sp-nameplate-meta">
-            <span className="sp-complete" title="全套参数完整度">完整度 {complete}%</span>
+            {(() => { const miss = completenessMissing(c); return (
+              <span className="sp-complete" title={miss.length ? `缺失项：${miss.join('、')}` : '全套参数齐备'}>
+                完整度 {complete}%{miss.length ? ` · 缺 ${miss.slice(0,3).join('、')}${miss.length>3?'…':''}` : ''}
+              </span>); })()}
             {c.tags.slice(0, 3).map(t => <span key={t} className="sp-tag">{t}</span>)}
             {showSchematic && <span className="sp-schematic">示意预览</span>}
             <button type="button" className="sp-scale" title="滚轮缩放人物，点击复位"

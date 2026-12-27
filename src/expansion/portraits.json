@@ -1,0 +1,6122 @@
+[
+  {
+    "id": "exp-portrait-01-1",
+    "library": "portrait",
+    "category": "短发",
+    "name": "精灵短发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "短发",
+    "hairstyle": "精灵短发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "短发",
+      "精灵短发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#EAF2F8",
+      "#7FB3D5",
+      "#2E5E7E",
+      "#17202A",
+      "#F5CBA7"
+    ],
+    "promptZh": "成年女性人像，精灵短发，短发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 精灵短发, 短发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "精灵短发·正脸参考1 短发 精灵短发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-01-2",
+    "library": "portrait",
+    "category": "短发",
+    "name": "精灵短发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "短发",
+    "hairstyle": "精灵短发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "短发",
+      "精灵短发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F4ECF7",
+      "#BB8FCE",
+      "#6C3483",
+      "#1B1025",
+      "#F9E79F"
+    ],
+    "promptZh": "成年女性人像，精灵短发，短发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 精灵短发, 短发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "精灵短发·造型氛围1 短发 精灵短发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-01-3",
+    "library": "portrait",
+    "category": "短发",
+    "name": "精灵短发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "短发",
+    "hairstyle": "精灵短发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "短发",
+      "精灵短发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#EAFAF1",
+      "#82E0AA",
+      "#1E8449",
+      "#145A32",
+      "#FDEDEC"
+    ],
+    "promptZh": "成年女性人像，精灵短发，短发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 精灵短发, 短发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "精灵短发·正脸参考2 短发 精灵短发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-01-4",
+    "library": "portrait",
+    "category": "短发",
+    "name": "精灵短发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "短发",
+    "hairstyle": "精灵短发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "短发",
+      "精灵短发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#FEF9E7",
+      "#F7DC6F",
+      "#B7950B",
+      "#4D3F05",
+      "#FADBD8"
+    ],
+    "promptZh": "成年女性人像，精灵短发，短发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 精灵短发, 短发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "精灵短发·造型氛围2 短发 精灵短发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-02-1",
+    "library": "portrait",
+    "category": "短发",
+    "name": "法式波波头·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "短发",
+    "hairstyle": "法式波波头",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "短发",
+      "法式波波头",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F4ECF7",
+      "#BB8FCE",
+      "#6C3483",
+      "#1B1025",
+      "#F9E79F"
+    ],
+    "promptZh": "成年女性人像，法式波波头，短发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 法式波波头, 短发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "法式波波头·正脸参考1 短发 法式波波头 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-02-2",
+    "library": "portrait",
+    "category": "短发",
+    "name": "法式波波头·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "短发",
+    "hairstyle": "法式波波头",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "短发",
+      "法式波波头",
+      "造型氛围"
+    ],
+    "palette": [
+      "#EAFAF1",
+      "#82E0AA",
+      "#1E8449",
+      "#145A32",
+      "#FDEDEC"
+    ],
+    "promptZh": "成年女性人像，法式波波头，短发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 法式波波头, 短发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "法式波波头·造型氛围1 短发 法式波波头 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-02-3",
+    "library": "portrait",
+    "category": "短发",
+    "name": "法式波波头·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "短发",
+    "hairstyle": "法式波波头",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "短发",
+      "法式波波头",
+      "正脸参考"
+    ],
+    "palette": [
+      "#FEF9E7",
+      "#F7DC6F",
+      "#B7950B",
+      "#4D3F05",
+      "#FADBD8"
+    ],
+    "promptZh": "成年女性人像，法式波波头，短发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 法式波波头, 短发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "法式波波头·正脸参考2 短发 法式波波头 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-02-4",
+    "library": "portrait",
+    "category": "短发",
+    "name": "法式波波头·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "短发",
+    "hairstyle": "法式波波头",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "短发",
+      "法式波波头",
+      "造型氛围"
+    ],
+    "palette": [
+      "#FDEDEC",
+      "#F1948A",
+      "#922B21",
+      "#2C0E0E",
+      "#FDEBD0"
+    ],
+    "promptZh": "成年女性人像，法式波波头，短发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 法式波波头, 短发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "法式波波头·造型氛围2 短发 法式波波头 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-03-1",
+    "library": "portrait",
+    "category": "短发",
+    "name": "耳下短发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "短发",
+    "hairstyle": "耳下短发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "短发",
+      "耳下短发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#EAFAF1",
+      "#82E0AA",
+      "#1E8449",
+      "#145A32",
+      "#FDEDEC"
+    ],
+    "promptZh": "成年女性人像，耳下短发，短发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 耳下短发, 短发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "耳下短发·正脸参考1 短发 耳下短发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-03-2",
+    "library": "portrait",
+    "category": "短发",
+    "name": "耳下短发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "短发",
+    "hairstyle": "耳下短发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "短发",
+      "耳下短发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#FEF9E7",
+      "#F7DC6F",
+      "#B7950B",
+      "#4D3F05",
+      "#FADBD8"
+    ],
+    "promptZh": "成年女性人像，耳下短发，短发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 耳下短发, 短发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "耳下短发·造型氛围1 短发 耳下短发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-03-3",
+    "library": "portrait",
+    "category": "短发",
+    "name": "耳下短发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "短发",
+    "hairstyle": "耳下短发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "短发",
+      "耳下短发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#FDEDEC",
+      "#F1948A",
+      "#922B21",
+      "#2C0E0E",
+      "#FDEBD0"
+    ],
+    "promptZh": "成年女性人像，耳下短发，短发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 耳下短发, 短发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "耳下短发·正脸参考2 短发 耳下短发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-03-4",
+    "library": "portrait",
+    "category": "短发",
+    "name": "耳下短发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "短发",
+    "hairstyle": "耳下短发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "短发",
+      "耳下短发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#E8F6F3",
+      "#76D7C4",
+      "#148F77",
+      "#0B3D36",
+      "#FEF5E7"
+    ],
+    "promptZh": "成年女性人像，耳下短发，短发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 耳下短发, 短发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "耳下短发·造型氛围2 短发 耳下短发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-04-1",
+    "library": "portrait",
+    "category": "短发",
+    "name": "银白短发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "短发",
+    "hairstyle": "银白短发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "短发",
+      "银白短发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#FEF9E7",
+      "#F7DC6F",
+      "#B7950B",
+      "#4D3F05",
+      "#FADBD8"
+    ],
+    "promptZh": "成年女性人像，银白短发，短发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 银白短发, 短发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "银白短发·正脸参考1 短发 银白短发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-04-2",
+    "library": "portrait",
+    "category": "短发",
+    "name": "银白短发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "短发",
+    "hairstyle": "银白短发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "短发",
+      "银白短发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#FDEDEC",
+      "#F1948A",
+      "#922B21",
+      "#2C0E0E",
+      "#FDEBD0"
+    ],
+    "promptZh": "成年女性人像，银白短发，短发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 银白短发, 短发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "银白短发·造型氛围1 短发 银白短发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-04-3",
+    "library": "portrait",
+    "category": "短发",
+    "name": "银白短发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "短发",
+    "hairstyle": "银白短发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "短发",
+      "银白短发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#E8F6F3",
+      "#76D7C4",
+      "#148F77",
+      "#0B3D36",
+      "#FEF5E7"
+    ],
+    "promptZh": "成年女性人像，银白短发，短发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 银白短发, 短发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "银白短发·正脸参考2 短发 银白短发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-04-4",
+    "library": "portrait",
+    "category": "短发",
+    "name": "银白短发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "短发",
+    "hairstyle": "银白短发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "短发",
+      "银白短发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F2F3F4",
+      "#AEB6BF",
+      "#566573",
+      "#1C1C1E",
+      "#D6EAF8"
+    ],
+    "promptZh": "成年女性人像，银白短发，短发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 银白短发, 短发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "银白短发·造型氛围2 短发 银白短发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-05-1",
+    "library": "portrait",
+    "category": "短发",
+    "name": "蘑菇头·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "短发",
+    "hairstyle": "蘑菇头",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "短发",
+      "蘑菇头",
+      "正脸参考"
+    ],
+    "palette": [
+      "#FDEDEC",
+      "#F1948A",
+      "#922B21",
+      "#2C0E0E",
+      "#FDEBD0"
+    ],
+    "promptZh": "成年女性人像，蘑菇头，短发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 蘑菇头, 短发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "蘑菇头·正脸参考1 短发 蘑菇头 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-05-2",
+    "library": "portrait",
+    "category": "短发",
+    "name": "蘑菇头·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "短发",
+    "hairstyle": "蘑菇头",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "短发",
+      "蘑菇头",
+      "造型氛围"
+    ],
+    "palette": [
+      "#E8F6F3",
+      "#76D7C4",
+      "#148F77",
+      "#0B3D36",
+      "#FEF5E7"
+    ],
+    "promptZh": "成年女性人像，蘑菇头，短发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 蘑菇头, 短发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "蘑菇头·造型氛围1 短发 蘑菇头 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-05-3",
+    "library": "portrait",
+    "category": "短发",
+    "name": "蘑菇头·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "短发",
+    "hairstyle": "蘑菇头",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "短发",
+      "蘑菇头",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F2F3F4",
+      "#AEB6BF",
+      "#566573",
+      "#1C1C1E",
+      "#D6EAF8"
+    ],
+    "promptZh": "成年女性人像，蘑菇头，短发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 蘑菇头, 短发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "蘑菇头·正脸参考2 短发 蘑菇头 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-05-4",
+    "library": "portrait",
+    "category": "短发",
+    "name": "蘑菇头·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "短发",
+    "hairstyle": "蘑菇头",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "短发",
+      "蘑菇头",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F7E8E0",
+      "#C96F5A",
+      "#7A3B2E",
+      "#2E2A28",
+      "#E9C46A"
+    ],
+    "promptZh": "成年女性人像，蘑菇头，短发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 蘑菇头, 短发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "蘑菇头·造型氛围2 短发 蘑菇头 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-06-1",
+    "library": "portrait",
+    "category": "短发",
+    "name": "短卷发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "短发",
+    "hairstyle": "短卷发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "短发",
+      "短卷发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#E8F6F3",
+      "#76D7C4",
+      "#148F77",
+      "#0B3D36",
+      "#FEF5E7"
+    ],
+    "promptZh": "成年女性人像，短卷发，短发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 短卷发, 短发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "短卷发·正脸参考1 短发 短卷发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-06-2",
+    "library": "portrait",
+    "category": "短发",
+    "name": "短卷发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "短发",
+    "hairstyle": "短卷发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "短发",
+      "短卷发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F2F3F4",
+      "#AEB6BF",
+      "#566573",
+      "#1C1C1E",
+      "#D6EAF8"
+    ],
+    "promptZh": "成年女性人像，短卷发，短发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 短卷发, 短发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "短卷发·造型氛围1 短发 短卷发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-06-3",
+    "library": "portrait",
+    "category": "短发",
+    "name": "短卷发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "短发",
+    "hairstyle": "短卷发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "短发",
+      "短卷发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F7E8E0",
+      "#C96F5A",
+      "#7A3B2E",
+      "#2E2A28",
+      "#E9C46A"
+    ],
+    "promptZh": "成年女性人像，短卷发，短发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 短卷发, 短发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "短卷发·正脸参考2 短发 短卷发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-06-4",
+    "library": "portrait",
+    "category": "短发",
+    "name": "短卷发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "短发",
+    "hairstyle": "短卷发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "短发",
+      "短卷发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#EAF2F8",
+      "#7FB3D5",
+      "#2E5E7E",
+      "#17202A",
+      "#F5CBA7"
+    ],
+    "promptZh": "成年女性人像，短卷发，短发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 短卷发, 短发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "短卷发·造型氛围2 短发 短卷发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-07-1",
+    "library": "portrait",
+    "category": "短发",
+    "name": "背头短发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "短发",
+    "hairstyle": "背头短发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "短发",
+      "背头短发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F2F3F4",
+      "#AEB6BF",
+      "#566573",
+      "#1C1C1E",
+      "#D6EAF8"
+    ],
+    "promptZh": "成年女性人像，背头短发，短发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 背头短发, 短发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "背头短发·正脸参考1 短发 背头短发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-07-2",
+    "library": "portrait",
+    "category": "短发",
+    "name": "背头短发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "短发",
+    "hairstyle": "背头短发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "短发",
+      "背头短发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F7E8E0",
+      "#C96F5A",
+      "#7A3B2E",
+      "#2E2A28",
+      "#E9C46A"
+    ],
+    "promptZh": "成年女性人像，背头短发，短发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 背头短发, 短发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "背头短发·造型氛围1 短发 背头短发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-07-3",
+    "library": "portrait",
+    "category": "短发",
+    "name": "背头短发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "短发",
+    "hairstyle": "背头短发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "短发",
+      "背头短发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#EAF2F8",
+      "#7FB3D5",
+      "#2E5E7E",
+      "#17202A",
+      "#F5CBA7"
+    ],
+    "promptZh": "成年女性人像，背头短发，短发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 背头短发, 短发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "背头短发·正脸参考2 短发 背头短发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-07-4",
+    "library": "portrait",
+    "category": "短发",
+    "name": "背头短发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "短发",
+    "hairstyle": "背头短发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "短发",
+      "背头短发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F4ECF7",
+      "#BB8FCE",
+      "#6C3483",
+      "#1B1025",
+      "#F9E79F"
+    ],
+    "promptZh": "成年女性人像，背头短发，短发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 背头短发, 短发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "背头短发·造型氛围2 短发 背头短发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-08-1",
+    "library": "portrait",
+    "category": "短发",
+    "name": "碎发短发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "短发",
+    "hairstyle": "碎发短发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "短发",
+      "碎发短发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F7E8E0",
+      "#C96F5A",
+      "#7A3B2E",
+      "#2E2A28",
+      "#E9C46A"
+    ],
+    "promptZh": "成年女性人像，碎发短发，短发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 碎发短发, 短发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "碎发短发·正脸参考1 短发 碎发短发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-08-2",
+    "library": "portrait",
+    "category": "短发",
+    "name": "碎发短发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "短发",
+    "hairstyle": "碎发短发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "短发",
+      "碎发短发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#EAF2F8",
+      "#7FB3D5",
+      "#2E5E7E",
+      "#17202A",
+      "#F5CBA7"
+    ],
+    "promptZh": "成年女性人像，碎发短发，短发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 碎发短发, 短发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "碎发短发·造型氛围1 短发 碎发短发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-08-3",
+    "library": "portrait",
+    "category": "短发",
+    "name": "碎发短发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "短发",
+    "hairstyle": "碎发短发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "短发",
+      "碎发短发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F4ECF7",
+      "#BB8FCE",
+      "#6C3483",
+      "#1B1025",
+      "#F9E79F"
+    ],
+    "promptZh": "成年女性人像，碎发短发，短发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 碎发短发, 短发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "碎发短发·正脸参考2 短发 碎发短发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-08-4",
+    "library": "portrait",
+    "category": "短发",
+    "name": "碎发短发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "短发",
+    "hairstyle": "碎发短发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "短发",
+      "碎发短发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#EAFAF1",
+      "#82E0AA",
+      "#1E8449",
+      "#145A32",
+      "#FDEDEC"
+    ],
+    "promptZh": "成年女性人像，碎发短发，短发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 碎发短发, 短发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "碎发短发·造型氛围2 短发 碎发短发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-09-1",
+    "library": "portrait",
+    "category": "短发",
+    "name": "齐耳直发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "短发",
+    "hairstyle": "齐耳直发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "短发",
+      "齐耳直发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#EAF2F8",
+      "#7FB3D5",
+      "#2E5E7E",
+      "#17202A",
+      "#F5CBA7"
+    ],
+    "promptZh": "成年女性人像，齐耳直发，短发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 齐耳直发, 短发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "齐耳直发·正脸参考1 短发 齐耳直发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-09-2",
+    "library": "portrait",
+    "category": "短发",
+    "name": "齐耳直发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "短发",
+    "hairstyle": "齐耳直发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "短发",
+      "齐耳直发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F4ECF7",
+      "#BB8FCE",
+      "#6C3483",
+      "#1B1025",
+      "#F9E79F"
+    ],
+    "promptZh": "成年女性人像，齐耳直发，短发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 齐耳直发, 短发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "齐耳直发·造型氛围1 短发 齐耳直发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-09-3",
+    "library": "portrait",
+    "category": "短发",
+    "name": "齐耳直发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "短发",
+    "hairstyle": "齐耳直发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "短发",
+      "齐耳直发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#EAFAF1",
+      "#82E0AA",
+      "#1E8449",
+      "#145A32",
+      "#FDEDEC"
+    ],
+    "promptZh": "成年女性人像，齐耳直发，短发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 齐耳直发, 短发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "齐耳直发·正脸参考2 短发 齐耳直发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-09-4",
+    "library": "portrait",
+    "category": "短发",
+    "name": "齐耳直发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "短发",
+    "hairstyle": "齐耳直发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "短发",
+      "齐耳直发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#FEF9E7",
+      "#F7DC6F",
+      "#B7950B",
+      "#4D3F05",
+      "#FADBD8"
+    ],
+    "promptZh": "成年女性人像，齐耳直发，短发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 齐耳直发, 短发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "齐耳直发·造型氛围2 短发 齐耳直发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-10-1",
+    "library": "portrait",
+    "category": "短发",
+    "name": "蓬松短发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "短发",
+    "hairstyle": "蓬松短发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "短发",
+      "蓬松短发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F4ECF7",
+      "#BB8FCE",
+      "#6C3483",
+      "#1B1025",
+      "#F9E79F"
+    ],
+    "promptZh": "成年女性人像，蓬松短发，短发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 蓬松短发, 短发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "蓬松短发·正脸参考1 短发 蓬松短发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-10-2",
+    "library": "portrait",
+    "category": "短发",
+    "name": "蓬松短发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "短发",
+    "hairstyle": "蓬松短发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "短发",
+      "蓬松短发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#EAFAF1",
+      "#82E0AA",
+      "#1E8449",
+      "#145A32",
+      "#FDEDEC"
+    ],
+    "promptZh": "成年女性人像，蓬松短发，短发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 蓬松短发, 短发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "蓬松短发·造型氛围1 短发 蓬松短发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-10-3",
+    "library": "portrait",
+    "category": "短发",
+    "name": "蓬松短发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "短发",
+    "hairstyle": "蓬松短发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "短发",
+      "蓬松短发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#FEF9E7",
+      "#F7DC6F",
+      "#B7950B",
+      "#4D3F05",
+      "#FADBD8"
+    ],
+    "promptZh": "成年女性人像，蓬松短发，短发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 蓬松短发, 短发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "蓬松短发·正脸参考2 短发 蓬松短发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-10-4",
+    "library": "portrait",
+    "category": "短发",
+    "name": "蓬松短发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "短发",
+    "hairstyle": "蓬松短发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "短发",
+      "蓬松短发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#FDEDEC",
+      "#F1948A",
+      "#922B21",
+      "#2C0E0E",
+      "#FDEBD0"
+    ],
+    "promptZh": "成年女性人像，蓬松短发，短发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 蓬松短发, 短发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "蓬松短发·造型氛围2 短发 蓬松短发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-11-1",
+    "library": "portrait",
+    "category": "短发",
+    "name": "侧分短发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "短发",
+    "hairstyle": "侧分短发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "短发",
+      "侧分短发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#EAFAF1",
+      "#82E0AA",
+      "#1E8449",
+      "#145A32",
+      "#FDEDEC"
+    ],
+    "promptZh": "成年女性人像，侧分短发，短发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 侧分短发, 短发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "侧分短发·正脸参考1 短发 侧分短发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-11-2",
+    "library": "portrait",
+    "category": "短发",
+    "name": "侧分短发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "短发",
+    "hairstyle": "侧分短发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "短发",
+      "侧分短发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#FEF9E7",
+      "#F7DC6F",
+      "#B7950B",
+      "#4D3F05",
+      "#FADBD8"
+    ],
+    "promptZh": "成年女性人像，侧分短发，短发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 侧分短发, 短发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "侧分短发·造型氛围1 短发 侧分短发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-11-3",
+    "library": "portrait",
+    "category": "短发",
+    "name": "侧分短发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "短发",
+    "hairstyle": "侧分短发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "短发",
+      "侧分短发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#FDEDEC",
+      "#F1948A",
+      "#922B21",
+      "#2C0E0E",
+      "#FDEBD0"
+    ],
+    "promptZh": "成年女性人像，侧分短发，短发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 侧分短发, 短发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "侧分短发·正脸参考2 短发 侧分短发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-11-4",
+    "library": "portrait",
+    "category": "短发",
+    "name": "侧分短发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "短发",
+    "hairstyle": "侧分短发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "短发",
+      "侧分短发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#E8F6F3",
+      "#76D7C4",
+      "#148F77",
+      "#0B3D36",
+      "#FEF5E7"
+    ],
+    "promptZh": "成年女性人像，侧分短发，短发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 侧分短发, 短发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "侧分短发·造型氛围2 短发 侧分短发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-12-1",
+    "library": "portrait",
+    "category": "短发",
+    "name": "刘海短发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "短发",
+    "hairstyle": "刘海短发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "短发",
+      "刘海短发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#FEF9E7",
+      "#F7DC6F",
+      "#B7950B",
+      "#4D3F05",
+      "#FADBD8"
+    ],
+    "promptZh": "成年女性人像，刘海短发，短发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 刘海短发, 短发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "刘海短发·正脸参考1 短发 刘海短发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-12-2",
+    "library": "portrait",
+    "category": "短发",
+    "name": "刘海短发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "短发",
+    "hairstyle": "刘海短发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "短发",
+      "刘海短发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#FDEDEC",
+      "#F1948A",
+      "#922B21",
+      "#2C0E0E",
+      "#FDEBD0"
+    ],
+    "promptZh": "成年女性人像，刘海短发，短发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 刘海短发, 短发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "刘海短发·造型氛围1 短发 刘海短发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-12-3",
+    "library": "portrait",
+    "category": "短发",
+    "name": "刘海短发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "短发",
+    "hairstyle": "刘海短发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "短发",
+      "刘海短发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#E8F6F3",
+      "#76D7C4",
+      "#148F77",
+      "#0B3D36",
+      "#FEF5E7"
+    ],
+    "promptZh": "成年女性人像，刘海短发，短发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 刘海短发, 短发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "刘海短发·正脸参考2 短发 刘海短发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-12-4",
+    "library": "portrait",
+    "category": "短发",
+    "name": "刘海短发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "短发",
+    "hairstyle": "刘海短发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "短发",
+      "刘海短发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F2F3F4",
+      "#AEB6BF",
+      "#566573",
+      "#1C1C1E",
+      "#D6EAF8"
+    ],
+    "promptZh": "成年女性人像，刘海短发，短发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 刘海短发, 短发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "刘海短发·造型氛围2 短发 刘海短发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-13-1",
+    "library": "portrait",
+    "category": "中发",
+    "name": "锁骨发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "中发",
+    "hairstyle": "锁骨发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "中发",
+      "锁骨发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#FDEDEC",
+      "#F1948A",
+      "#922B21",
+      "#2C0E0E",
+      "#FDEBD0"
+    ],
+    "promptZh": "成年女性人像，锁骨发，中发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 锁骨发, 中发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "锁骨发·正脸参考1 中发 锁骨发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-13-2",
+    "library": "portrait",
+    "category": "中发",
+    "name": "锁骨发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "中发",
+    "hairstyle": "锁骨发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "中发",
+      "锁骨发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#E8F6F3",
+      "#76D7C4",
+      "#148F77",
+      "#0B3D36",
+      "#FEF5E7"
+    ],
+    "promptZh": "成年女性人像，锁骨发，中发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 锁骨发, 中发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "锁骨发·造型氛围1 中发 锁骨发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-13-3",
+    "library": "portrait",
+    "category": "中发",
+    "name": "锁骨发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "中发",
+    "hairstyle": "锁骨发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中发",
+      "锁骨发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F2F3F4",
+      "#AEB6BF",
+      "#566573",
+      "#1C1C1E",
+      "#D6EAF8"
+    ],
+    "promptZh": "成年女性人像，锁骨发，中发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 锁骨发, 中发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "锁骨发·正脸参考2 中发 锁骨发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-13-4",
+    "library": "portrait",
+    "category": "中发",
+    "name": "锁骨发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "中发",
+    "hairstyle": "锁骨发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中发",
+      "锁骨发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F7E8E0",
+      "#C96F5A",
+      "#7A3B2E",
+      "#2E2A28",
+      "#E9C46A"
+    ],
+    "promptZh": "成年女性人像，锁骨发，中发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 锁骨发, 中发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "锁骨发·造型氛围2 中发 锁骨发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-14-1",
+    "library": "portrait",
+    "category": "中发",
+    "name": "中长波波头·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "中发",
+    "hairstyle": "中长波波头",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "中发",
+      "中长波波头",
+      "正脸参考"
+    ],
+    "palette": [
+      "#E8F6F3",
+      "#76D7C4",
+      "#148F77",
+      "#0B3D36",
+      "#FEF5E7"
+    ],
+    "promptZh": "成年女性人像，中长波波头，中发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 中长波波头, 中发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "中长波波头·正脸参考1 中发 中长波波头 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-14-2",
+    "library": "portrait",
+    "category": "中发",
+    "name": "中长波波头·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "中发",
+    "hairstyle": "中长波波头",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "中发",
+      "中长波波头",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F2F3F4",
+      "#AEB6BF",
+      "#566573",
+      "#1C1C1E",
+      "#D6EAF8"
+    ],
+    "promptZh": "成年女性人像，中长波波头，中发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 中长波波头, 中发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "中长波波头·造型氛围1 中发 中长波波头 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-14-3",
+    "library": "portrait",
+    "category": "中发",
+    "name": "中长波波头·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "中发",
+    "hairstyle": "中长波波头",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中发",
+      "中长波波头",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F7E8E0",
+      "#C96F5A",
+      "#7A3B2E",
+      "#2E2A28",
+      "#E9C46A"
+    ],
+    "promptZh": "成年女性人像，中长波波头，中发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 中长波波头, 中发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "中长波波头·正脸参考2 中发 中长波波头 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-14-4",
+    "library": "portrait",
+    "category": "中发",
+    "name": "中长波波头·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "中发",
+    "hairstyle": "中长波波头",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中发",
+      "中长波波头",
+      "造型氛围"
+    ],
+    "palette": [
+      "#EAF2F8",
+      "#7FB3D5",
+      "#2E5E7E",
+      "#17202A",
+      "#F5CBA7"
+    ],
+    "promptZh": "成年女性人像，中长波波头，中发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 中长波波头, 中发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "中长波波头·造型氛围2 中发 中长波波头 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-15-1",
+    "library": "portrait",
+    "category": "中发",
+    "name": "中发高马尾·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "中发",
+    "hairstyle": "中发高马尾",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "中发",
+      "中发高马尾",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F2F3F4",
+      "#AEB6BF",
+      "#566573",
+      "#1C1C1E",
+      "#D6EAF8"
+    ],
+    "promptZh": "成年女性人像，中发高马尾，中发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 中发高马尾, 中发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "中发高马尾·正脸参考1 中发 中发高马尾 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-15-2",
+    "library": "portrait",
+    "category": "中发",
+    "name": "中发高马尾·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "中发",
+    "hairstyle": "中发高马尾",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "中发",
+      "中发高马尾",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F7E8E0",
+      "#C96F5A",
+      "#7A3B2E",
+      "#2E2A28",
+      "#E9C46A"
+    ],
+    "promptZh": "成年女性人像，中发高马尾，中发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 中发高马尾, 中发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "中发高马尾·造型氛围1 中发 中发高马尾 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-15-3",
+    "library": "portrait",
+    "category": "中发",
+    "name": "中发高马尾·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "中发",
+    "hairstyle": "中发高马尾",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中发",
+      "中发高马尾",
+      "正脸参考"
+    ],
+    "palette": [
+      "#EAF2F8",
+      "#7FB3D5",
+      "#2E5E7E",
+      "#17202A",
+      "#F5CBA7"
+    ],
+    "promptZh": "成年女性人像，中发高马尾，中发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 中发高马尾, 中发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "中发高马尾·正脸参考2 中发 中发高马尾 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-15-4",
+    "library": "portrait",
+    "category": "中发",
+    "name": "中发高马尾·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "中发",
+    "hairstyle": "中发高马尾",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中发",
+      "中发高马尾",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F4ECF7",
+      "#BB8FCE",
+      "#6C3483",
+      "#1B1025",
+      "#F9E79F"
+    ],
+    "promptZh": "成年女性人像，中发高马尾，中发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 中发高马尾, 中发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "中发高马尾·造型氛围2 中发 中发高马尾 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-16-1",
+    "library": "portrait",
+    "category": "中发",
+    "name": "半扎丸子头·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "中发",
+    "hairstyle": "半扎丸子头",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "中发",
+      "半扎丸子头",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F7E8E0",
+      "#C96F5A",
+      "#7A3B2E",
+      "#2E2A28",
+      "#E9C46A"
+    ],
+    "promptZh": "成年女性人像，半扎丸子头，中发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 半扎丸子头, 中发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "半扎丸子头·正脸参考1 中发 半扎丸子头 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-16-2",
+    "library": "portrait",
+    "category": "中发",
+    "name": "半扎丸子头·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "中发",
+    "hairstyle": "半扎丸子头",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "中发",
+      "半扎丸子头",
+      "造型氛围"
+    ],
+    "palette": [
+      "#EAF2F8",
+      "#7FB3D5",
+      "#2E5E7E",
+      "#17202A",
+      "#F5CBA7"
+    ],
+    "promptZh": "成年女性人像，半扎丸子头，中发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 半扎丸子头, 中发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "半扎丸子头·造型氛围1 中发 半扎丸子头 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-16-3",
+    "library": "portrait",
+    "category": "中发",
+    "name": "半扎丸子头·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "中发",
+    "hairstyle": "半扎丸子头",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中发",
+      "半扎丸子头",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F4ECF7",
+      "#BB8FCE",
+      "#6C3483",
+      "#1B1025",
+      "#F9E79F"
+    ],
+    "promptZh": "成年女性人像，半扎丸子头，中发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 半扎丸子头, 中发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "半扎丸子头·正脸参考2 中发 半扎丸子头 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-16-4",
+    "library": "portrait",
+    "category": "中发",
+    "name": "半扎丸子头·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "中发",
+    "hairstyle": "半扎丸子头",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中发",
+      "半扎丸子头",
+      "造型氛围"
+    ],
+    "palette": [
+      "#EAFAF1",
+      "#82E0AA",
+      "#1E8449",
+      "#145A32",
+      "#FDEDEC"
+    ],
+    "promptZh": "成年女性人像，半扎丸子头，中发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 半扎丸子头, 中发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "半扎丸子头·造型氛围2 中发 半扎丸子头 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-17-1",
+    "library": "portrait",
+    "category": "中发",
+    "name": "中发卷发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "中发",
+    "hairstyle": "中发卷发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "中发",
+      "中发卷发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#EAF2F8",
+      "#7FB3D5",
+      "#2E5E7E",
+      "#17202A",
+      "#F5CBA7"
+    ],
+    "promptZh": "成年女性人像，中发卷发，中发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 中发卷发, 中发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "中发卷发·正脸参考1 中发 中发卷发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-17-2",
+    "library": "portrait",
+    "category": "中发",
+    "name": "中发卷发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "中发",
+    "hairstyle": "中发卷发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "中发",
+      "中发卷发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F4ECF7",
+      "#BB8FCE",
+      "#6C3483",
+      "#1B1025",
+      "#F9E79F"
+    ],
+    "promptZh": "成年女性人像，中发卷发，中发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 中发卷发, 中发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "中发卷发·造型氛围1 中发 中发卷发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-17-3",
+    "library": "portrait",
+    "category": "中发",
+    "name": "中发卷发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "中发",
+    "hairstyle": "中发卷发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中发",
+      "中发卷发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#EAFAF1",
+      "#82E0AA",
+      "#1E8449",
+      "#145A32",
+      "#FDEDEC"
+    ],
+    "promptZh": "成年女性人像，中发卷发，中发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 中发卷发, 中发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "中发卷发·正脸参考2 中发 中发卷发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-17-4",
+    "library": "portrait",
+    "category": "中发",
+    "name": "中发卷发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "中发",
+    "hairstyle": "中发卷发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中发",
+      "中发卷发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#FEF9E7",
+      "#F7DC6F",
+      "#B7950B",
+      "#4D3F05",
+      "#FADBD8"
+    ],
+    "promptZh": "成年女性人像，中发卷发，中发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 中发卷发, 中发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "中发卷发·造型氛围2 中发 中发卷发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-18-1",
+    "library": "portrait",
+    "category": "中发",
+    "name": "侧分中发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "中发",
+    "hairstyle": "侧分中发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "中发",
+      "侧分中发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F4ECF7",
+      "#BB8FCE",
+      "#6C3483",
+      "#1B1025",
+      "#F9E79F"
+    ],
+    "promptZh": "成年女性人像，侧分中发，中发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 侧分中发, 中发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "侧分中发·正脸参考1 中发 侧分中发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-18-2",
+    "library": "portrait",
+    "category": "中发",
+    "name": "侧分中发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "中发",
+    "hairstyle": "侧分中发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "中发",
+      "侧分中发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#EAFAF1",
+      "#82E0AA",
+      "#1E8449",
+      "#145A32",
+      "#FDEDEC"
+    ],
+    "promptZh": "成年女性人像，侧分中发，中发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 侧分中发, 中发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "侧分中发·造型氛围1 中发 侧分中发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-18-3",
+    "library": "portrait",
+    "category": "中发",
+    "name": "侧分中发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "中发",
+    "hairstyle": "侧分中发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中发",
+      "侧分中发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#FEF9E7",
+      "#F7DC6F",
+      "#B7950B",
+      "#4D3F05",
+      "#FADBD8"
+    ],
+    "promptZh": "成年女性人像，侧分中发，中发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 侧分中发, 中发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "侧分中发·正脸参考2 中发 侧分中发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-18-4",
+    "library": "portrait",
+    "category": "中发",
+    "name": "侧分中发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "中发",
+    "hairstyle": "侧分中发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中发",
+      "侧分中发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#FDEDEC",
+      "#F1948A",
+      "#922B21",
+      "#2C0E0E",
+      "#FDEBD0"
+    ],
+    "promptZh": "成年女性人像，侧分中发，中发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 侧分中发, 中发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "侧分中发·造型氛围2 中发 侧分中发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-19-1",
+    "library": "portrait",
+    "category": "中发",
+    "name": "中发麻花辫·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "中发",
+    "hairstyle": "中发麻花辫",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "中发",
+      "中发麻花辫",
+      "正脸参考"
+    ],
+    "palette": [
+      "#EAFAF1",
+      "#82E0AA",
+      "#1E8449",
+      "#145A32",
+      "#FDEDEC"
+    ],
+    "promptZh": "成年女性人像，中发麻花辫，中发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 中发麻花辫, 中发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "中发麻花辫·正脸参考1 中发 中发麻花辫 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-19-2",
+    "library": "portrait",
+    "category": "中发",
+    "name": "中发麻花辫·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "中发",
+    "hairstyle": "中发麻花辫",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "中发",
+      "中发麻花辫",
+      "造型氛围"
+    ],
+    "palette": [
+      "#FEF9E7",
+      "#F7DC6F",
+      "#B7950B",
+      "#4D3F05",
+      "#FADBD8"
+    ],
+    "promptZh": "成年女性人像，中发麻花辫，中发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 中发麻花辫, 中发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "中发麻花辫·造型氛围1 中发 中发麻花辫 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-19-3",
+    "library": "portrait",
+    "category": "中发",
+    "name": "中发麻花辫·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "中发",
+    "hairstyle": "中发麻花辫",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中发",
+      "中发麻花辫",
+      "正脸参考"
+    ],
+    "palette": [
+      "#FDEDEC",
+      "#F1948A",
+      "#922B21",
+      "#2C0E0E",
+      "#FDEBD0"
+    ],
+    "promptZh": "成年女性人像，中发麻花辫，中发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 中发麻花辫, 中发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "中发麻花辫·正脸参考2 中发 中发麻花辫 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-19-4",
+    "library": "portrait",
+    "category": "中发",
+    "name": "中发麻花辫·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "中发",
+    "hairstyle": "中发麻花辫",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中发",
+      "中发麻花辫",
+      "造型氛围"
+    ],
+    "palette": [
+      "#E8F6F3",
+      "#76D7C4",
+      "#148F77",
+      "#0B3D36",
+      "#FEF5E7"
+    ],
+    "promptZh": "成年女性人像，中发麻花辫，中发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 中发麻花辫, 中发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "中发麻花辫·造型氛围2 中发 中发麻花辫 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-20-1",
+    "library": "portrait",
+    "category": "中发",
+    "name": "空气刘海中发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "中发",
+    "hairstyle": "空气刘海中发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "中发",
+      "空气刘海中发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#FEF9E7",
+      "#F7DC6F",
+      "#B7950B",
+      "#4D3F05",
+      "#FADBD8"
+    ],
+    "promptZh": "成年女性人像，空气刘海中发，中发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 空气刘海中发, 中发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "空气刘海中发·正脸参考1 中发 空气刘海中发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-20-2",
+    "library": "portrait",
+    "category": "中发",
+    "name": "空气刘海中发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "中发",
+    "hairstyle": "空气刘海中发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "中发",
+      "空气刘海中发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#FDEDEC",
+      "#F1948A",
+      "#922B21",
+      "#2C0E0E",
+      "#FDEBD0"
+    ],
+    "promptZh": "成年女性人像，空气刘海中发，中发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 空气刘海中发, 中发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "空气刘海中发·造型氛围1 中发 空气刘海中发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-20-3",
+    "library": "portrait",
+    "category": "中发",
+    "name": "空气刘海中发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "中发",
+    "hairstyle": "空气刘海中发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中发",
+      "空气刘海中发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#E8F6F3",
+      "#76D7C4",
+      "#148F77",
+      "#0B3D36",
+      "#FEF5E7"
+    ],
+    "promptZh": "成年女性人像，空气刘海中发，中发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 空气刘海中发, 中发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "空气刘海中发·正脸参考2 中发 空气刘海中发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-20-4",
+    "library": "portrait",
+    "category": "中发",
+    "name": "空气刘海中发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "中发",
+    "hairstyle": "空气刘海中发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中发",
+      "空气刘海中发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F2F3F4",
+      "#AEB6BF",
+      "#566573",
+      "#1C1C1E",
+      "#D6EAF8"
+    ],
+    "promptZh": "成年女性人像，空气刘海中发，中发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 空气刘海中发, 中发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "空气刘海中发·造型氛围2 中发 空气刘海中发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-21-1",
+    "library": "portrait",
+    "category": "中发",
+    "name": "内扣中发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "中发",
+    "hairstyle": "内扣中发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "中发",
+      "内扣中发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#FDEDEC",
+      "#F1948A",
+      "#922B21",
+      "#2C0E0E",
+      "#FDEBD0"
+    ],
+    "promptZh": "成年女性人像，内扣中发，中发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 内扣中发, 中发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "内扣中发·正脸参考1 中发 内扣中发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-21-2",
+    "library": "portrait",
+    "category": "中发",
+    "name": "内扣中发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "中发",
+    "hairstyle": "内扣中发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "中发",
+      "内扣中发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#E8F6F3",
+      "#76D7C4",
+      "#148F77",
+      "#0B3D36",
+      "#FEF5E7"
+    ],
+    "promptZh": "成年女性人像，内扣中发，中发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 内扣中发, 中发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "内扣中发·造型氛围1 中发 内扣中发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-21-3",
+    "library": "portrait",
+    "category": "中发",
+    "name": "内扣中发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "中发",
+    "hairstyle": "内扣中发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中发",
+      "内扣中发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F2F3F4",
+      "#AEB6BF",
+      "#566573",
+      "#1C1C1E",
+      "#D6EAF8"
+    ],
+    "promptZh": "成年女性人像，内扣中发，中发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 内扣中发, 中发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "内扣中发·正脸参考2 中发 内扣中发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-21-4",
+    "library": "portrait",
+    "category": "中发",
+    "name": "内扣中发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "中发",
+    "hairstyle": "内扣中发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中发",
+      "内扣中发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F7E8E0",
+      "#C96F5A",
+      "#7A3B2E",
+      "#2E2A28",
+      "#E9C46A"
+    ],
+    "promptZh": "成年女性人像，内扣中发，中发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 内扣中发, 中发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "内扣中发·造型氛围2 中发 内扣中发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-22-1",
+    "library": "portrait",
+    "category": "中发",
+    "name": "外翘中发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "中发",
+    "hairstyle": "外翘中发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "中发",
+      "外翘中发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#E8F6F3",
+      "#76D7C4",
+      "#148F77",
+      "#0B3D36",
+      "#FEF5E7"
+    ],
+    "promptZh": "成年女性人像，外翘中发，中发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 外翘中发, 中发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "外翘中发·正脸参考1 中发 外翘中发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-22-2",
+    "library": "portrait",
+    "category": "中发",
+    "name": "外翘中发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "中发",
+    "hairstyle": "外翘中发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "中发",
+      "外翘中发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F2F3F4",
+      "#AEB6BF",
+      "#566573",
+      "#1C1C1E",
+      "#D6EAF8"
+    ],
+    "promptZh": "成年女性人像，外翘中发，中发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 外翘中发, 中发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "外翘中发·造型氛围1 中发 外翘中发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-22-3",
+    "library": "portrait",
+    "category": "中发",
+    "name": "外翘中发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "中发",
+    "hairstyle": "外翘中发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中发",
+      "外翘中发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F7E8E0",
+      "#C96F5A",
+      "#7A3B2E",
+      "#2E2A28",
+      "#E9C46A"
+    ],
+    "promptZh": "成年女性人像，外翘中发，中发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 外翘中发, 中发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "外翘中发·正脸参考2 中发 外翘中发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-22-4",
+    "library": "portrait",
+    "category": "中发",
+    "name": "外翘中发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "中发",
+    "hairstyle": "外翘中发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中发",
+      "外翘中发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#EAF2F8",
+      "#7FB3D5",
+      "#2E5E7E",
+      "#17202A",
+      "#F5CBA7"
+    ],
+    "promptZh": "成年女性人像，外翘中发，中发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 外翘中发, 中发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "外翘中发·造型氛围2 中发 外翘中发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-23-1",
+    "library": "portrait",
+    "category": "中发",
+    "name": "低马尾中发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "中发",
+    "hairstyle": "低马尾中发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "中发",
+      "低马尾中发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F2F3F4",
+      "#AEB6BF",
+      "#566573",
+      "#1C1C1E",
+      "#D6EAF8"
+    ],
+    "promptZh": "成年女性人像，低马尾中发，中发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 低马尾中发, 中发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "低马尾中发·正脸参考1 中发 低马尾中发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-23-2",
+    "library": "portrait",
+    "category": "中发",
+    "name": "低马尾中发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "中发",
+    "hairstyle": "低马尾中发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "中发",
+      "低马尾中发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F7E8E0",
+      "#C96F5A",
+      "#7A3B2E",
+      "#2E2A28",
+      "#E9C46A"
+    ],
+    "promptZh": "成年女性人像，低马尾中发，中发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 低马尾中发, 中发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "低马尾中发·造型氛围1 中发 低马尾中发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-23-3",
+    "library": "portrait",
+    "category": "中发",
+    "name": "低马尾中发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "中发",
+    "hairstyle": "低马尾中发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中发",
+      "低马尾中发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#EAF2F8",
+      "#7FB3D5",
+      "#2E5E7E",
+      "#17202A",
+      "#F5CBA7"
+    ],
+    "promptZh": "成年女性人像，低马尾中发，中发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 低马尾中发, 中发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "低马尾中发·正脸参考2 中发 低马尾中发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-23-4",
+    "library": "portrait",
+    "category": "中发",
+    "name": "低马尾中发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "中发",
+    "hairstyle": "低马尾中发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中发",
+      "低马尾中发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F4ECF7",
+      "#BB8FCE",
+      "#6C3483",
+      "#1B1025",
+      "#F9E79F"
+    ],
+    "promptZh": "成年女性人像，低马尾中发，中发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 低马尾中发, 中发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "低马尾中发·造型氛围2 中发 低马尾中发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-24-1",
+    "library": "portrait",
+    "category": "中发",
+    "name": "公主头中发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "中发",
+    "hairstyle": "公主头中发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "中发",
+      "公主头中发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F7E8E0",
+      "#C96F5A",
+      "#7A3B2E",
+      "#2E2A28",
+      "#E9C46A"
+    ],
+    "promptZh": "成年女性人像，公主头中发，中发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 公主头中发, 中发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "公主头中发·正脸参考1 中发 公主头中发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-24-2",
+    "library": "portrait",
+    "category": "中发",
+    "name": "公主头中发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "中发",
+    "hairstyle": "公主头中发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "中发",
+      "公主头中发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#EAF2F8",
+      "#7FB3D5",
+      "#2E5E7E",
+      "#17202A",
+      "#F5CBA7"
+    ],
+    "promptZh": "成年女性人像，公主头中发，中发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 公主头中发, 中发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "公主头中发·造型氛围1 中发 公主头中发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-24-3",
+    "library": "portrait",
+    "category": "中发",
+    "name": "公主头中发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "中发",
+    "hairstyle": "公主头中发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中发",
+      "公主头中发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F4ECF7",
+      "#BB8FCE",
+      "#6C3483",
+      "#1B1025",
+      "#F9E79F"
+    ],
+    "promptZh": "成年女性人像，公主头中发，中发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 公主头中发, 中发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "公主头中发·正脸参考2 中发 公主头中发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-24-4",
+    "library": "portrait",
+    "category": "中发",
+    "name": "公主头中发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "中发",
+    "hairstyle": "公主头中发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中发",
+      "公主头中发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#EAFAF1",
+      "#82E0AA",
+      "#1E8449",
+      "#145A32",
+      "#FDEDEC"
+    ],
+    "promptZh": "成年女性人像，公主头中发，中发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 公主头中发, 中发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "公主头中发·造型氛围2 中发 公主头中发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-25-1",
+    "library": "portrait",
+    "category": "中发",
+    "name": "湿发中发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "中发",
+    "hairstyle": "湿发中发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "中发",
+      "湿发中发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#EAF2F8",
+      "#7FB3D5",
+      "#2E5E7E",
+      "#17202A",
+      "#F5CBA7"
+    ],
+    "promptZh": "成年女性人像，湿发中发，中发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 湿发中发, 中发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "湿发中发·正脸参考1 中发 湿发中发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-25-2",
+    "library": "portrait",
+    "category": "中发",
+    "name": "湿发中发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "中发",
+    "hairstyle": "湿发中发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "中发",
+      "湿发中发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F4ECF7",
+      "#BB8FCE",
+      "#6C3483",
+      "#1B1025",
+      "#F9E79F"
+    ],
+    "promptZh": "成年女性人像，湿发中发，中发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 湿发中发, 中发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "湿发中发·造型氛围1 中发 湿发中发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-25-3",
+    "library": "portrait",
+    "category": "中发",
+    "name": "湿发中发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "中发",
+    "hairstyle": "湿发中发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中发",
+      "湿发中发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#EAFAF1",
+      "#82E0AA",
+      "#1E8449",
+      "#145A32",
+      "#FDEDEC"
+    ],
+    "promptZh": "成年女性人像，湿发中发，中发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 湿发中发, 中发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "湿发中发·正脸参考2 中发 湿发中发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-25-4",
+    "library": "portrait",
+    "category": "中发",
+    "name": "湿发中发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "中发",
+    "hairstyle": "湿发中发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中发",
+      "湿发中发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#FEF9E7",
+      "#F7DC6F",
+      "#B7950B",
+      "#4D3F05",
+      "#FADBD8"
+    ],
+    "promptZh": "成年女性人像，湿发中发，中发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 湿发中发, 中发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "湿发中发·造型氛围2 中发 湿发中发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-26-1",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "中长直发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "中长发",
+    "hairstyle": "中长直发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "中长发",
+      "中长直发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F4ECF7",
+      "#BB8FCE",
+      "#6C3483",
+      "#1B1025",
+      "#F9E79F"
+    ],
+    "promptZh": "成年女性人像，中长直发，中长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 中长直发, 中长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "中长直发·正脸参考1 中长发 中长直发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-26-2",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "中长直发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "中长发",
+    "hairstyle": "中长直发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "中长发",
+      "中长直发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#EAFAF1",
+      "#82E0AA",
+      "#1E8449",
+      "#145A32",
+      "#FDEDEC"
+    ],
+    "promptZh": "成年女性人像，中长直发，中长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 中长直发, 中长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "中长直发·造型氛围1 中长发 中长直发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-26-3",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "中长直发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "中长发",
+    "hairstyle": "中长直发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中长发",
+      "中长直发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#FEF9E7",
+      "#F7DC6F",
+      "#B7950B",
+      "#4D3F05",
+      "#FADBD8"
+    ],
+    "promptZh": "成年女性人像，中长直发，中长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 中长直发, 中长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "中长直发·正脸参考2 中长发 中长直发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-26-4",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "中长直发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "中长发",
+    "hairstyle": "中长直发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中长发",
+      "中长直发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#FDEDEC",
+      "#F1948A",
+      "#922B21",
+      "#2C0E0E",
+      "#FDEBD0"
+    ],
+    "promptZh": "成年女性人像，中长直发，中长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 中长直发, 中长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "中长直发·造型氛围2 中长发 中长直发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-27-1",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "中长大波浪·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "中长发",
+    "hairstyle": "中长大波浪",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "中长发",
+      "中长大波浪",
+      "正脸参考"
+    ],
+    "palette": [
+      "#EAFAF1",
+      "#82E0AA",
+      "#1E8449",
+      "#145A32",
+      "#FDEDEC"
+    ],
+    "promptZh": "成年女性人像，中长大波浪，中长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 中长大波浪, 中长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "中长大波浪·正脸参考1 中长发 中长大波浪 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-27-2",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "中长大波浪·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "中长发",
+    "hairstyle": "中长大波浪",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "中长发",
+      "中长大波浪",
+      "造型氛围"
+    ],
+    "palette": [
+      "#FEF9E7",
+      "#F7DC6F",
+      "#B7950B",
+      "#4D3F05",
+      "#FADBD8"
+    ],
+    "promptZh": "成年女性人像，中长大波浪，中长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 中长大波浪, 中长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "中长大波浪·造型氛围1 中长发 中长大波浪 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-27-3",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "中长大波浪·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "中长发",
+    "hairstyle": "中长大波浪",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中长发",
+      "中长大波浪",
+      "正脸参考"
+    ],
+    "palette": [
+      "#FDEDEC",
+      "#F1948A",
+      "#922B21",
+      "#2C0E0E",
+      "#FDEBD0"
+    ],
+    "promptZh": "成年女性人像，中长大波浪，中长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 中长大波浪, 中长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "中长大波浪·正脸参考2 中长发 中长大波浪 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-27-4",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "中长大波浪·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "中长发",
+    "hairstyle": "中长大波浪",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中长发",
+      "中长大波浪",
+      "造型氛围"
+    ],
+    "palette": [
+      "#E8F6F3",
+      "#76D7C4",
+      "#148F77",
+      "#0B3D36",
+      "#FEF5E7"
+    ],
+    "promptZh": "成年女性人像，中长大波浪，中长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 中长大波浪, 中长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "中长大波浪·造型氛围2 中长发 中长大波浪 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-28-1",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "中长高马尾·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "中长发",
+    "hairstyle": "中长高马尾",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "中长发",
+      "中长高马尾",
+      "正脸参考"
+    ],
+    "palette": [
+      "#FEF9E7",
+      "#F7DC6F",
+      "#B7950B",
+      "#4D3F05",
+      "#FADBD8"
+    ],
+    "promptZh": "成年女性人像，中长高马尾，中长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 中长高马尾, 中长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "中长高马尾·正脸参考1 中长发 中长高马尾 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-28-2",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "中长高马尾·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "中长发",
+    "hairstyle": "中长高马尾",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "中长发",
+      "中长高马尾",
+      "造型氛围"
+    ],
+    "palette": [
+      "#FDEDEC",
+      "#F1948A",
+      "#922B21",
+      "#2C0E0E",
+      "#FDEBD0"
+    ],
+    "promptZh": "成年女性人像，中长高马尾，中长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 中长高马尾, 中长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "中长高马尾·造型氛围1 中长发 中长高马尾 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-28-3",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "中长高马尾·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "中长发",
+    "hairstyle": "中长高马尾",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中长发",
+      "中长高马尾",
+      "正脸参考"
+    ],
+    "palette": [
+      "#E8F6F3",
+      "#76D7C4",
+      "#148F77",
+      "#0B3D36",
+      "#FEF5E7"
+    ],
+    "promptZh": "成年女性人像，中长高马尾，中长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 中长高马尾, 中长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "中长高马尾·正脸参考2 中长发 中长高马尾 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-28-4",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "中长高马尾·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "中长发",
+    "hairstyle": "中长高马尾",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中长发",
+      "中长高马尾",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F2F3F4",
+      "#AEB6BF",
+      "#566573",
+      "#1C1C1E",
+      "#D6EAF8"
+    ],
+    "promptZh": "成年女性人像，中长高马尾，中长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 中长高马尾, 中长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "中长高马尾·造型氛围2 中长发 中长高马尾 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-29-1",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "半扎发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "中长发",
+    "hairstyle": "半扎发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "中长发",
+      "半扎发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#FDEDEC",
+      "#F1948A",
+      "#922B21",
+      "#2C0E0E",
+      "#FDEBD0"
+    ],
+    "promptZh": "成年女性人像，半扎发，中长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 半扎发, 中长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "半扎发·正脸参考1 中长发 半扎发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-29-2",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "半扎发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "中长发",
+    "hairstyle": "半扎发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "中长发",
+      "半扎发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#E8F6F3",
+      "#76D7C4",
+      "#148F77",
+      "#0B3D36",
+      "#FEF5E7"
+    ],
+    "promptZh": "成年女性人像，半扎发，中长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 半扎发, 中长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "半扎发·造型氛围1 中长发 半扎发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-29-3",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "半扎发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "中长发",
+    "hairstyle": "半扎发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中长发",
+      "半扎发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F2F3F4",
+      "#AEB6BF",
+      "#566573",
+      "#1C1C1E",
+      "#D6EAF8"
+    ],
+    "promptZh": "成年女性人像，半扎发，中长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 半扎发, 中长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "半扎发·正脸参考2 中长发 半扎发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-29-4",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "半扎发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "中长发",
+    "hairstyle": "半扎发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中长发",
+      "半扎发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F7E8E0",
+      "#C96F5A",
+      "#7A3B2E",
+      "#2E2A28",
+      "#E9C46A"
+    ],
+    "promptZh": "成年女性人像，半扎发，中长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 半扎发, 中长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "半扎发·造型氛围2 中长发 半扎发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-30-1",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "中长卷发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "中长发",
+    "hairstyle": "中长卷发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "中长发",
+      "中长卷发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#E8F6F3",
+      "#76D7C4",
+      "#148F77",
+      "#0B3D36",
+      "#FEF5E7"
+    ],
+    "promptZh": "成年女性人像，中长卷发，中长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 中长卷发, 中长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "中长卷发·正脸参考1 中长发 中长卷发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-30-2",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "中长卷发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "中长发",
+    "hairstyle": "中长卷发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "中长发",
+      "中长卷发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F2F3F4",
+      "#AEB6BF",
+      "#566573",
+      "#1C1C1E",
+      "#D6EAF8"
+    ],
+    "promptZh": "成年女性人像，中长卷发，中长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 中长卷发, 中长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "中长卷发·造型氛围1 中长发 中长卷发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-30-3",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "中长卷发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "中长发",
+    "hairstyle": "中长卷发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中长发",
+      "中长卷发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F7E8E0",
+      "#C96F5A",
+      "#7A3B2E",
+      "#2E2A28",
+      "#E9C46A"
+    ],
+    "promptZh": "成年女性人像，中长卷发，中长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 中长卷发, 中长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "中长卷发·正脸参考2 中长发 中长卷发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-30-4",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "中长卷发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "中长发",
+    "hairstyle": "中长卷发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中长发",
+      "中长卷发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#EAF2F8",
+      "#7FB3D5",
+      "#2E5E7E",
+      "#17202A",
+      "#F5CBA7"
+    ],
+    "promptZh": "成年女性人像，中长卷发，中长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 中长卷发, 中长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "中长卷发·造型氛围2 中长发 中长卷发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-31-1",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "侧编发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "中长发",
+    "hairstyle": "侧编发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "中长发",
+      "侧编发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F2F3F4",
+      "#AEB6BF",
+      "#566573",
+      "#1C1C1E",
+      "#D6EAF8"
+    ],
+    "promptZh": "成年女性人像，侧编发，中长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 侧编发, 中长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "侧编发·正脸参考1 中长发 侧编发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-31-2",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "侧编发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "中长发",
+    "hairstyle": "侧编发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "中长发",
+      "侧编发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F7E8E0",
+      "#C96F5A",
+      "#7A3B2E",
+      "#2E2A28",
+      "#E9C46A"
+    ],
+    "promptZh": "成年女性人像，侧编发，中长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 侧编发, 中长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "侧编发·造型氛围1 中长发 侧编发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-31-3",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "侧编发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "中长发",
+    "hairstyle": "侧编发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中长发",
+      "侧编发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#EAF2F8",
+      "#7FB3D5",
+      "#2E5E7E",
+      "#17202A",
+      "#F5CBA7"
+    ],
+    "promptZh": "成年女性人像，侧编发，中长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 侧编发, 中长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "侧编发·正脸参考2 中长发 侧编发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-31-4",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "侧编发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "中长发",
+    "hairstyle": "侧编发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中长发",
+      "侧编发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F4ECF7",
+      "#BB8FCE",
+      "#6C3483",
+      "#1B1025",
+      "#F9E79F"
+    ],
+    "promptZh": "成年女性人像，侧编发，中长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 侧编发, 中长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "侧编发·造型氛围2 中长发 侧编发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-32-1",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "低盘发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "中长发",
+    "hairstyle": "低盘发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "中长发",
+      "低盘发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F7E8E0",
+      "#C96F5A",
+      "#7A3B2E",
+      "#2E2A28",
+      "#E9C46A"
+    ],
+    "promptZh": "成年女性人像，低盘发，中长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 低盘发, 中长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "低盘发·正脸参考1 中长发 低盘发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-32-2",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "低盘发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "中长发",
+    "hairstyle": "低盘发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "中长发",
+      "低盘发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#EAF2F8",
+      "#7FB3D5",
+      "#2E5E7E",
+      "#17202A",
+      "#F5CBA7"
+    ],
+    "promptZh": "成年女性人像，低盘发，中长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 低盘发, 中长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "低盘发·造型氛围1 中长发 低盘发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-32-3",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "低盘发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "中长发",
+    "hairstyle": "低盘发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中长发",
+      "低盘发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F4ECF7",
+      "#BB8FCE",
+      "#6C3483",
+      "#1B1025",
+      "#F9E79F"
+    ],
+    "promptZh": "成年女性人像，低盘发，中长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 低盘发, 中长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "低盘发·正脸参考2 中长发 低盘发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-32-4",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "低盘发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "中长发",
+    "hairstyle": "低盘发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中长发",
+      "低盘发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#EAFAF1",
+      "#82E0AA",
+      "#1E8449",
+      "#145A32",
+      "#FDEDEC"
+    ],
+    "promptZh": "成年女性人像，低盘发，中长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 低盘发, 中长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "低盘发·造型氛围2 中长发 低盘发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-33-1",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "法式慵懒卷·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "中长发",
+    "hairstyle": "法式慵懒卷",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "中长发",
+      "法式慵懒卷",
+      "正脸参考"
+    ],
+    "palette": [
+      "#EAF2F8",
+      "#7FB3D5",
+      "#2E5E7E",
+      "#17202A",
+      "#F5CBA7"
+    ],
+    "promptZh": "成年女性人像，法式慵懒卷，中长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 法式慵懒卷, 中长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "法式慵懒卷·正脸参考1 中长发 法式慵懒卷 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-33-2",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "法式慵懒卷·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "中长发",
+    "hairstyle": "法式慵懒卷",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "中长发",
+      "法式慵懒卷",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F4ECF7",
+      "#BB8FCE",
+      "#6C3483",
+      "#1B1025",
+      "#F9E79F"
+    ],
+    "promptZh": "成年女性人像，法式慵懒卷，中长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 法式慵懒卷, 中长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "法式慵懒卷·造型氛围1 中长发 法式慵懒卷 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-33-3",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "法式慵懒卷·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "中长发",
+    "hairstyle": "法式慵懒卷",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中长发",
+      "法式慵懒卷",
+      "正脸参考"
+    ],
+    "palette": [
+      "#EAFAF1",
+      "#82E0AA",
+      "#1E8449",
+      "#145A32",
+      "#FDEDEC"
+    ],
+    "promptZh": "成年女性人像，法式慵懒卷，中长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 法式慵懒卷, 中长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "法式慵懒卷·正脸参考2 中长发 法式慵懒卷 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-33-4",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "法式慵懒卷·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "中长发",
+    "hairstyle": "法式慵懒卷",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中长发",
+      "法式慵懒卷",
+      "造型氛围"
+    ],
+    "palette": [
+      "#FEF9E7",
+      "#F7DC6F",
+      "#B7950B",
+      "#4D3F05",
+      "#FADBD8"
+    ],
+    "promptZh": "成年女性人像，法式慵懒卷，中长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 法式慵懒卷, 中长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "法式慵懒卷·造型氛围2 中长发 法式慵懒卷 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-34-1",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "羊毛卷中长·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "中长发",
+    "hairstyle": "羊毛卷中长",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "中长发",
+      "羊毛卷中长",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F4ECF7",
+      "#BB8FCE",
+      "#6C3483",
+      "#1B1025",
+      "#F9E79F"
+    ],
+    "promptZh": "成年女性人像，羊毛卷中长，中长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 羊毛卷中长, 中长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "羊毛卷中长·正脸参考1 中长发 羊毛卷中长 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-34-2",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "羊毛卷中长·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "中长发",
+    "hairstyle": "羊毛卷中长",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "中长发",
+      "羊毛卷中长",
+      "造型氛围"
+    ],
+    "palette": [
+      "#EAFAF1",
+      "#82E0AA",
+      "#1E8449",
+      "#145A32",
+      "#FDEDEC"
+    ],
+    "promptZh": "成年女性人像，羊毛卷中长，中长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 羊毛卷中长, 中长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "羊毛卷中长·造型氛围1 中长发 羊毛卷中长 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-34-3",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "羊毛卷中长·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "中长发",
+    "hairstyle": "羊毛卷中长",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中长发",
+      "羊毛卷中长",
+      "正脸参考"
+    ],
+    "palette": [
+      "#FEF9E7",
+      "#F7DC6F",
+      "#B7950B",
+      "#4D3F05",
+      "#FADBD8"
+    ],
+    "promptZh": "成年女性人像，羊毛卷中长，中长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 羊毛卷中长, 中长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "羊毛卷中长·正脸参考2 中长发 羊毛卷中长 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-34-4",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "羊毛卷中长·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "中长发",
+    "hairstyle": "羊毛卷中长",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中长发",
+      "羊毛卷中长",
+      "造型氛围"
+    ],
+    "palette": [
+      "#FDEDEC",
+      "#F1948A",
+      "#922B21",
+      "#2C0E0E",
+      "#FDEBD0"
+    ],
+    "promptZh": "成年女性人像，羊毛卷中长，中长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 羊毛卷中长, 中长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "羊毛卷中长·造型氛围2 中长发 羊毛卷中长 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-35-1",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "公主切中长·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "中长发",
+    "hairstyle": "公主切中长",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "中长发",
+      "公主切中长",
+      "正脸参考"
+    ],
+    "palette": [
+      "#EAFAF1",
+      "#82E0AA",
+      "#1E8449",
+      "#145A32",
+      "#FDEDEC"
+    ],
+    "promptZh": "成年女性人像，公主切中长，中长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 公主切中长, 中长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "公主切中长·正脸参考1 中长发 公主切中长 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-35-2",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "公主切中长·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "中长发",
+    "hairstyle": "公主切中长",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "中长发",
+      "公主切中长",
+      "造型氛围"
+    ],
+    "palette": [
+      "#FEF9E7",
+      "#F7DC6F",
+      "#B7950B",
+      "#4D3F05",
+      "#FADBD8"
+    ],
+    "promptZh": "成年女性人像，公主切中长，中长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 公主切中长, 中长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "公主切中长·造型氛围1 中长发 公主切中长 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-35-3",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "公主切中长·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "中长发",
+    "hairstyle": "公主切中长",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中长发",
+      "公主切中长",
+      "正脸参考"
+    ],
+    "palette": [
+      "#FDEDEC",
+      "#F1948A",
+      "#922B21",
+      "#2C0E0E",
+      "#FDEBD0"
+    ],
+    "promptZh": "成年女性人像，公主切中长，中长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 公主切中长, 中长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "公主切中长·正脸参考2 中长发 公主切中长 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-35-4",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "公主切中长·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "中长发",
+    "hairstyle": "公主切中长",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中长发",
+      "公主切中长",
+      "造型氛围"
+    ],
+    "palette": [
+      "#E8F6F3",
+      "#76D7C4",
+      "#148F77",
+      "#0B3D36",
+      "#FEF5E7"
+    ],
+    "promptZh": "成年女性人像，公主切中长，中长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 公主切中长, 中长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "公主切中长·造型氛围2 中长发 公主切中长 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-36-1",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "层次中长发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "中长发",
+    "hairstyle": "层次中长发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "中长发",
+      "层次中长发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#FEF9E7",
+      "#F7DC6F",
+      "#B7950B",
+      "#4D3F05",
+      "#FADBD8"
+    ],
+    "promptZh": "成年女性人像，层次中长发，中长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 层次中长发, 中长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "层次中长发·正脸参考1 中长发 层次中长发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-36-2",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "层次中长发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "中长发",
+    "hairstyle": "层次中长发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "中长发",
+      "层次中长发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#FDEDEC",
+      "#F1948A",
+      "#922B21",
+      "#2C0E0E",
+      "#FDEBD0"
+    ],
+    "promptZh": "成年女性人像，层次中长发，中长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 层次中长发, 中长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "层次中长发·造型氛围1 中长发 层次中长发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-36-3",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "层次中长发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "中长发",
+    "hairstyle": "层次中长发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中长发",
+      "层次中长发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#E8F6F3",
+      "#76D7C4",
+      "#148F77",
+      "#0B3D36",
+      "#FEF5E7"
+    ],
+    "promptZh": "成年女性人像，层次中长发，中长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 层次中长发, 中长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "层次中长发·正脸参考2 中长发 层次中长发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-36-4",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "层次中长发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "中长发",
+    "hairstyle": "层次中长发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中长发",
+      "层次中长发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F2F3F4",
+      "#AEB6BF",
+      "#566573",
+      "#1C1C1E",
+      "#D6EAF8"
+    ],
+    "promptZh": "成年女性人像，层次中长发，中长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 层次中长发, 中长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "层次中长发·造型氛围2 中长发 层次中长发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-37-1",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "刘海中长发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "中长发",
+    "hairstyle": "刘海中长发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "中长发",
+      "刘海中长发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#FDEDEC",
+      "#F1948A",
+      "#922B21",
+      "#2C0E0E",
+      "#FDEBD0"
+    ],
+    "promptZh": "成年女性人像，刘海中长发，中长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 刘海中长发, 中长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "刘海中长发·正脸参考1 中长发 刘海中长发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-37-2",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "刘海中长发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "中长发",
+    "hairstyle": "刘海中长发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "中长发",
+      "刘海中长发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#E8F6F3",
+      "#76D7C4",
+      "#148F77",
+      "#0B3D36",
+      "#FEF5E7"
+    ],
+    "promptZh": "成年女性人像，刘海中长发，中长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 刘海中长发, 中长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "刘海中长发·造型氛围1 中长发 刘海中长发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-37-3",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "刘海中长发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "中长发",
+    "hairstyle": "刘海中长发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中长发",
+      "刘海中长发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F2F3F4",
+      "#AEB6BF",
+      "#566573",
+      "#1C1C1E",
+      "#D6EAF8"
+    ],
+    "promptZh": "成年女性人像，刘海中长发，中长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 刘海中长发, 中长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "刘海中长发·正脸参考2 中长发 刘海中长发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-37-4",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "刘海中长发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "中长发",
+    "hairstyle": "刘海中长发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中长发",
+      "刘海中长发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F7E8E0",
+      "#C96F5A",
+      "#7A3B2E",
+      "#2E2A28",
+      "#E9C46A"
+    ],
+    "promptZh": "成年女性人像，刘海中长发，中长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 刘海中长发, 中长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "刘海中长发·造型氛围2 中长发 刘海中长发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-38-1",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "麻花辫中长·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "中长发",
+    "hairstyle": "麻花辫中长",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "中长发",
+      "麻花辫中长",
+      "正脸参考"
+    ],
+    "palette": [
+      "#E8F6F3",
+      "#76D7C4",
+      "#148F77",
+      "#0B3D36",
+      "#FEF5E7"
+    ],
+    "promptZh": "成年女性人像，麻花辫中长，中长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 麻花辫中长, 中长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "麻花辫中长·正脸参考1 中长发 麻花辫中长 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-38-2",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "麻花辫中长·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "中长发",
+    "hairstyle": "麻花辫中长",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "中长发",
+      "麻花辫中长",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F2F3F4",
+      "#AEB6BF",
+      "#566573",
+      "#1C1C1E",
+      "#D6EAF8"
+    ],
+    "promptZh": "成年女性人像，麻花辫中长，中长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 麻花辫中长, 中长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "麻花辫中长·造型氛围1 中长发 麻花辫中长 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-38-3",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "麻花辫中长·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "中长发",
+    "hairstyle": "麻花辫中长",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中长发",
+      "麻花辫中长",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F7E8E0",
+      "#C96F5A",
+      "#7A3B2E",
+      "#2E2A28",
+      "#E9C46A"
+    ],
+    "promptZh": "成年女性人像，麻花辫中长，中长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 麻花辫中长, 中长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "麻花辫中长·正脸参考2 中长发 麻花辫中长 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-38-4",
+    "library": "portrait",
+    "category": "中长发",
+    "name": "麻花辫中长·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "中长发",
+    "hairstyle": "麻花辫中长",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "中长发",
+      "麻花辫中长",
+      "造型氛围"
+    ],
+    "palette": [
+      "#EAF2F8",
+      "#7FB3D5",
+      "#2E5E7E",
+      "#17202A",
+      "#F5CBA7"
+    ],
+    "promptZh": "成年女性人像，麻花辫中长，中长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 麻花辫中长, 中长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "麻花辫中长·造型氛围2 中长发 麻花辫中长 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-39-1",
+    "library": "portrait",
+    "category": "长发",
+    "name": "黑长直·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "长发",
+    "hairstyle": "黑长直",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "长发",
+      "黑长直",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F2F3F4",
+      "#AEB6BF",
+      "#566573",
+      "#1C1C1E",
+      "#D6EAF8"
+    ],
+    "promptZh": "成年女性人像，黑长直，长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 黑长直, 长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "黑长直·正脸参考1 长发 黑长直 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-39-2",
+    "library": "portrait",
+    "category": "长发",
+    "name": "黑长直·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "长发",
+    "hairstyle": "黑长直",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "长发",
+      "黑长直",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F7E8E0",
+      "#C96F5A",
+      "#7A3B2E",
+      "#2E2A28",
+      "#E9C46A"
+    ],
+    "promptZh": "成年女性人像，黑长直，长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 黑长直, 长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "黑长直·造型氛围1 长发 黑长直 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-39-3",
+    "library": "portrait",
+    "category": "长发",
+    "name": "黑长直·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "长发",
+    "hairstyle": "黑长直",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "长发",
+      "黑长直",
+      "正脸参考"
+    ],
+    "palette": [
+      "#EAF2F8",
+      "#7FB3D5",
+      "#2E5E7E",
+      "#17202A",
+      "#F5CBA7"
+    ],
+    "promptZh": "成年女性人像，黑长直，长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 黑长直, 长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "黑长直·正脸参考2 长发 黑长直 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-39-4",
+    "library": "portrait",
+    "category": "长发",
+    "name": "黑长直·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "长发",
+    "hairstyle": "黑长直",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "长发",
+      "黑长直",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F4ECF7",
+      "#BB8FCE",
+      "#6C3483",
+      "#1B1025",
+      "#F9E79F"
+    ],
+    "promptZh": "成年女性人像，黑长直，长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 黑长直, 长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "黑长直·造型氛围2 长发 黑长直 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-40-1",
+    "library": "portrait",
+    "category": "长发",
+    "name": "大波浪长发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "长发",
+    "hairstyle": "大波浪长发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "长发",
+      "大波浪长发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F7E8E0",
+      "#C96F5A",
+      "#7A3B2E",
+      "#2E2A28",
+      "#E9C46A"
+    ],
+    "promptZh": "成年女性人像，大波浪长发，长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 大波浪长发, 长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "大波浪长发·正脸参考1 长发 大波浪长发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-40-2",
+    "library": "portrait",
+    "category": "长发",
+    "name": "大波浪长发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "长发",
+    "hairstyle": "大波浪长发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "长发",
+      "大波浪长发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#EAF2F8",
+      "#7FB3D5",
+      "#2E5E7E",
+      "#17202A",
+      "#F5CBA7"
+    ],
+    "promptZh": "成年女性人像，大波浪长发，长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 大波浪长发, 长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "大波浪长发·造型氛围1 长发 大波浪长发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-40-3",
+    "library": "portrait",
+    "category": "长发",
+    "name": "大波浪长发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "长发",
+    "hairstyle": "大波浪长发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "长发",
+      "大波浪长发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F4ECF7",
+      "#BB8FCE",
+      "#6C3483",
+      "#1B1025",
+      "#F9E79F"
+    ],
+    "promptZh": "成年女性人像，大波浪长发，长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 大波浪长发, 长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "大波浪长发·正脸参考2 长发 大波浪长发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-40-4",
+    "library": "portrait",
+    "category": "长发",
+    "name": "大波浪长发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "长发",
+    "hairstyle": "大波浪长发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "长发",
+      "大波浪长发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#EAFAF1",
+      "#82E0AA",
+      "#1E8449",
+      "#145A32",
+      "#FDEDEC"
+    ],
+    "promptZh": "成年女性人像，大波浪长发，长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 大波浪长发, 长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "大波浪长发·造型氛围2 长发 大波浪长发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-41-1",
+    "library": "portrait",
+    "category": "长发",
+    "name": "高马尾长发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "长发",
+    "hairstyle": "高马尾长发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "长发",
+      "高马尾长发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#EAF2F8",
+      "#7FB3D5",
+      "#2E5E7E",
+      "#17202A",
+      "#F5CBA7"
+    ],
+    "promptZh": "成年女性人像，高马尾长发，长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 高马尾长发, 长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "高马尾长发·正脸参考1 长发 高马尾长发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-41-2",
+    "library": "portrait",
+    "category": "长发",
+    "name": "高马尾长发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "长发",
+    "hairstyle": "高马尾长发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "长发",
+      "高马尾长发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F4ECF7",
+      "#BB8FCE",
+      "#6C3483",
+      "#1B1025",
+      "#F9E79F"
+    ],
+    "promptZh": "成年女性人像，高马尾长发，长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 高马尾长发, 长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "高马尾长发·造型氛围1 长发 高马尾长发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-41-3",
+    "library": "portrait",
+    "category": "长发",
+    "name": "高马尾长发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "长发",
+    "hairstyle": "高马尾长发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "长发",
+      "高马尾长发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#EAFAF1",
+      "#82E0AA",
+      "#1E8449",
+      "#145A32",
+      "#FDEDEC"
+    ],
+    "promptZh": "成年女性人像，高马尾长发，长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 高马尾长发, 长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "高马尾长发·正脸参考2 长发 高马尾长发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-41-4",
+    "library": "portrait",
+    "category": "长发",
+    "name": "高马尾长发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "长发",
+    "hairstyle": "高马尾长发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "长发",
+      "高马尾长发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#FEF9E7",
+      "#F7DC6F",
+      "#B7950B",
+      "#4D3F05",
+      "#FADBD8"
+    ],
+    "promptZh": "成年女性人像，高马尾长发，长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 高马尾长发, 长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "高马尾长发·造型氛围2 长发 高马尾长发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-42-1",
+    "library": "portrait",
+    "category": "长发",
+    "name": "双麻花辫·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "长发",
+    "hairstyle": "双麻花辫",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "长发",
+      "双麻花辫",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F4ECF7",
+      "#BB8FCE",
+      "#6C3483",
+      "#1B1025",
+      "#F9E79F"
+    ],
+    "promptZh": "成年女性人像，双麻花辫，长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 双麻花辫, 长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "双麻花辫·正脸参考1 长发 双麻花辫 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-42-2",
+    "library": "portrait",
+    "category": "长发",
+    "name": "双麻花辫·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "长发",
+    "hairstyle": "双麻花辫",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "长发",
+      "双麻花辫",
+      "造型氛围"
+    ],
+    "palette": [
+      "#EAFAF1",
+      "#82E0AA",
+      "#1E8449",
+      "#145A32",
+      "#FDEDEC"
+    ],
+    "promptZh": "成年女性人像，双麻花辫，长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 双麻花辫, 长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "双麻花辫·造型氛围1 长发 双麻花辫 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-42-3",
+    "library": "portrait",
+    "category": "长发",
+    "name": "双麻花辫·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "长发",
+    "hairstyle": "双麻花辫",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "长发",
+      "双麻花辫",
+      "正脸参考"
+    ],
+    "palette": [
+      "#FEF9E7",
+      "#F7DC6F",
+      "#B7950B",
+      "#4D3F05",
+      "#FADBD8"
+    ],
+    "promptZh": "成年女性人像，双麻花辫，长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 双麻花辫, 长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "双麻花辫·正脸参考2 长发 双麻花辫 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-42-4",
+    "library": "portrait",
+    "category": "长发",
+    "name": "双麻花辫·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "长发",
+    "hairstyle": "双麻花辫",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "长发",
+      "双麻花辫",
+      "造型氛围"
+    ],
+    "palette": [
+      "#FDEDEC",
+      "#F1948A",
+      "#922B21",
+      "#2C0E0E",
+      "#FDEBD0"
+    ],
+    "promptZh": "成年女性人像，双麻花辫，长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 双麻花辫, 长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "双麻花辫·造型氛围2 长发 双麻花辫 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-43-1",
+    "library": "portrait",
+    "category": "长发",
+    "name": "公主卷长发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "长发",
+    "hairstyle": "公主卷长发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "长发",
+      "公主卷长发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#EAFAF1",
+      "#82E0AA",
+      "#1E8449",
+      "#145A32",
+      "#FDEDEC"
+    ],
+    "promptZh": "成年女性人像，公主卷长发，长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 公主卷长发, 长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "公主卷长发·正脸参考1 长发 公主卷长发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-43-2",
+    "library": "portrait",
+    "category": "长发",
+    "name": "公主卷长发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "长发",
+    "hairstyle": "公主卷长发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "长发",
+      "公主卷长发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#FEF9E7",
+      "#F7DC6F",
+      "#B7950B",
+      "#4D3F05",
+      "#FADBD8"
+    ],
+    "promptZh": "成年女性人像，公主卷长发，长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 公主卷长发, 长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "公主卷长发·造型氛围1 长发 公主卷长发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-43-3",
+    "library": "portrait",
+    "category": "长发",
+    "name": "公主卷长发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "长发",
+    "hairstyle": "公主卷长发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "长发",
+      "公主卷长发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#FDEDEC",
+      "#F1948A",
+      "#922B21",
+      "#2C0E0E",
+      "#FDEBD0"
+    ],
+    "promptZh": "成年女性人像，公主卷长发，长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 公主卷长发, 长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "公主卷长发·正脸参考2 长发 公主卷长发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-43-4",
+    "library": "portrait",
+    "category": "长发",
+    "name": "公主卷长发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "长发",
+    "hairstyle": "公主卷长发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "长发",
+      "公主卷长发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#E8F6F3",
+      "#76D7C4",
+      "#148F77",
+      "#0B3D36",
+      "#FEF5E7"
+    ],
+    "promptZh": "成年女性人像，公主卷长发，长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 公主卷长发, 长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "公主卷长发·造型氛围2 长发 公主卷长发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-44-1",
+    "library": "portrait",
+    "category": "长发",
+    "name": "湿发长发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "长发",
+    "hairstyle": "湿发长发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "长发",
+      "湿发长发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#FEF9E7",
+      "#F7DC6F",
+      "#B7950B",
+      "#4D3F05",
+      "#FADBD8"
+    ],
+    "promptZh": "成年女性人像，湿发长发，长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 湿发长发, 长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "湿发长发·正脸参考1 长发 湿发长发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-44-2",
+    "library": "portrait",
+    "category": "长发",
+    "name": "湿发长发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "长发",
+    "hairstyle": "湿发长发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "长发",
+      "湿发长发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#FDEDEC",
+      "#F1948A",
+      "#922B21",
+      "#2C0E0E",
+      "#FDEBD0"
+    ],
+    "promptZh": "成年女性人像，湿发长发，长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 湿发长发, 长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "湿发长发·造型氛围1 长发 湿发长发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-44-3",
+    "library": "portrait",
+    "category": "长发",
+    "name": "湿发长发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "长发",
+    "hairstyle": "湿发长发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "长发",
+      "湿发长发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#E8F6F3",
+      "#76D7C4",
+      "#148F77",
+      "#0B3D36",
+      "#FEF5E7"
+    ],
+    "promptZh": "成年女性人像，湿发长发，长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 湿发长发, 长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "湿发长发·正脸参考2 长发 湿发长发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-44-4",
+    "library": "portrait",
+    "category": "长发",
+    "name": "湿发长发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "长发",
+    "hairstyle": "湿发长发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "长发",
+      "湿发长发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F2F3F4",
+      "#AEB6BF",
+      "#566573",
+      "#1C1C1E",
+      "#D6EAF8"
+    ],
+    "promptZh": "成年女性人像，湿发长发，长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 湿发长发, 长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "湿发长发·造型氛围2 长发 湿发长发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-45-1",
+    "library": "portrait",
+    "category": "长发",
+    "name": "层次长发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "长发",
+    "hairstyle": "层次长发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "长发",
+      "层次长发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#FDEDEC",
+      "#F1948A",
+      "#922B21",
+      "#2C0E0E",
+      "#FDEBD0"
+    ],
+    "promptZh": "成年女性人像，层次长发，长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 层次长发, 长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "层次长发·正脸参考1 长发 层次长发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-45-2",
+    "library": "portrait",
+    "category": "长发",
+    "name": "层次长发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "长发",
+    "hairstyle": "层次长发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "长发",
+      "层次长发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#E8F6F3",
+      "#76D7C4",
+      "#148F77",
+      "#0B3D36",
+      "#FEF5E7"
+    ],
+    "promptZh": "成年女性人像，层次长发，长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 层次长发, 长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "层次长发·造型氛围1 长发 层次长发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-45-3",
+    "library": "portrait",
+    "category": "长发",
+    "name": "层次长发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "长发",
+    "hairstyle": "层次长发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "长发",
+      "层次长发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F2F3F4",
+      "#AEB6BF",
+      "#566573",
+      "#1C1C1E",
+      "#D6EAF8"
+    ],
+    "promptZh": "成年女性人像，层次长发，长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 层次长发, 长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "层次长发·正脸参考2 长发 层次长发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-45-4",
+    "library": "portrait",
+    "category": "长发",
+    "name": "层次长发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "长发",
+    "hairstyle": "层次长发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "长发",
+      "层次长发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F7E8E0",
+      "#C96F5A",
+      "#7A3B2E",
+      "#2E2A28",
+      "#E9C46A"
+    ],
+    "promptZh": "成年女性人像，层次长发，长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 层次长发, 长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "层次长发·造型氛围2 长发 层次长发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-46-1",
+    "library": "portrait",
+    "category": "长发",
+    "name": "空气刘海长发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "长发",
+    "hairstyle": "空气刘海长发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "长发",
+      "空气刘海长发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#E8F6F3",
+      "#76D7C4",
+      "#148F77",
+      "#0B3D36",
+      "#FEF5E7"
+    ],
+    "promptZh": "成年女性人像，空气刘海长发，长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 空气刘海长发, 长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "空气刘海长发·正脸参考1 长发 空气刘海长发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-46-2",
+    "library": "portrait",
+    "category": "长发",
+    "name": "空气刘海长发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "长发",
+    "hairstyle": "空气刘海长发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "长发",
+      "空气刘海长发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F2F3F4",
+      "#AEB6BF",
+      "#566573",
+      "#1C1C1E",
+      "#D6EAF8"
+    ],
+    "promptZh": "成年女性人像，空气刘海长发，长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 空气刘海长发, 长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "空气刘海长发·造型氛围1 长发 空气刘海长发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-46-3",
+    "library": "portrait",
+    "category": "长发",
+    "name": "空气刘海长发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "长发",
+    "hairstyle": "空气刘海长发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "长发",
+      "空气刘海长发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F7E8E0",
+      "#C96F5A",
+      "#7A3B2E",
+      "#2E2A28",
+      "#E9C46A"
+    ],
+    "promptZh": "成年女性人像，空气刘海长发，长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 空气刘海长发, 长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "空气刘海长发·正脸参考2 长发 空气刘海长发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-46-4",
+    "library": "portrait",
+    "category": "长发",
+    "name": "空气刘海长发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "长发",
+    "hairstyle": "空气刘海长发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "长发",
+      "空气刘海长发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#EAF2F8",
+      "#7FB3D5",
+      "#2E5E7E",
+      "#17202A",
+      "#F5CBA7"
+    ],
+    "promptZh": "成年女性人像，空气刘海长发，长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 空气刘海长发, 长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "空气刘海长发·造型氛围2 长发 空气刘海长发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-47-1",
+    "library": "portrait",
+    "category": "长发",
+    "name": "侧分长卷发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "长发",
+    "hairstyle": "侧分长卷发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "长发",
+      "侧分长卷发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F2F3F4",
+      "#AEB6BF",
+      "#566573",
+      "#1C1C1E",
+      "#D6EAF8"
+    ],
+    "promptZh": "成年女性人像，侧分长卷发，长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 侧分长卷发, 长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "侧分长卷发·正脸参考1 长发 侧分长卷发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-47-2",
+    "library": "portrait",
+    "category": "长发",
+    "name": "侧分长卷发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "长发",
+    "hairstyle": "侧分长卷发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "长发",
+      "侧分长卷发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F7E8E0",
+      "#C96F5A",
+      "#7A3B2E",
+      "#2E2A28",
+      "#E9C46A"
+    ],
+    "promptZh": "成年女性人像，侧分长卷发，长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 侧分长卷发, 长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "侧分长卷发·造型氛围1 长发 侧分长卷发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-47-3",
+    "library": "portrait",
+    "category": "长发",
+    "name": "侧分长卷发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "长发",
+    "hairstyle": "侧分长卷发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "长发",
+      "侧分长卷发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#EAF2F8",
+      "#7FB3D5",
+      "#2E5E7E",
+      "#17202A",
+      "#F5CBA7"
+    ],
+    "promptZh": "成年女性人像，侧分长卷发，长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 侧分长卷发, 长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "侧分长卷发·正脸参考2 长发 侧分长卷发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-47-4",
+    "library": "portrait",
+    "category": "长发",
+    "name": "侧分长卷发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "长发",
+    "hairstyle": "侧分长卷发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "长发",
+      "侧分长卷发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F4ECF7",
+      "#BB8FCE",
+      "#6C3483",
+      "#1B1025",
+      "#F9E79F"
+    ],
+    "promptZh": "成年女性人像，侧分长卷发，长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 侧分长卷发, 长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "侧分长卷发·造型氛围2 长发 侧分长卷发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-48-1",
+    "library": "portrait",
+    "category": "长发",
+    "name": "古风长发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "长发",
+    "hairstyle": "古风长发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "长发",
+      "古风长发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F7E8E0",
+      "#C96F5A",
+      "#7A3B2E",
+      "#2E2A28",
+      "#E9C46A"
+    ],
+    "promptZh": "成年女性人像，古风长发，长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 古风长发, 长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "古风长发·正脸参考1 长发 古风长发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-48-2",
+    "library": "portrait",
+    "category": "长发",
+    "name": "古风长发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "长发",
+    "hairstyle": "古风长发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "长发",
+      "古风长发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#EAF2F8",
+      "#7FB3D5",
+      "#2E5E7E",
+      "#17202A",
+      "#F5CBA7"
+    ],
+    "promptZh": "成年女性人像，古风长发，长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 古风长发, 长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "古风长发·造型氛围1 长发 古风长发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-48-3",
+    "library": "portrait",
+    "category": "长发",
+    "name": "古风长发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "长发",
+    "hairstyle": "古风长发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "长发",
+      "古风长发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F4ECF7",
+      "#BB8FCE",
+      "#6C3483",
+      "#1B1025",
+      "#F9E79F"
+    ],
+    "promptZh": "成年女性人像，古风长发，长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 古风长发, 长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "古风长发·正脸参考2 长发 古风长发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-48-4",
+    "library": "portrait",
+    "category": "长发",
+    "name": "古风长发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "长发",
+    "hairstyle": "古风长发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "长发",
+      "古风长发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#EAFAF1",
+      "#82E0AA",
+      "#1E8449",
+      "#145A32",
+      "#FDEDEC"
+    ],
+    "promptZh": "成年女性人像，古风长发，长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 古风长发, 长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "古风长发·造型氛围2 长发 古风长发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-49-1",
+    "library": "portrait",
+    "category": "长发",
+    "name": "银白长发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "长发",
+    "hairstyle": "银白长发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "长发",
+      "银白长发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#EAF2F8",
+      "#7FB3D5",
+      "#2E5E7E",
+      "#17202A",
+      "#F5CBA7"
+    ],
+    "promptZh": "成年女性人像，银白长发，长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 银白长发, 长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "银白长发·正脸参考1 长发 银白长发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-49-2",
+    "library": "portrait",
+    "category": "长发",
+    "name": "银白长发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "长发",
+    "hairstyle": "银白长发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "长发",
+      "银白长发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#F4ECF7",
+      "#BB8FCE",
+      "#6C3483",
+      "#1B1025",
+      "#F9E79F"
+    ],
+    "promptZh": "成年女性人像，银白长发，长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 银白长发, 长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "银白长发·造型氛围1 长发 银白长发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-49-3",
+    "library": "portrait",
+    "category": "长发",
+    "name": "银白长发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "长发",
+    "hairstyle": "银白长发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "长发",
+      "银白长发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#EAFAF1",
+      "#82E0AA",
+      "#1E8449",
+      "#145A32",
+      "#FDEDEC"
+    ],
+    "promptZh": "成年女性人像，银白长发，长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 银白长发, 长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "银白长发·正脸参考2 长发 银白长发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-49-4",
+    "library": "portrait",
+    "category": "长发",
+    "name": "银白长发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "长发",
+    "hairstyle": "银白长发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "长发",
+      "银白长发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#FEF9E7",
+      "#F7DC6F",
+      "#B7950B",
+      "#4D3F05",
+      "#FADBD8"
+    ],
+    "promptZh": "成年女性人像，银白长发，长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 银白长发, 长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "银白长发·造型氛围2 长发 银白长发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-50-1",
+    "library": "portrait",
+    "category": "长发",
+    "name": "雾蓝长发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "长发",
+    "hairstyle": "雾蓝长发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "长发",
+      "雾蓝长发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#F4ECF7",
+      "#BB8FCE",
+      "#6C3483",
+      "#1B1025",
+      "#F9E79F"
+    ],
+    "promptZh": "成年女性人像，雾蓝长发，长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 雾蓝长发, 长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "雾蓝长发·正脸参考1 长发 雾蓝长发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-50-2",
+    "library": "portrait",
+    "category": "长发",
+    "name": "雾蓝长发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "长发",
+    "hairstyle": "雾蓝长发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "长发",
+      "雾蓝长发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#EAFAF1",
+      "#82E0AA",
+      "#1E8449",
+      "#145A32",
+      "#FDEDEC"
+    ],
+    "promptZh": "成年女性人像，雾蓝长发，长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 雾蓝长发, 长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "雾蓝长发·造型氛围1 长发 雾蓝长发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-50-3",
+    "library": "portrait",
+    "category": "长发",
+    "name": "雾蓝长发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "长发",
+    "hairstyle": "雾蓝长发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "长发",
+      "雾蓝长发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#FEF9E7",
+      "#F7DC6F",
+      "#B7950B",
+      "#4D3F05",
+      "#FADBD8"
+    ],
+    "promptZh": "成年女性人像，雾蓝长发，长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 雾蓝长发, 长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "雾蓝长发·正脸参考2 长发 雾蓝长发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-50-4",
+    "library": "portrait",
+    "category": "长发",
+    "name": "雾蓝长发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "长发",
+    "hairstyle": "雾蓝长发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "长发",
+      "雾蓝长发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#FDEDEC",
+      "#F1948A",
+      "#922B21",
+      "#2C0E0E",
+      "#FDEBD0"
+    ],
+    "promptZh": "成年女性人像，雾蓝长发，长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 雾蓝长发, 长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "雾蓝长发·造型氛围2 长发 雾蓝长发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-51-1",
+    "library": "portrait",
+    "category": "长发",
+    "name": "酒红长发·正脸参考1",
+    "section": "正脸参考",
+    "hairLength": "长发",
+    "hairstyle": "酒红长发",
+    "featured": true,
+    "popular": true,
+    "tags": [
+      "长发",
+      "酒红长发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#EAFAF1",
+      "#82E0AA",
+      "#1E8449",
+      "#145A32",
+      "#FDEDEC"
+    ],
+    "promptZh": "成年女性人像，酒红长发，长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 酒红长发, 长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "酒红长发·正脸参考1 长发 酒红长发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-51-2",
+    "library": "portrait",
+    "category": "长发",
+    "name": "酒红长发·造型氛围1",
+    "section": "造型氛围",
+    "hairLength": "长发",
+    "hairstyle": "酒红长发",
+    "featured": false,
+    "popular": true,
+    "tags": [
+      "长发",
+      "酒红长发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#FEF9E7",
+      "#F7DC6F",
+      "#B7950B",
+      "#4D3F05",
+      "#FADBD8"
+    ],
+    "promptZh": "成年女性人像，酒红长发，长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 酒红长发, 长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "酒红长发·造型氛围1 长发 酒红长发 造型氛围 发型 人像"
+  },
+  {
+    "id": "exp-portrait-51-3",
+    "library": "portrait",
+    "category": "长发",
+    "name": "酒红长发·正脸参考2",
+    "section": "正脸参考",
+    "hairLength": "长发",
+    "hairstyle": "酒红长发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "长发",
+      "酒红长发",
+      "正脸参考"
+    ],
+    "palette": [
+      "#FDEDEC",
+      "#F1948A",
+      "#922B21",
+      "#2C0E0E",
+      "#FDEBD0"
+    ],
+    "promptZh": "成年女性人像，酒红长发，长发，正脸参考，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 酒红长发, 长发 hair, 正脸参考, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "酒红长发·正脸参考2 长发 酒红长发 正脸参考 发型 人像"
+  },
+  {
+    "id": "exp-portrait-51-4",
+    "library": "portrait",
+    "category": "长发",
+    "name": "酒红长发·造型氛围2",
+    "section": "造型氛围",
+    "hairLength": "长发",
+    "hairstyle": "酒红长发",
+    "featured": false,
+    "popular": false,
+    "tags": [
+      "长发",
+      "酒红长发",
+      "造型氛围"
+    ],
+    "palette": [
+      "#E8F6F3",
+      "#76D7C4",
+      "#148F77",
+      "#0B3D36",
+      "#FEF5E7"
+    ],
+    "promptZh": "成年女性人像，酒红长发，长发，造型氛围，影棚柔光，发型参考特写",
+    "promptEn": "portrait hairstyle reference, 酒红长发, 长发 hair, 造型氛围, soft studio light",
+    "image": null,
+    "thumb": null,
+    "source": "self-generated-expansion",
+    "nsfw": false,
+    "searchText": "酒红长发·造型氛围2 长发 酒红长发 造型氛围 发型 人像"
+  }
+]
