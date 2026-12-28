@@ -606,10 +606,19 @@ export default function App() {
           )}
           <label className="set-field">{providerLabel(settings)} 密钥
             <input type="password" value={settings.apiKey} placeholder="只存本地浏览器"
-              onChange={e=>setSettings(prev=>({...prev, apiKey:e.target.value}))}/></label>
+              onChange={e=>{ const v=e.target.value; if (!v.trim()) setModelsError(''); setSettings(prev=>({...prev, apiKey:v})); }}/></label>
           <div className="cta-row">
-            <button className="primary" disabled={fetchingModels || !settings.apiKey.trim()} onClick={pullModels}>
+            <button className="primary"
+              disabled={fetchingModels || !settings.apiKey.trim() || (settings.provider==='custom' && !settings.baseUrl.trim())}
+              title={fetchingModels ? '正在拉取模型列表，请稍候'
+                : !settings.apiKey.trim() ? `先填写 ${providerLabel(settings)} 密钥，才能拉取模型列表`
+                : settings.provider==='custom' && !settings.baseUrl.trim() ? '先填写模型服务地址，才能拉取模型列表'
+                : '实时拉取供应商最新可用模型'}
+              onClick={pullModels}>
               {fetchingModels ? '正在拉取模型…' : '拉取最新模型列表'}</button>
+            {!fetchingModels && !settings.apiKey.trim() && <span className="hint">先填写密钥，才能拉取模型列表。</span>}
+            {!fetchingModels && settings.apiKey.trim() && settings.provider==='custom' && !settings.baseUrl.trim() &&
+              <span className="hint">先填写模型服务地址，才能拉取模型列表。</span>}
             {settings.modelsFetchedAt > 0 && <span className="hint">上次拉取 {new Date(settings.modelsFetchedAt).toLocaleString()} · 共 {settings.availableModels.length} 个 · 已启用 {settings.enabledModels.length} 个</span>}
           </div>
           {modelsError && <p className="models-error" role="alert">{modelsError}</p>}

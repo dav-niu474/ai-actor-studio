@@ -23,6 +23,14 @@ export function normalizeSettings(raw: Partial<Settings> | null | undefined): Se
     s.provider = (raw?.baseUrl || '').includes('grooroute.com') ? 'grooroute' : (raw?.apiKey || raw?.baseUrl ? 'custom' : 'grooroute');
     if (s.provider === 'grooroute' && !raw?.apiKey) { s.baseUrl = GROOROUTE_BASE_URL; s.model = ''; s.imageModel = ''; }
   }
+  // 首次访问/未配置过的空自定义不算存量配置：默认选中 GrooRoute 预设；
+  // 已填地址、密钥或模型的自定义配置不覆盖。
+  if (s.provider === 'custom' && !raw?.apiKey?.trim() && !raw?.baseUrl?.trim()
+      && !raw?.model && !raw?.imageModel
+      && !(raw?.enabledModels?.length) && !(raw?.availableModels?.length)) {
+    s.provider = 'grooroute';
+    s.baseUrl = GROOROUTE_BASE_URL;
+  }
   if (s.provider === 'grooroute') s.baseUrl = GROOROUTE_BASE_URL;
   s.enabledModels = Array.isArray(s.enabledModels) ? [...new Set(s.enabledModels.filter(Boolean))] : [];
   s.availableModels = Array.isArray(s.availableModels) ? [...new Set(s.availableModels.filter(Boolean))] : [];
