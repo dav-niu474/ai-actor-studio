@@ -71,10 +71,19 @@ export function parseModels(json: unknown): string[] {
 type FetchFn = typeof fetch;
 
 /** 实时拉取供应商最新模型列表；失败抛上游原文。 */
+async function fetchOrExplain(url: string, init: RequestInit, fetchFn: FetchFn): Promise<Response> {
+  try {
+    return await fetchFn(url, { ...init, signal: AbortSignal.timeout(180000) });
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e);
+    throw new Error(`请求没发到供应商（${url}）：${msg}。常见原因：网络不通、供应商地址不对，或浏览器跨域（CORS）拦截。`);
+  }
+}
+
 export async function fetchModels(s: Settings, fetchFn: FetchFn = fetch): Promise<string[]> {
-  const res = await fetchFn(`${apiBase(s)}/models`, {
+  const res = await fetchOrExplain(`${apiBase(s)}/models`, {
     headers: { Authorization: `Bearer ${s.apiKey}` },
-  });
+  }, fetchFn);
   const text = await res.text();
   if (!res.ok) throw new Error(text || `HTTP ${res.status}`);
   let json: unknown;
@@ -101,11 +110,11 @@ export function toggleEnabled(s: Settings, id: string, on: boolean): Settings {
 }
 
 async function postJson(s: Settings, path: string, body: unknown, fetchFn: FetchFn): Promise<unknown> {
-  const res = await fetchFn(`${apiBase(s)}${path}`, {
+  const res = await fetchOrExplain(`${apiBase(s)}${path}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${s.apiKey}` },
     body: JSON.stringify(body),
-  });
+  }, fetchFn);
   const text = await res.text();
   if (!res.ok) throw new Error(text || `HTTP ${res.status}`); // 上游原文透传（如额度 403）
   try { return JSON.parse(text); } catch { throw new Error(text.slice(0, 400)); }

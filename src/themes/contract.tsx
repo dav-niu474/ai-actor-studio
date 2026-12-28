@@ -9,6 +9,8 @@ export function lookText(c: Character): string {
 }
 /** 主图真实图：当前服装真实图优先；月白汉服演示用三视图；无真实图返回空走示意。 */
 export function mainRealImage(c: Character): string {
+  // 用户刚生成的定妆图（http/data）优先回显，不能被服装素材图盖住
+  if (c.imageUrl && /^(https?:|data:)/.test(c.imageUrl)) return c.imageUrl;
   const costume = costumeRealImage(c.costume);
   if (c.costume.outfit === '汉服' && c.costume.color === '月白' && c.imageUrl?.includes('threeview')) return c.imageUrl;
   if (costume) return costume;
@@ -47,6 +49,8 @@ export interface ThemeProps {
   setPersonaInput: (s: string) => void;
   createFromPersona: () => void;
   hasApiKey: boolean;
+  imageGenerating: boolean;
+  hasImageModel: boolean;
   angle: number;
   setAngle: (fn: (a: number) => number) => void;
   autoRotate: boolean;

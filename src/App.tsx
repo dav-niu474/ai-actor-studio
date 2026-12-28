@@ -72,8 +72,13 @@ export default function App() {
   const [currentId, setCurrentId] = useState<string>(() => { const cs = load<Character[]>(LS_C, PRESETS); return (cs.find(c => c.id === 'preset-4') || cs[0])?.id || ''; });
   const [tab, setTab] = useState('body');
   const [personaInput, setPersonaInput] = useState('');
-  const [notice, setNotice] = useState('');
-  useEffect(() => { if (!notice) return; const t = setTimeout(() => setNotice(''), 4500); return () => clearTimeout(t); }, [notice]);
+  const [notice, setNoticeState] = useState<{text:string; kind:'info'|'success'|'error'; action?:'settings'}|null>(null);
+  const setNotice = (text: string) => setNoticeState(text ? { text, kind: 'info' } : null);
+  const showNotice = (text: string, kind: 'info'|'success'|'error' = 'info', action?: 'settings') =>
+    setNoticeState({ text, kind, action });
+  useEffect(() => { if (!notice || notice.kind === 'error') return;
+    const t = setTimeout(() => setNoticeState(null), 8000); return () => clearTimeout(t); }, [notice]);
+  const [imageGenerating, setImageGenerating] = useState(false);
 
   const [busy, setBusy] = useState('');
   const [generated, setGenerated] = useState(false);
@@ -223,7 +228,7 @@ export default function App() {
         setNotice(`大模型（${providerLabel(settings)} · ${settings.model}）已配齐参数，三视图已更新。`);
       } catch (e) {
         c = parsePersonaLocal(input);
-        setNotice(`大模型调用失败，已用本地规则配齐。错误原文：${String(e).slice(0,300)}`);
+        showNotice(`大模型调用失败，已用本地规则配齐。错误原文：${String(e instanceof Error ? e.message : e).slice(0,1000)}`, 'error', 'settings');
       } finally { setBusy(''); }
     } else {
       c = parsePersonaLocal(input);
@@ -239,17 +244,29 @@ export default function App() {
   }
 
   async function generateImage() {
-    if (!current) return;
-    if (!settings.apiKey) { setNotice('当前为示意预览。设置里填 GrooRoute 密钥并勾选图片模型后生成真人三视图定妆图。'); return; }
-    if (!settings.imageModel) { setNotice('已填密钥但未选图片模型：去设置拉取模型列表并勾选启用一个图片模型。'); setView('settings'); return; }
-    if (!confirm(`将通过 ${providerLabel(settings)} 生成 1 张三视图定妆图（图片模型 ${settings.imageModel}），按供应商单价计费 1 次。继续？`)) return;
-    setBusy(`正在通过 ${providerLabel(settings)} · ${settings.imageModel} 生成三视图定妆图（1张）…`);
+    if (imageGenerating) { showNotice('定妆图正在生成中，请等这一张完成，不要重复点击（避免重复计费）。'); return; }
+    if (!current) { showNotice('还没有选中的角色，先在工作台选一个角色再生成定妆图。', 'error'); return; }
+    if (!settings.apiKey.trim()) {
+      showNotice('还没填密钥，生成不了真图。已带你到设置：填 GrooRoute 密钥 → 拉取最新模型列表 → 勾选启用一个图片模型，再回来点「生成定妆图」。', 'error', 'settings');
+      setView('settings'); return;
+    }
+    if (!settings.imageModel) {
+      showNotice('已填密钥但还没选图片模型。已带你到设置：点「拉取最新模型列表」→ 勾选启用一个图片模型（会自动选上），再回来生成。', 'error', 'settings');
+      setView('settings'); return;
+    }
+    if (!confirm(`将通过 ${providerLabel(settings)} 生成 1 张三视图定妆图（图片模型 ${settings.imageModel}），按供应商单价计费 1 次。继续？`)) {
+      showNotice('已取消生成，未调用供应商、未计费。'); return;
+    }
+    setImageGenerating(true);
+    setBusy(`正在通过 ${providerLabel(settings)} · ${settings.imageModel} 生成三视图定妆图（1 张，通常需要几十秒）…`);
     try {
       const url = await generateImageUrl(settings, compilePrompts(current).image);
       update(c => { c.imageUrl = url; return c; });
-      setNotice('三视图定妆图已生成。');
-    } catch (e) { setNotice(`生成失败，错误原文：${String(e).slice(0,400)}`); }
-    finally { setBusy(''); }
+      setGenerated(true);
+      showNotice('三视图定妆图已生成，已显示在工作台主图位置。', 'success');
+    } catch (e) {
+      showNotice(`生成失败，供应商错误原文：${String(e instanceof Error ? e.message : e).slice(0, 1000)}`, 'error', 'settings');
+    } finally { setBusy(''); setImageGenerating(false); }
   }
 
   async function pullModels() {
@@ -265,7 +282,7 @@ export default function App() {
       });
       setNotice(`已从 ${providerLabel(settings)} 实时拉取 ${ids.length} 个模型，勾选启用后才能用于生成。`);
     } catch (e) {
-      setModelsError(`拉取失败，错误原文：${String(e).slice(0,400)}`);
+      const msg = `拉取失败，供应商错误原文：${String(e instanceof Error ? e.message : e).slice(0,1000)}`; setModelsError(msg); showNotice(msg, 'error');
     } finally { setFetchingModels(false); }
   }
 
@@ -401,6 +418,7 @@ export default function App() {
     : norm < 112 || norm >= 248 ? 'side' : 'back';
   const flip = norm > 180 ? -1 : 1;
   const stageImg = (() => {
+    if (current.imageUrl && /^(https?:|data:)/.test(current.imageUrl)) return current.imageUrl;
     const costumeImg = costumeRealImage(current.costume);
     const isDemoHanfu = current.costume.outfit === '汉服' && current.costume.color === '月白'
       && (current.id === 'preset-4' || current.imageUrl?.includes('threeview'));
@@ -437,8 +455,11 @@ export default function App() {
             <button key={v} className={view===v?'nav on':'nav'} onClick={()=>setView(v)}>{l}</button>)}
         </nav>
       </header>
-      {notice && <div className="notice">{notice}<button onClick={()=>setNotice('')}>×</button></div>}
-      {busy && <div className="notice busy">{busy}</div>}
+      {notice && <div className={`toast toast-${notice.kind}`} role={notice.kind==='error'?'alert':'status'}>
+        <span>{notice.text}</span>
+        {notice.action==='settings' && view!=='settings' && <button className="toast-action" onClick={()=>setView('settings')}>去设置</button>}
+        <button aria-label="关闭提示" onClick={()=>setNoticeState(null)}>×</button></div>}
+      {busy && <div className="toast toast-busy" role="status"><span className="toast-spin" aria-hidden/><span>{busy}</span></div>}
 
       {(view==='workbench' || view==='stage') && (() => {
         const p: ThemeProps = {
@@ -451,7 +472,7 @@ export default function App() {
           goAssets: () => setView('assets'),
           openExport: () => setShowExport(true),
           speak, line, setLine, personaInput, setPersonaInput, createFromPersona,
-          hasApiKey: !!settings.apiKey,
+          hasApiKey: !!settings.apiKey.trim(), imageGenerating, hasImageModel: !!settings.imageModel,
           angle, setAngle: fn => setAngle(fn), autoRotate, setAutoRotate,
           light, setLight, stageView, flip, squash, stageImg, norm,
           checks, prompts, triRef, notify: setNotice,

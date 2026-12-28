@@ -337,7 +337,7 @@ export function SpaceTheme(props: ThemeProps | { p: ThemeProps }) {
       {!isStage ? (
         <form
           className="sp-persona"
-          onSubmit={e => { e.preventDefault(); if (p.personaInput.trim()) p.createFromPersona(); }}
+          onSubmit={e => { e.preventDefault(); p.createFromPersona(); }}
         >
           <span className="sp-persona-dot" aria-hidden />
           <input
@@ -479,15 +479,20 @@ export function SpaceTheme(props: ThemeProps | { p: ThemeProps }) {
             </button>
             <button type="button" className="sp-action" onClick={p.goStage}>进入舞台 →</button>
             <button type="button" className="sp-action sp-action-ghost"
-              disabled={p.generating || !p.hasApiKey}
-              title={p.hasApiKey ? '用已配置的模型生成定妆图' : '先在设置里配置密钥才能生成定妆图'}
+              disabled={p.imageGenerating}
+              title={!p.hasApiKey ? '点击查看如何配置密钥' : !p.hasImageModel ? '点击去设置拉取并勾选图片模型' : '用已配置的模型生成定妆图'}
               onClick={p.generateImage}>
-              {p.hasApiKey ? '生成定妆图' : '定妆图（需密钥）'}
+              {p.imageGenerating ? '定妆图生成中…' : !p.hasApiKey ? '定妆图（需密钥）' : !p.hasImageModel ? '定妆图（需选模型）' : '生成定妆图'}
             </button>
           </>
         ) : (
           <>
             <button type="button" className="sp-action sp-action-primary" onClick={p.goWorkbench}>← 回工作台</button>
+            <button type="button" className="sp-action sp-action-ghost" disabled={p.imageGenerating}
+              title={!p.hasApiKey ? '点击查看如何配置密钥' : !p.hasImageModel ? '点击去设置拉取并勾选图片模型' : '用已配置的模型生成定妆图'}
+              onClick={p.generateImage}>
+              {p.imageGenerating ? '定妆图生成中…' : !p.hasApiKey ? '定妆图（需密钥）' : !p.hasImageModel ? '定妆图（需选模型）' : '生成定妆图'}
+            </button>
             <span className="sp-action-hint">多视角切换（非连续旋转）· 滚轮缩放 · 拖素材换装</span>
           </>
         )}
