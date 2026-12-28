@@ -1605,6 +1605,139 @@ function expansionAssets(): Asset[] {
   return [...chars, ...costumes, ...poses, ...portraits];
 }
 
+/* ================= 第八批：角色卡16/服装16/妆容8/配饰8/表情8/本体8（8 表切图，逐格看图核对） =================
+   补此前真实图最薄的妆容/配饰/表情（各 8）与本体参考；角色卡补甜美/日韩/运动/礼服/职业/幻想第二张；
+   服装新开职业制服与年代怀旧两类。角色卡严格三视图 10/16，6 张含 3/4 回眸（草莓/祖母绿/银灰/飞行员/精灵/赛博），如实标注于批次记录。 */
+const BATCH8_CARDS: Card7[] = [
+  { id:'card-sweet-strawberry', name:'草莓奶油 · 甜美少女/粉色蛋糕裙', cat:'甜美少女', persona:'草莓奶油，粉色蛋糕裙双马尾，甜度拉满', outfit:'连衣裙', material:'薄纱', color:'藕粉', era:'现代', hair:['双马尾','深棕','长发'], makeup:['清透日常',45,'蜜桃','平眉'], temp:'甜美', voice:'甜美萝莉音', accessory:'蝴蝶结发夹', style:'写实摄影', colors:['#f0c4ce','#ffffff','#e88a7a','#f5efe0','#b51f2d'], en:'sweet girl in pink strawberry cream cake dress, twin tails' },
+  { id:'card-sweet-mint', name:'薄荷清风 · 甜美少女/薄荷碎花裙', cat:'甜美少女', persona:'薄荷清风，薄荷碎花连衣裙半扎发，清新治愈', outfit:'连衣裙', material:'雪纺', color:'薄荷绿', era:'现代', hair:['半扎发','乌黑','长发'], makeup:['清透日常',30,'蜜桃','自然眉'], temp:'温柔', voice:'温柔治愈音', accessory:'珍珠发夹', style:'写实摄影', colors:['#a8d8c8','#ffffff','#f0c4ce','#5a8a7a','#f5efe0'], en:'fresh girl in mint floral chiffon dress, half-up hair' },
+  { id:'card-korean-trench', name:'首尔通勤 · 日韩日常/米色长风衣', cat:'日韩日常', persona:'首尔通勤，米色长风衣锁骨发，松弛高级', outfit:'现代风衣', material:'棉麻', color:'米白', era:'现代', hair:['长直发','深棕','中长'], makeup:['韩式水光',40,'蜜桃','平眉'], temp:'清冷', voice:'温柔治愈音', accessory:'链条包', style:'写实摄影', colors:['#d9c8a8','#f5efe0','#17171c','#8a7a5a','#ffffff'], en:'Korean daily look, beige long trench coat, collarbone hair' },
+  { id:'card-japanese-mori', name:'森系少女 · 日韩日常/棉麻米白长裙', cat:'日韩日常', persona:'森系少女，棉麻米白长裙编发，自然文艺', outfit:'连衣裙', material:'棉麻', color:'米白', era:'现代', hair:['编发','深棕','长发'], makeup:['素颜',20,'裸粉','自然眉'], temp:'温柔', voice:'温柔治愈音', accessory:'编织包', style:'写实摄影', colors:['#f5efe0','#d9c8a8','#a8b89a','#8a7a5a','#ffffff'], en:'mori girl in ivory linen maxi dress, braided hair' },
+  { id:'card-sport-tennis', name:'网球少女 · 运动休闲/白色网球裙', cat:'运动休闲', persona:'网球少女，白色网球裙高马尾，活力四射', outfit:'运动套装', material:'机能面料', color:'月白', era:'现代', hair:['高马尾','乌黑','长发'], makeup:['素颜',25,'裸粉','自然眉'], temp:'阳光', voice:'清亮少女音', accessory:'遮阳帽', style:'写实摄影', colors:['#ffffff','#a8d8c8','#17171c','#e88a7a','#f5efe0'], en:'tennis girl in white tennis skirt set, high ponytail' },
+  { id:'card-sport-hoodie', name:'街头运动 · 运动休闲/雾灰卫衣', cat:'运动休闲', persona:'街头运动，雾灰卫衣束脚裤丸子头，松弛酷感', outfit:'运动套装', material:'针织', color:'雾灰', era:'现代', hair:['丸子头','乌黑','中长'], makeup:['素颜',20,'裸粉','平眉'], temp:'阳光', voice:'元气少年音', accessory:'棒球帽', style:'写实摄影', colors:['#8a8f98','#ffffff','#17171c','#5a5e66','#e8e4da'], en:'street sport girl in grey hoodie and joggers, top bun' },
+  { id:'card-gala-emerald', name:'祖母绿名媛 · 礼服派对/丝绒晚礼服', cat:'礼服派对', persona:'祖母绿名媛，丝绒晚礼服盘发，贵气逼人', outfit:'晚礼服', material:'缎面', color:'墨绿', era:'现代', hair:['盘发','乌黑','中长'], makeup:['精致舞台',70,'正红','柳叶眉'], temp:'贵气', voice:'低沉御姐音', accessory:'钻石耳坠', style:'写实摄影', colors:['#14402e','#1f5c40','#d9bc7a','#17171c','#e8c8b8'], en:'socialite in emerald velvet evening gown, updo' },
+  { id:'card-gala-silver', name:'银河礼服 · 礼服派对/银灰亮片裙', cat:'礼服派对', persona:'银河礼服，银灰亮片吊带裙波浪长发，闪耀全场', outfit:'晚礼服', material:'薄纱', color:'银灰', era:'现代', hair:['大波浪','深棕','长发'], makeup:['精致舞台',65,'玫红','柳叶眉'], temp:'冷艳', voice:'低沉御姐音', accessory:'流苏耳坠', style:'写实摄影', colors:['#c8ccda','#e8e8ea','#17171c','#8a93a8','#ffffff'], en:'woman in silver sequin slip gown, wavy long hair' },
+  { id:'card-qipao-green', name:'墨绿旗袍 · 国风雅韵/刺绣旗袍', cat:'国风雅韵', persona:'墨绿旗袍，刺绣修身低盘发，东方韵味', outfit:'旗袍', material:'刺绣锦缎', color:'墨绿', era:'年代怀旧', hair:['盘发','乌黑','中长'], makeup:['复古红唇',60,'正红','柳叶眉'], temp:'妩媚', voice:'温柔治愈音', accessory:'玉簪', style:'写实摄影', colors:['#14402e','#d9bc7a','#17171c','#f2eee2','#6e1423'], en:'woman in dark-green embroidered qipao, low bun' },
+  { id:'card-doctor-white', name:'白衣医生 · 都市职场/白大褂', cat:'都市职场', persona:'白衣医生，白大褂藏青针织低马尾，专业温和', outfit:'职业制服', material:'棉麻', color:'月白', era:'现代', hair:['低马尾','乌黑','中长'], makeup:['清透日常',30,'豆沙','自然眉'], temp:'温柔', voice:'温柔治愈音', accessory:'听诊器', style:'写实摄影', colors:['#ffffff','#1c2a4a','#8a93a8','#e8e4da','#17171c'], en:'female doctor in white coat over navy knit, low ponytail' },
+  { id:'card-pilot-uniform', name:'女飞行员 · 都市职场/藏青制服', cat:'都市职场', persona:'女飞行员，藏青制服金肩章盘发，英姿飒爽', outfit:'职业制服', material:'羊毛', color:'藏青', era:'现代', hair:['盘发','乌黑','中长'], makeup:['清透日常',40,'豆沙','英气剑眉'], temp:'英气', voice:'清亮少女音', accessory:'飞行员墨镜', style:'写实摄影', colors:['#1c2a4a','#d9bc7a','#ffffff','#17171c','#8a93a8'], en:'female pilot in navy uniform with gold epaulettes' },
+  { id:'card-street-cargo', name:'工装酷girl · 街头潮酷/军绿马甲', cat:'街头潮酷', persona:'工装酷girl，军绿马甲阔腿裤狼尾短发，野性利落', outfit:'工装套装', material:'机能面料', color:'军绿', era:'现代', hair:['狼尾','乌黑','短发'], makeup:['素颜',25,'裸粉','英气剑眉'], temp:'英气', voice:'元气少年音', accessory:'工装包', style:'写实摄影', colors:['#4a5a3a','#17171c','#8a8f98','#d9c8a8','#ffffff'], en:'street girl in olive cargo vest and wide pants, wolf cut' },
+  { id:'card-street-denim', name:'牛仔工装 · 街头潮酷/连体工装裤', cat:'街头潮酷', persona:'牛仔工装，连体工装裤羊毛卷，复古随性', outfit:'牛仔套装', material:'牛仔布', color:'靛蓝', era:'现代', hair:['羊毛卷','深棕','中长'], makeup:['清透日常',35,'蜜桃','平眉'], temp:'阳光', voice:'清亮少女音', accessory:'金色耳环', style:'写实摄影', colors:['#3a5a8c','#ffffff','#d9bc7a','#17171c','#e8e4da'], en:'girl in denim boiler suit, wool curls' },
+  { id:'card-elf-queen', name:'精灵女王 · 幻想立绘/月白金纹长裙', cat:'幻想立绘', persona:'精灵女王，月白金纹长裙银白长发尖耳，圣洁高贵', outfit:'魔法袍', material:'薄纱', color:'月白', era:'幻想', hair:['长直发','银白','超长'], makeup:['清透日常',40,'裸粉','柳叶眉'], temp:'清冷', voice:'冷冽女王音', accessory:'精灵头冠', style:'2.5D游戏原画', colors:['#f2eee2','#d9bc7a','#a8d8c8','#ffffff','#8a7a5a'], en:'elf queen in ivory gold-trim gown, silver hair, pointed ears' },
+  { id:'card-cyber-girl', name:'赛博少女 · 幻想立绘/机能短夹克', cat:'幻想立绘', persona:'赛博少女，黑银机能夹克发光线条雾蓝长发，未来酷感', outfit:'机能套装', material:'金属机能面料', color:'玄黑', era:'幻想', hair:['长直发','雾蓝','长发'], makeup:['烟熏',60,'玫红','英气剑眉'], temp:'冷艳', voice:'沙哑烟嗓', accessory:'发光耳机', style:'2.5D游戏原画', colors:['#17171c','#7fb3c8','#c8ccda','#3a5a8c','#ffffff'], en:'cyberpunk girl in black-silver techwear jacket with glowing lines, mist-blue hair' },
+  { id:'card-academy-sailor', name:'水手服少女 · 学院制服/藏青水手服', cat:'学院制服', persona:'水手服少女，藏青水手服黑长直，青春清爽', outfit:'校服', material:'棉麻', color:'藏青', era:'校园', hair:['长直发','乌黑','长发'], makeup:['日系透明感',30,'蜜桃','平眉'], temp:'清纯', voice:'清亮少女音', accessory:'领巾', style:'写实摄影', colors:['#1c2a4a','#ffffff','#b51f2d','#17171c','#f5efe0'], en:'academy girl in navy sailor uniform, long black hair' },
+];
+const BATCH8_COSTUMES: CostumeTuple[] = [
+  ['costume-uniform-doctor','女医生白大褂套装','/assets/costume-uniform-doctor.webp','职业制服','职业制服','棉麻','月白','现代','female doctor white coat set'],
+  ['costume-uniform-pilot','藏青飞行员制服','/assets/costume-uniform-pilot.webp','职业制服','职业制服','羊毛','藏青','现代','navy pilot uniform with gold epaulettes'],
+  ['costume-uniform-chef','白色厨师服套装','/assets/costume-uniform-chef.webp','职业制服','职业制服','棉麻','月白','现代','white chef uniform with red neckerchief'],
+  ['costume-uniform-nurse','浅蓝护士服套装','/assets/costume-uniform-nurse.webp','职业制服','职业制服','棉麻','天青','现代','light blue nurse uniform set'],
+  ['costume-uniform-police','藏青警服套装','/assets/costume-uniform-police.webp','职业制服','职业制服','羊毛','藏青','现代','navy police uniform set'],
+  ['costume-uniform-flightattendant','酒红空乘制服','/assets/costume-uniform-flightattendant.webp','职业制服','职业制服','缎面','酒红','现代','wine-red flight attendant uniform with scarf'],
+  ['costume-uniform-barista','咖色围裙咖啡师套装','/assets/costume-uniform-barista.webp','职业制服','职业制服','棉麻','咖色','现代','barista set with brown apron'],
+  ['costume-uniform-firefighter','橙黑消防战斗服','/assets/costume-uniform-firefighter.webp','职业制服','职业制服','机能面料','橙黑','现代','orange-black firefighter turnout gear'],
+  ['costume-retro-minguo-student','民国蓝衫黑裙学生装','/assets/costume-retro-minguo-student.webp','年代怀旧','校服','棉麻','藏青','年代怀旧','Republic-era blue top black skirt student outfit'],
+  ['costume-retro-hongkong','港风红波点衬衫套装','/assets/costume-retro-hongkong.webp','年代怀旧','衬衫套装','雪纺','正红','年代怀旧','Hong Kong retro red polka-dot shirt with high-waist jeans'],
+  ['costume-retro-80s','80年代垫肩西装套装','/assets/costume-retro-80s.webp','年代怀旧','西装套装','羊毛','墨绿','年代怀旧','80s power-shoulder blazer suit'],
+  ['costume-retro-y2k','千禧工装裤套装','/assets/costume-retro-y2k.webp','年代怀旧','工装套装','牛仔布','雾灰','年代怀旧','Y2K low-rise cargo pants set'],
+  ['costume-retro-50s','50年代收腰蓬蓬裙','/assets/costume-retro-50s.webp','年代怀旧','连衣裙','棉麻','藕粉','年代怀旧','50s fit-and-flare dress'],
+  ['costume-retro-70s','70年代喇叭裤花衬衫套装','/assets/costume-retro-70s.webp','年代怀旧','衬衫套装','雪纺','咖色','年代怀旧','70s flare pants with floral shirt'],
+  ['costume-retro-qipao-shanghai','老上海墨绿旗袍披肩','/assets/costume-retro-qipao-shanghai.webp','年代怀旧','旗袍','刺绣锦缎','墨绿','年代怀旧','old Shanghai green qipao with shawl'],
+  ['costume-retro-denim90','90年代牛仔背带裤套装','/assets/costume-retro-denim90.webp','年代怀旧','牛仔套装','牛仔布','靛蓝','年代怀旧','90s denim overalls with white tee'],
+];
+const BATCH8_MAKEUP: MakeupTuple[] = [
+  ['makeup-real-peach-blush','蜜桃腮红妆','/assets/makeup-peach-blush.webp','蜜桃腮红',45,'蜜桃','平眉','peach blush makeup'],
+  ['makeup-real-cold-glam','冷艳红唇妆','/assets/makeup-cold-glam.webp','冷艳红唇',70,'正红','柳叶眉','cold glam red-lip makeup'],
+  ['makeup-real-fox-eye','狐系上挑眼妆','/assets/makeup-fox-eye.webp','狐系眼妆',60,'豆沙','柳叶眉','fox-eye lifted liner makeup'],
+  ['makeup-real-puppy-eye','犬系下垂眼妆','/assets/makeup-puppy-eye.webp','犬系眼妆',50,'蜜桃','平眉','puppy downturned eye makeup'],
+  ['makeup-real-gufeng-dai','古风黛眉点唇妆','/assets/makeup-gufeng-dai.webp','古风妆',55,'正红','弯月眉','classical dai-brow dotted-lip makeup'],
+  ['makeup-real-freckle','雀斑晒伤妆','/assets/makeup-freckle-sun.webp','雀斑晒伤',40,'蜜桃','自然眉','freckle sun-kissed makeup'],
+  ['makeup-real-metallic','金属珠光眼妆','/assets/makeup-metallic-eye.webp','金属珠光',65,'玫红','柳叶眉','metallic shimmer eye makeup'],
+  ['makeup-real-ballet','芭蕾粉嫩妆','/assets/makeup-ballet-pink.webp','芭蕾粉嫩',45,'蜜桃','平眉','ballet pink makeup'],
+];
+const BATCH8_ACCESSORIES: AccessoryTuple[] = [
+  ['accessory-real-gold-hoops','金色大圆耳环','/assets/accessory-gold-hoops.webp','耳饰','金色耳环','gold hoop earrings'],
+  ['accessory-real-jade-bangle','翡翠手镯','/assets/accessory-jade-bangle.webp','腕饰','翡翠手镯','jade bangle bracelet'],
+  ['accessory-real-pearl-hairclip','珍珠发夹','/assets/accessory-pearl-hairclip.webp','发饰','珍珠发夹','pearl hair clip'],
+  ['accessory-real-silk-bow','丝绸蝴蝶结发饰','/assets/accessory-silk-bow.webp','发饰','蝴蝶结发夹','silk bow hair accessory'],
+  ['accessory-real-cat-eye','猫眼墨镜','/assets/accessory-cat-eye-sunglasses.webp','眼镜','墨镜','cat-eye sunglasses'],
+  ['accessory-real-chain-bag','菱格链条包','/assets/accessory-chain-bag.webp','手持','链条包','quilted chain bag'],
+  ['accessory-real-silver-chain','银色锁骨链','/assets/accessory-silver-choker.webp','项饰','锁骨链','silver pendant necklace'],
+  ['accessory-real-straw-hat','编织草帽','/assets/accessory-straw-hat.webp','帽子','草帽','woven straw hat'],
+];
+const BATCH8_EXPRS: ExprTuple[] = [
+  ['expr-wink','眨眼俏皮表情','/assets/expr-wink.webp','俏皮',60,'playful wink'],
+  ['expr-pout','嘟嘴撒娇表情','/assets/expr-pout.webp','撒娇',55,'pouting cute expression'],
+  ['expr-cold-stare','冷眼凝视表情','/assets/expr-cold-stare.webp','冷漠',70,'cold piercing stare'],
+  ['expr-gentle-gaze','温柔注视表情','/assets/expr-gentle-gaze.webp','温柔',45,'gentle warm gaze'],
+  ['expr-surprise-joy','惊喜雀跃表情','/assets/expr-surprise-joy.webp','惊喜',80,'surprised joyful expression'],
+  ['expr-thinking','沉思托腮表情','/assets/expr-thinking.webp','沉思',50,'thinking chin-on-hand expression'],
+  ['expr-determined','坚毅抿唇表情','/assets/expr-determined.webp','坚毅',65,'determined pressed-lip expression'],
+  ['expr-sleepy','困倦打哈欠表情','/assets/expr-sleepy.webp','困倦',60,'sleepy yawning expression'],
+];
+type BodyTuple = [string,string,string,string,string,string];
+const BATCH8_BODY: BodyTuple[] = [
+  ['body-jawline','下颌线侧脸参考','/assets/body-jawline.webp','下颌线分明','sharp defined jawline side profile','feature'],
+  ['body-neck-shoulder','天鹅颈肩线参考','/assets/body-neck-shoulder.webp','天鹅颈','swan neck and shoulder line','feature'],
+  ['body-collarbone','锁骨参考','/assets/body-collarbone.webp','锁骨分明','defined collarbones','feature'],
+  ['body-hand','手部特写参考','/assets/body-hand.webp','纤细手指','slender elegant hands','feature'],
+  ['body-eye-closeup','杏眼特写参考','/assets/body-eye-closeup.webp','杏眼','almond eyes close-up','eyes'],
+  ['body-lip-closeup','唇形特写参考','/assets/body-lip-closeup.webp','饱满唇形','full lips close-up','feature'],
+  ['body-profile-side','标准侧脸轮廓参考','/assets/body-profile-side.webp','侧脸轮廓立体','standard side profile contour','faceShape'],
+  ['body-back-line','背部线条参考','/assets/body-back-line.webp','背部线条优美','elegant back line in evening gown','feature'],
+];
+const batch8Assets: Asset[] = [
+  ...BATCH8_CARDS.map((x): Asset => ({
+    id: x.id, category: '角色卡', name: x.name, image: `/assets/${x.id}.webp`,
+    tags: ['角色卡', x.cat, x.outfit, x.color, x.temp, x.style, '真实素材'],
+    promptZh: `角色卡：${x.persona}，正/侧/背三视图+服装拆解+5色卡`,
+    promptEn: `character card: ${x.en}, front/side/back views with outfit breakdown and 5-color palette`,
+    colors: x.colors,
+    apply: patch(c => { c.persona = x.persona; c.tags = [x.cat, x.temp, x.era];
+      c.costume = { outfit: x.outfit, material: x.material, color: x.color, era: x.era };
+      c.hair = { style: x.hair[0], color: x.hair[1], length: x.hair[2] };
+      c.makeup = { style: x.makeup[0], intensity: x.makeup[1], lip: x.makeup[2], brow: x.makeup[3] };
+      c.body.temperament = x.temp;
+      c.voice = { timbre: x.voice, pitch: 0.95, rate: 0.95, accent: '标准普通话', emotion: '平静' };
+      c.imageUrl = undefined; c.accessory = x.accessory; c.style = x.style; }),
+  })),
+  ...BATCH8_COSTUMES.map(([id, name, image, cat, outfit, material, color, era, en]): Asset => ({
+    id, category: '服装', name, image, taxonomyCategory: cat, subcategory: cat, season: cat,
+    tags: ['服装', cat, outfit, material, color, '真实素材'],
+    promptZh: `服装：${name}，${material}材质，隐形人台整套展示、面料纹理真实`,
+    promptEn: `outfit: ${en}, invisible mannequin full set, realistic fabric texture`,
+    colors: ['#e8e4da', '#c9a45c', '#7a7f8a'],
+    apply: patch(c => { c.costume = { outfit, material, color, era }; }),
+  })),
+  ...BATCH8_MAKEUP.map(([id,name,image,style,intensity,lip,brow,en]): Asset => ({
+    id, category:'妆容', name, image, tags:['妆容',style,lip,brow,'真实素材'],
+    promptZh:`妆容：${name}，强度${intensity}%，${lip}色唇妆，${brow}，底妆服帖不假面`,
+    promptEn:`makeup: ${en}, intensity ${intensity}%, seamless base`,
+    colors:['#e88a7a','#f0d2b8','#b01e28'],
+    apply: patch(c => { c.makeup={style,intensity,lip,brow}; }),
+  })),
+  ...BATCH8_ACCESSORIES.map(([id,name,image,tag,value,en]): Asset => ({
+    id, category:'配饰', name, image, tags:['配饰',tag,name,'真实素材'],
+    promptZh:`配饰：${name}，材质与光泽真实、与整体造型协调、不抢主体`,
+    promptEn:`accessory: ${en}, realistic material and sheen`,
+    colors:['#c9a45c','#e8e4da','#23232a'],
+    apply: patch(c => setExtra(c,'accessory',value)),
+  })),
+  ...BATCH8_EXPRS.map(([id,name,image,base,intensity,en]): Asset => ({
+    id, category:'表情', name, image, tags:['表情',base,'真实素材'],
+    promptZh:`表情：${name}，强度${intensity}%，五官肌肉走向真实、眼神到位`,
+    promptEn:`expression: ${en}, intensity ${intensity}%, realistic facial muscles`,
+    colors:['#e88a7a','#f0d2b8','#b01e28'],
+    apply: patch(c => { c.expression={base,intensity}; }),
+  })),
+  ...BATCH8_BODY.map(([id,name,image,value,en,field]): Asset => ({
+    id, category:'本体脸型', name, image, tags:['本体','参考',value,'真实素材'],
+    promptZh:`本体参考：${name}，${value}，质感真实、跨镜头保持一致`,
+    promptEn:`body reference: ${en}, realistic texture, consistent across shots`,
+    colors:['#f0d2b8','#c9a45c','#e88a7a'],
+    apply: patch(c => { (c.body as unknown as Record<string,string>)[field] = value; }),
+  })),
+];
+
 export const SEED_ASSETS: Asset[] = (() => {
   const all = [
   ...NEW_CARD_ASSETS,
@@ -1614,6 +1747,7 @@ export const SEED_ASSETS: Asset[] = (() => {
   ...batch5Assets,
   ...batch6Assets,
   ...batch7Assets,
+  ...batch8Assets,
   ...expansion2Assets(),
   ...cardAssets,
   ...bodyAssets,
