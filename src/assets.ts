@@ -1879,6 +1879,122 @@ const batch9Assets: Asset[] = [
   })),
 ];
 
+
+/* ================= 第十批：姿势32白模+深度派生/角色卡16/服装16（8表切图逐格核对） =================
+   姿势优先补用户截图整屏色卡的基础姿势（站/坐/行走/舞蹈/武术等），名称与存量色卡条目同名同分类，
+   去重合并后色卡直接变真图；深度图由白模图程序化派生。姿势对位：A 13对位3基本对位（侧身回望回望感弱/
+   疾步近慢跑/迎风无衣发元素），B 14对位2基本对位（回眸一笑无面部/出拳蓄势近出拳瞬间）。
+   角色卡服装对位16/16，严格三视图5/16，其余11张2-3人像+拆解。服装16/16对位（轻婚纱实际近踝长已改名）。 */
+const BATCH10_POSES_A: PoseTuple[] = [
+  ['pose-stand-hand-hip', '单手叉腰', '/assets/pose-stand-hand-hip.webp', '站姿', '全身单人·标准', '正面', 'gesture', '单手叉腰'],
+  ['pose-stand-hands-back', '背手而立', '/assets/pose-stand-hands-back.webp', '站姿', '全身单人·标准', '正面', 'posture', '背手而立'],
+  ['pose-stand-side-lookback', '侧身回望', '/assets/pose-stand-side-lookback.webp', '回眸', '全身单人·标准', '斜后', 'signature', '侧身回望'],
+  ['pose-sit-elegant', '端庄坐姿', '/assets/pose-sit-elegant.webp', '坐姿', '全身单人·标准', '斜前', 'posture', '端庄坐姿'],
+  ['pose-sit-crossed-legs', '翘腿而坐', '/assets/pose-sit-crossed-legs.webp', '坐姿', '全身单人·标准', '正面', 'posture', '翘腿而坐'],
+  ['pose-sit-lotus', '盘腿打坐', '/assets/pose-sit-lotus.webp', '坐姿', '全身单人·标准', '正面', 'posture', '盘腿打坐'],
+  ['pose-sit-chin-rest', '托腮而坐', '/assets/pose-sit-chin-rest.webp', '托腮', '全身单人·标准', '正面', 'signature', '托腮而坐'],
+  ['pose-sit-sofa-slouch', '沙发瘫坐', '/assets/pose-sit-sofa-slouch.webp', '坐姿', '全身单人·标准', '斜前', 'posture', '沙发瘫坐'],
+  ['pose-walk-stride', '潇洒迈步', '/assets/pose-walk-stride.webp', '行走', '全身单人·标准', '斜前', 'posture', '潇洒迈步'],
+  ['pose-walk-brisk', '疾步前行', '/assets/pose-walk-brisk.webp', '行走', '全身单人·标准', '侧面', 'posture', '疾步前行'],
+  ['pose-walk-pacing', '缓步踱步', '/assets/pose-walk-pacing.webp', '行走', '全身单人·标准', '侧面', 'posture', '缓步踱步'],
+  ['pose-stand-upright', '挺拔站姿', '/assets/pose-stand-upright.webp', '站姿', '全身单人·标准', '正面', 'posture', '挺拔站姿'],
+  ['pose-stand-arms-crossed', '抱臂而立', '/assets/pose-stand-arms-crossed.webp', '抱臂', '全身单人·标准', '正面', 'gesture', '抱臂而立'],
+  ['pose-stand-lean-wall', '慵懒倚靠', '/assets/pose-stand-lean-wall.webp', '倚靠', '全身单人·标准', '斜前', 'posture', '慵懒倚靠'],
+  ['pose-run-sprint', '奔跑追逐', '/assets/pose-run-sprint.webp', '奔跑', '全身单人·标准', '侧面', 'posture', '奔跑追逐'],
+  ['pose-stand-wind', '迎风而立', '/assets/pose-stand-wind.webp', '站姿', '全身单人·标准', '斜前', 'signature', '迎风而立'],
+];
+const BATCH10_POSES_B: PoseTuple[] = [
+  ['pose-lookback-smile', '回眸一笑', '/assets/pose-lookback-smile.webp', '回眸', '全身单人·标准', '背面', 'signature', '回眸'],
+  ['pose-spin-turn', '转身甩衣', '/assets/pose-spin-turn.webp', '站姿', '全身单人·标准', '斜前', 'signature', '转身甩衣'],
+  ['pose-kneel-bow', '跪坐行礼', '/assets/pose-kneel-bow.webp', '跪姿', '全身单人·标准', '侧面', 'posture', '跪坐行礼'],
+  ['pose-leap-air', '跃起腾空', '/assets/pose-leap-air.webp', '跳跃', '全身单人·标准', '正面', 'posture', '跃起腾空'],
+  ['pose-draw-sword', '拔剑出鞘', '/assets/pose-draw-sword.webp', '武术', '全身单人·标准', '正面', 'signature', '拔剑出鞘'],
+  ['pose-hold-sword', '持剑而立', '/assets/pose-hold-sword.webp', '武术', '全身单人·标准', '斜前', 'signature', '持剑而立'],
+  ['pose-fist-charge', '出拳蓄势', '/assets/pose-fist-charge.webp', '武术', '全身单人·标准', '正面', 'signature', '出拳蓄势'],
+  ['pose-dodge-side', '侧身闪避', '/assets/pose-dodge-side.webp', '武术', '全身单人·标准', '斜前', 'posture', '侧身闪避'],
+  ['pose-martial-bow', '抱拳行礼', '/assets/pose-martial-bow.webp', '武术', '全身单人·标准', '正面', 'signature', '抱拳行礼'],
+  ['pose-dance-spin', '起舞旋转', '/assets/pose-dance-spin.webp', '舞蹈', '全身单人·标准', '侧面', 'posture', '起舞旋转'],
+  ['pose-dance-sleeves', '水袖轻扬', '/assets/pose-dance-sleeves.webp', '舞蹈', '全身单人·标准', '正面', 'gesture', '水袖轻扬'],
+  ['pose-ballet-pointe', '芭蕾踮脚', '/assets/pose-ballet-pointe.webp', '舞蹈', '全身单人·标准', '侧面', 'posture', '芭蕾踮脚'],
+  ['pose-tango-duo', '探戈贴身', '/assets/pose-tango-duo.webp', '舞蹈', '双人', '侧面', 'posture', '探戈贴身'],
+  ['pose-stretch-morning', '伸懒腰', '/assets/pose-stretch-morning.webp', '伸展', '全身单人·标准', '侧面', 'gesture', '伸懒腰'],
+  ['pose-umbrella-stand', '撑伞而立', '/assets/pose-umbrella-stand.webp', '站姿', '全身单人·标准', '正面', 'posture', '撑伞而立'],
+  ['pose-check-watch', '低头看表', '/assets/pose-check-watch.webp', '手势', '全身单人·标准', '正面', 'gesture', '低头看表'],
+];
+const BATCH10_CARDS: Card7[] = [
+  { id:'card-sweet-cream', name:'奶油少女 · 甜美少女/奶油黄针织裙', cat:'甜美少女', persona:'奶油少女，奶油黄针织裙贝雷帽，软糯甜美', outfit:'连衣裙', material:'针织', color:'奶油黄', era:'现代', hair:['大波浪','深棕','长发'], makeup:['清透日常',35,'蜜桃','平眉'], temp:'甜美', voice:'甜美萝莉音', accessory:'贝雷帽', style:'写实摄影', colors:['#f7ecc8','#f3e2ae','#ffffff','#d9bc7a','#b08d57'], en:'cream-yellow knit dress girl with beret, white socks and loafers' },
+  { id:'card-japanese-kimono', name:'京都和服少女 · 日韩日常/樱粉振袖和服', cat:'日韩日常', persona:'京都和服少女，樱粉振袖大蝴蝶结腰封，温婉典雅', outfit:'民族服饰', material:'丝绸', color:'樱粉', era:'民族', hair:['盘发','乌黑','中长'], makeup:['清透日常',40,'蜜桃','柳叶眉'], temp:'温柔', voice:'温柔治愈音', accessory:'花簪', style:'写实摄影', colors:['#f6c6d4','#e88bb0','#a4133c','#d9bc7a','#ffffff'], en:'pink furisode kimono girl with large obi bow and floral hair ornament' },
+  { id:'card-korean-hanbok', name:'首尔韩服少女 · 日韩日常/现代改良韩服', cat:'日韩日常', persona:'首尔韩服少女，薄荷短上衣粉色长裙，清新端庄', outfit:'民族服饰', material:'纱质', color:'薄荷粉', era:'民族', hair:['半扎发','乌黑','长发'], makeup:['清透日常',35,'蜜桃','平眉'], temp:'温柔', voice:'温柔治愈音', accessory:'珍珠发饰', style:'写实摄影', colors:['#bfe8d8','#f6cdd8','#ffffff','#e88bb0','#d9bc7a'], en:'modern hanbok girl, mint jeogori top and blush pink flowing chima skirt' },
+  { id:'card-street-hiphop', name:'嘻哈少女 · 街头潮酷/淡紫宽松卫衣棒球帽', cat:'街头潮酷', persona:'嘻哈少女，淡紫宽松卫衣军绿工装裤反戴棒球帽，酷飒随性', outfit:'卫衣套装', material:'棉质', color:'淡紫', era:'现代', hair:['直发','乌黑','长发'], makeup:['清透日常',40,'豆沙','自然眉'], temp:'英气', voice:'清亮少女音', accessory:'棒球帽', style:'写实摄影', colors:['#b8a9d9','#4a5230','#17171c','#ffffff','#8a8f98'], en:'hip-hop girl in lavender oversized hoodie, olive cargo pants and backwards cap' },
+  { id:'card-sport-basketball', name:'篮球少女 · 运动休闲/红白篮球服', cat:'运动休闲', persona:'篮球少女，红白篮球服抱篮球高马尾，活力元气', outfit:'运动套装', material:'速干面料', color:'红白', era:'现代', hair:['高马尾','乌黑','长发'], makeup:['清透日常',30,'蜜桃','自然眉'], temp:'元气', voice:'清亮少女音', accessory:'篮球', style:'写实摄影', colors:['#c8102e','#ffffff','#e8821e','#17171c','#f6cdd8'], en:'basketball girl in red-white jersey holding an orange basketball, high ponytail' },
+  { id:'card-gala-ruby', name:'红宝石名媛 · 礼服派对/酒红丝绒鱼尾裙', cat:'礼服派对', persona:'红宝石名媛，酒红丝绒鱼尾拖尾裙，贵气妩媚', outfit:'礼服', material:'丝绒', color:'酒红', era:'现代', hair:['盘发','乌黑','中长'], makeup:['精致晚宴',70,'正红','柳叶眉'], temp:'贵气', voice:'御姐音', accessory:'钻石耳环', style:'写实摄影', colors:['#6e0e1e','#8c1428','#d9bc7a','#17171c','#f5efe0'], en:'ruby-red velvet mermaid gown socialite with train and diamond earrings' },
+  { id:'card-french-trench', name:'巴黎风衣女郎 · 法式复古/驼色风衣红唇', cat:'法式复古', persona:'巴黎风衣女郎，驼色风衣条纹衫黑贝雷帽红唇，法式优雅', outfit:'风衣', material:'棉质', color:'驼色', era:'现代', hair:['大波浪','深棕','长发'], makeup:['法式复古',60,'正红','自然眉'], temp:'优雅', voice:'御姐音', accessory:'贝雷帽', style:'写实摄影', colors:['#c8a06a','#17171c','#ffffff','#b51f2d','#8a5a3a'], en:'Parisian girl in camel trench coat, striped top, black beret and red lips' },
+  { id:'card-gothic-cross', name:'暗黑修女 · 甜美哥特/黑白蕾丝修女裙', cat:'甜美哥特', persona:'暗黑修女，黑白蕾丝修女裙黑头纱，神秘甜美', outfit:'连衣裙', material:'蕾丝', color:'黑白', era:'复古', hair:['大波浪','乌黑','长发'], makeup:['甜美哥特',65,'正红','平眉'], temp:'神秘', voice:'温柔治愈音', accessory:'蕾丝头纱', style:'写实摄影', colors:['#17171c','#ffffff','#3a3a42','#d9bc7a','#6e1423'], en:'dark gothic nun-inspired black-white lace dress with black veil headpiece' },
+  { id:'card-fantasy-dragon', name:'龙骑士少女 · 幻想立绘/黑金龙纹铠甲', cat:'幻想立绘', persona:'龙骑士少女，黑金龙鳞铠甲龙纹斗篷，英气逼人', outfit:'铠甲', material:'金属', color:'黑金', era:'幻想', hair:['直发','乌黑','长发'], makeup:['精致晚宴',55,'豆沙','剑眉'], temp:'英气', voice:'御姐音', accessory:'龙纹斗篷', style:'写实摄影', colors:['#17171c','#2a2a30','#c9a227','#8a6d1f','#4a4238'], en:'dragon rider girl in black-gold dragon-scale armor with dragon cape' },
+  { id:'card-cyber-mecha', name:'机甲少女 · 街头潮酷/银白机能机甲装', cat:'街头潮酷', persona:'机甲少女，银白机能机甲青色光效，未来感十足', outfit:'机甲装', material:'金属', color:'银白', era:'未来', hair:['短发','银白','短发'], makeup:['清透日常',35,'蜜桃','平眉'], temp:'英气', voice:'清亮少女音', accessory:'机甲臂甲', style:'写实摄影', colors:['#e8ecf2','#b8c0cc','#17171c','#22c3e6','#5a6270'], en:'mecha girl in silver-white tech armor suit with cyan glowing accents' },
+  { id:'card-office-ceo', name:'女总裁 · 都市职场/玄黑西装红底高跟', cat:'都市职场', persona:'女总裁，玄黑修身西装红底高跟，气场全开', outfit:'西装套装', material:'西装面料', color:'玄黑', era:'现代', hair:['直发','乌黑','长发'], makeup:['精致晚宴',55,'正红','自然眉'], temp:'贵气', voice:'御姐音', accessory:'红底高跟鞋', style:'写实摄影', colors:['#17171c','#ffffff','#c8102e','#3a3a42','#d9bc7a'], en:'female CEO in black tailored suit and red-soled black high heels' },
+  { id:'card-hanfu-wedding', name:'凤冠霞帔 · 国风雅韵/正红婚服凤冠', cat:'国风雅韵', persona:'凤冠霞帔，正红金绣婚服凤冠珠帘，雍容华贵', outfit:'汉服', material:'刺绣锦缎', color:'正红', era:'古代', hair:['盘发','乌黑','中长'], makeup:['国风雅韵',65,'正红','柳叶眉'], temp:'贵气', voice:'温柔治愈音', accessory:'凤冠', style:'写实摄影', colors:['#b51f2d','#8c1428','#d9bc7a','#e8c87a','#f5efe0'], en:'traditional Chinese bride in red gold-embroidered wedding hanfu with phoenix crown' },
+  { id:'card-qipao-blackgold', name:'黑金旗袍 · 法式复古/玄黑金绣旗袍', cat:'法式复古', persona:'黑金旗袍，玄黑金绣高开衩旗袍，东方韵味', outfit:'旗袍', material:'缎面', color:'玄黑', era:'复古', hair:['盘发','乌黑','中长'], makeup:['法式复古',60,'正红','柳叶眉'], temp:'优雅', voice:'御姐音', accessory:'金簪', style:'写实摄影', colors:['#17171c','#2a2a30','#c9a227','#e8c87a','#f5efe0'], en:'black qipao cheongsam with gold floral embroidery and gold hairpin' },
+  { id:'card-swim-white', name:'白纱海岛 · 泳装度假/月白连体泳装纱裙', cat:'泳装度假', persona:'白纱海岛，月白连体泳装透纱裙草帽，清新度假感', outfit:'泳装', material:'纱质', color:'月白', era:'现代', hair:['大波浪','乌黑','长发'], makeup:['清透日常',35,'蜜桃','平眉'], temp:'清新', voice:'温柔治愈音', accessory:'草帽', style:'写实摄影', colors:['#ffffff','#f5efe0','#e8d8b8','#bfe3f2','#d9bc7a'], en:'white one-piece swimsuit girl with sheer skirt cover-up and straw sun hat' },
+  { id:'card-spicy-purple', name:'紫魅佳人 · 纯欲辣妹/紫棠缎面吊带裙', cat:'纯欲辣妹', persona:'紫魅佳人，紫棠缎面吊带开衩裙，魅惑优雅', outfit:'吊带裙', material:'缎面', color:'紫棠', era:'现代', hair:['大波浪','深棕','长发'], makeup:['精致晚宴',70,'豆沙','柳叶眉'], temp:'妩媚', voice:'御姐音', accessory:'金耳环', style:'写实摄影', colors:['#4a145e','#6d28a8','#b388d9','#d9bc7a','#f5efe0'], en:'purple satin slip dress glamorous woman with wavy hair and gold earrings' },
+  { id:'card-academy-music', name:'音乐学姐 · 学院制服/藏青校服抱小提琴', cat:'学院制服', persona:'音乐学姐，藏青校服格裙抱小提琴，文艺清新', outfit:'学院制服', material:'西装面料', color:'藏青', era:'现代', hair:['直发','乌黑','长发'], makeup:['清透日常',35,'蜜桃','平眉'], temp:'清新', voice:'清亮少女音', accessory:'小提琴', style:'写实摄影', colors:['#1c2a4a','#ffffff','#8c1d2f','#5a6a84','#17171c'], en:'academy girl in navy uniform and plaid skirt holding a violin' },
+];
+/* ================= 第十批：服装16（婚纱礼服8/舞台演出8，2 表 4x2 切图，逐格看图核对，16/16 对位） =================
+   存量无 wedding/stage 前缀重名。偏差：costume-wedding-short 实际为近踝长缎面 A 字裙+腰间大蝴蝶结
+   （非茶长短款），名称按实际改为「大蝴蝶结缎面轻婚纱」。全部自生成，隐形人台、浅色背景、无人物无文字。 */
+const BATCH10_COSTUMES: CostumeTuple[] = [
+  ['costume-wedding-princess','公主蓬裙婚纱','/assets/costume-wedding-princess.webp','婚纱礼服','婚纱','网纱','月白','现代','princess ball-gown wedding dress with beaded bodice, voluminous tulle skirt and long train'],
+  ['costume-wedding-mermaid','鱼尾蕾丝婚纱','/assets/costume-wedding-mermaid.webp','婚纱礼服','婚纱','蕾丝','象牙白','现代','mermaid lace wedding dress with floral lace train'],
+  ['costume-wedding-satin','缎面极简婚纱','/assets/costume-wedding-satin.webp','婚纱礼服','婚纱','缎面','月白','现代','minimal satin A-line wedding dress, plain smooth ivory satin'],
+  ['costume-wedding-chinese','中式秀禾服','/assets/costume-wedding-chinese.webp','婚纱礼服','秀禾服','刺绣锦缎','正红','现代','red-gold embroidered Chinese xiuhe wedding outfit with dragon-phoenix motifs'],
+  ['costume-wedding-short','大蝴蝶结缎面轻婚纱','/assets/costume-wedding-short.webp','婚纱礼服','轻婚纱','缎面','月白','现代','satin A-line light wedding dress with oversized bow at the waist, near-ankle length'],
+  ['costume-wedding-veil-set','头纱手套婚纱套装','/assets/costume-wedding-veil-set.webp','婚纱礼服','婚纱套装','网纱','月白','现代','wedding dress set with long cathedral veil and white satin gloves'],
+  ['costume-wedding-champagne','香槟金敬酒服','/assets/costume-wedding-champagne.webp','婚纱礼服','敬酒服','亮片','香槟金','现代','champagne-gold sequin toast dress with slit skirt for wedding banquet'],
+  ['costume-wedding-bridesmaid','藕粉伴娘裙','/assets/costume-wedding-bridesmaid.webp','婚纱礼服','伴娘裙','雪纺','藕粉','现代','blush pink chiffon bridesmaid dress with tie straps'],
+  ['costume-stage-ballet-tutu','芭蕾Tutu裙','/assets/costume-stage-ballet-tutu.webp','舞台演出','芭蕾裙','网纱','月白','现代','white ballet tutu with embellished bodice and pink pointe shoes'],
+  ['costume-stage-peking-opera','京剧花旦行头','/assets/costume-stage-peking-opera.webp','舞台演出','戏曲行头','刺绣锦缎','粉蓝','现代','Peking opera huadan costume with water sleeves and pom-pom headdress'],
+  ['costume-stage-dunhuang','敦煌飞天舞裙','/assets/costume-stage-dunhuang.webp','舞台演出','舞裙','雪纺','青绿','现代','Dunhuang flying-apsaras dance costume with teal and orange flowing ribbons'],
+  ['costume-stage-latin','拉丁舞流苏裙','/assets/costume-stage-latin.webp','舞台演出','舞裙','流苏','正红','现代','red Latin dance fringe dress'],
+  ['costume-stage-idol','偶像打歌服','/assets/costume-stage-idol.webp','舞台演出','打歌服','亮片','银白','现代','K-pop idol stage outfit with silver sequin jacket, pleated skirt and chunky boots'],
+  ['costume-stage-magician','魔术师燕尾服','/assets/costume-stage-magician.webp','舞台演出','燕尾服','羊毛','玄黑','现代','magician black tailcoat suit with top hat, red bow tie and white gloves'],
+  ['costume-stage-flamenco','弗拉明戈舞裙','/assets/costume-stage-flamenco.webp','舞台演出','舞裙','雪纺','正红','现代','red flamenco polka-dot ruffled dance dress with black ruffles'],
+  ['costume-stage-cheongsam-show','金绣旗袍秀场款','/assets/costume-stage-cheongsam-show.webp','舞台演出','旗袍','刺绣锦缎','翡翠绿','现代','emerald-green gold-embroidered runway qipao gown with high slit'],
+];
+const batch10Assets: Asset[] = [
+  ...[...BATCH10_POSES_A, ...BATCH10_POSES_B].map(([id, name, image, cat, system, angle, field, value], i): Asset => ({
+    id, category: '姿势动作', name, image, taxonomyCategory: cat, subcategory: cat, system, angle,
+    poseNo: `B10-${String(i + 1).padStart(2, '0')}`, groupId: `pose-${cat}`,
+    depthImage: image.replace('.webp', '-depth.webp'),
+    tags: ['姿势动作', cat, system, angle, '白模', '深度图', '真实素材'],
+    promptZh: `姿势动作：${name}，${system}，${angle}视角，素体白模（纯白连体运动服）参考，肢体比例自然、重心稳定`,
+    promptEn: `pose reference: ${name}, white mannequin in plain white bodysuit, ${angle} view`,
+    colors: ['#e8e8ea', '#b8bcc4', '#23232a'],
+    apply: patch(c => { c.action[field] = value; }),
+  })),
+  ...BATCH10_CARDS.map((x): Asset => ({
+    id: x.id, category: '角色卡', name: x.name, image: `/assets/${x.id}.webp`,
+    tags: ['角色卡', x.cat, x.outfit, x.color, x.temp, x.style, '真实素材'],
+    promptZh: `角色卡：${x.persona}，正/侧/背三视图+服装拆解+5色卡`,
+    promptEn: `character card: ${x.en}, front/side/back views with outfit breakdown and 5-color palette`,
+    colors: x.colors,
+    apply: patch(c => { c.persona = x.persona; c.tags = [x.cat, x.temp, x.era];
+      c.costume = { outfit: x.outfit, material: x.material, color: x.color, era: x.era };
+      c.hair = { style: x.hair[0], color: x.hair[1], length: x.hair[2] };
+      c.makeup = { style: x.makeup[0], intensity: x.makeup[1], lip: x.makeup[2], brow: x.makeup[3] };
+      c.body.temperament = x.temp;
+      c.voice = { timbre: x.voice, pitch: 0.95, rate: 0.95, accent: '标准普通话', emotion: '平静' };
+      c.imageUrl = undefined; c.accessory = x.accessory; c.style = x.style; }),
+  })),
+  ...BATCH10_COSTUMES.map(([id, name, image, cat, outfit, material, color, era, en]): Asset => ({
+    id, category: '服装', name, image, taxonomyCategory: cat, subcategory: cat, season: cat,
+    tags: ['服装', cat, outfit, material, color, '真实素材'],
+    promptZh: `服装：${name}，${material}材质，隐形人台整套展示、面料纹理真实`,
+    promptEn: `outfit: ${en}, invisible mannequin full set, realistic fabric texture`,
+    colors: ['#e8e4da', '#c9a45c', '#7a7f8a'],
+    apply: patch(c => { c.costume = { outfit, material, color, era }; }),
+  })),
+];
+
 export const SEED_ASSETS: Asset[] = (() => {
   const all = [
   ...NEW_CARD_ASSETS,
@@ -1890,6 +2006,7 @@ export const SEED_ASSETS: Asset[] = (() => {
   ...batch7Assets,
   ...batch8Assets,
   ...batch9Assets,
+  ...batch10Assets,
   ...expansion2Assets(),
   ...cardAssets,
   ...bodyAssets,
