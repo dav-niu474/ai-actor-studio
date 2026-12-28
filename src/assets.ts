@@ -1738,6 +1738,147 @@ const batch8Assets: Asset[] = [
   })),
 ];
 
+/* 第九批：角色卡16/服装16/妆容8/配饰8/表情8/本体8（8表切图逐格核对；角色卡严格三视图7/16） */
+/* ================= 第九批A：角色卡16（2 表切图，逐格看图核对） =================
+   民族风情4（藏袍/苗银/傣族/蒙古袍）+冬日雪景4+职场进阶4（法官/建筑师/主厨/记者新款）+幻想进阶4（人鱼/天使/吸血鬼/蒸汽朋克）。
+   角色卡严格三视图 7/16（民族4+法官/建筑师/主厨），其余 9 张含 3/4 视角，如实标注于 manifest-cards.json。 */
+const BATCH9_CARDS: Card7[] = [
+  { id:'card-ethnic-tibetan', name:'高原藏袍 · 民族风情/酒红藏袍', cat:'民族风情', persona:'高原藏袍，酒红藏袍彩条邦典，珊瑚绿松石双辫', outfit:'民族服饰', material:'羊毛', color:'酒红', era:'民族', hair:['双辫','乌黑','长发'], makeup:['清透日常',35,'豆沙','自然眉'], temp:'英气', voice:'清亮少女音', accessory:'珊瑚项链', style:'写实摄影', colors:['#6e1423','#1a9a8c','#c93a2e','#e8a33d','#17171c'], en:'Tibetan woman in burgundy chuba robe with striped apron, coral turquoise jewelry, twin braids' },
+  { id:'card-ethnic-miao', name:'苗银盛装 · 民族风情/银冠苗装', cat:'民族风情', persona:'苗银盛装，靛蓝刺绣苗装大型银冠，银光熠熠', outfit:'民族服饰', material:'刺绣锦缎', color:'靛蓝', era:'民族', hair:['盘发','乌黑','中长'], makeup:['清透日常',40,'正红','自然眉'], temp:'贵气', voice:'清亮少女音', accessory:'苗银头冠', style:'写实摄影', colors:['#1c2a4a','#c8ccda','#d94f8c','#1a7a8c','#c95a2e'], en:'Miao woman in indigo embroidered dress with elaborate silver headdress and neck rings' },
+  { id:'card-ethnic-dai', name:'傣家水乡 · 民族风情/墨绿筒裙', cat:'民族风情', persona:'傣家水乡，墨绿单肩金绣筒裙高髻簪花，婀娜温婉', outfit:'民族服饰', material:'缎面', color:'墨绿', era:'民族', hair:['高髻','乌黑','中长'], makeup:['清透日常',35,'蜜桃','柳叶眉'], temp:'温柔', voice:'温柔治愈音', accessory:'鸡蛋花发饰', style:'写实摄影', colors:['#0e5c3a','#14402e','#d9bc7a','#ffffff','#e8d8c0'], en:'Dai woman in emerald one-shoulder gold-embroidered top and long tube skirt, flower hair bun' },
+  { id:'card-ethnic-mongolian', name:'草原蒙古袍 · 民族风情/宝蓝蒙古袍', cat:'民族风情', persona:'草原蒙古袍，宝蓝蒙古袍橙金滚边珠串头饰，大气明艳', outfit:'民族服饰', material:'缎面', color:'宝蓝', era:'民族', hair:['编发','乌黑','长发'], makeup:['清透日常',40,'正红','自然眉'], temp:'英气', voice:'清亮少女音', accessory:'珠串头饰', style:'写实摄影', colors:['#1a4a9c','#e8821e','#f0d8b8','#1a9a8c','#8c4a2e'], en:'Mongolian woman in royal blue deel robe with orange-gold trim, beaded headdress and boots' },
+  { id:'card-winter-snow-cape', name:'雪夜斗篷 · 冬日雪景/毛边斗篷红裙', cat:'冬日雪景', persona:'雪夜斗篷，奶白毛边斗篷红裙提灯笼，暖意融融', outfit:'连衣裙', material:'羊毛', color:'奶白', era:'现代', hair:['大波浪','深棕','长发'], makeup:['清透日常',40,'蜜桃','平眉'], temp:'甜美', voice:'甜美萝莉音', accessory:'耳罩', style:'写实摄影', colors:['#f5efe0','#b51f2d','#ffffff','#d9bc7a','#8a5a3a'], en:'winter girl in cream fur-trim hooded cape over red dress, earmuffs, holding lantern' },
+  { id:'card-winter-ski', name:'雪场飞驰 · 冬日雪景/珊瑚红滑雪服', cat:'冬日雪景', persona:'雪场飞驰，珊瑚红白滑雪服雪镜高马尾，活力满格', outfit:'运动套装', material:'机能面料', color:'珊瑚红', era:'现代', hair:['高马尾','深棕','长发'], makeup:['素颜',25,'裸粉','自然眉'], temp:'阳光', voice:'元气少年音', accessory:'滑雪镜', style:'写实摄影', colors:['#e8503a','#ffffff','#c8ccda','#17171c','#f0b8a8'], en:'ski girl in coral-red white ski suit, goggles on forehead, high ponytail' },
+  { id:'card-winter-fur-coat', name:'冬日大衣 · 冬日雪景/驼色毛绒大衣', cat:'冬日雪景', persona:'冬日大衣，驼色长毛绒大衣格纹围巾贝雷帽，温柔高级', outfit:'现代风衣', material:'羊毛', color:'驼色', era:'现代', hair:['大波浪','深棕','长发'], makeup:['清透日常',40,'豆沙','平眉'], temp:'温柔', voice:'温柔治愈音', accessory:'贝雷帽', style:'写实摄影', colors:['#b07a4a','#6e4a2e','#f5efe0','#8c3a2e','#17171c'], en:'woman in camel faux-fur long coat, plaid scarf and beret, winter street style' },
+  { id:'card-winter-ice-skate', name:'冰上精灵 · 冬日雪景/冰蓝滑冰裙', cat:'冬日雪景', persona:'冰上精灵，冰蓝滑冰裙白毛披肩盘发，轻盈梦幻', outfit:'连衣裙', material:'薄纱', color:'冰蓝', era:'现代', hair:['盘发','乌黑','中长'], makeup:['精致舞台',55,'蜜桃','柳叶眉'], temp:'清纯', voice:'清亮少女音', accessory:'雪花发饰', style:'写实摄影', colors:['#8ec8e8','#c8e4f5','#ffffff','#c8ccda','#e8d8c8'], en:'figure skater girl in ice-blue skating dress with white fur shrug and skates' },
+  { id:'card-judge-robe', name:'法槌威严 · 都市职场/黑色法官袍', cat:'都市职场', persona:'法槌威严，黑法官袍白领巾持法槌，庄重肃穆', outfit:'职业制服', material:'羊毛', color:'玄黑', era:'现代', hair:['低盘发','深棕','中长'], makeup:['清透日常',30,'豆沙','英气剑眉'], temp:'英气', voice:'低沉御姐音', accessory:'法槌', style:'写实摄影', colors:['#17171c','#f5efe0','#ffffff','#3a3a42','#b06a3a'], en:'female judge in black judicial robe with white jabot, holding gavel, low bun' },
+  { id:'card-architect-suit', name:'蓝图建筑师 · 都市职场/炭灰西装', cat:'都市职场', persona:'蓝图建筑师，炭灰西装抱图纸卷眼镜波波头，干练理性', outfit:'西装套装', material:'羊毛', color:'炭灰', era:'现代', hair:['波波头','乌黑','中长'], makeup:['清透日常',35,'豆沙','平眉'], temp:'清冷', voice:'温柔治愈音', accessory:'图纸卷', style:'写实摄影', colors:['#3a3e46','#8a8f98','#ffffff','#6a6e78','#17171c'], en:'female architect in charcoal suit holding blueprint roll, glasses, sleek bob' },
+  { id:'card-chef-white', name:'主厨白衣 · 都市职场/白色厨师服', cat:'都市职场', persona:'主厨白衣，白厨师服高帽黑领巾格纹裤，自信利落', outfit:'职业制服', material:'棉麻', color:'月白', era:'现代', hair:['低马尾','深棕','中长'], makeup:['素颜',20,'裸粉','自然眉'], temp:'阳光', voice:'清亮少女音', accessory:'厨师帽', style:'写实摄影', colors:['#ffffff','#17171c','#8a8f98','#c8ccda','#3a3a42'], en:'female head chef in white double-breasted jacket, tall chef hat, checkered pants' },
+  { id:'card-reporter-field', name:'现场记者 · 都市职场/军绿采访马甲', cat:'都市职场', persona:'现场记者，军绿采访马甲话筒相机鸭舌帽，敏捷专业', outfit:'工装套装', material:'机能面料', color:'军绿', era:'现代', hair:['高马尾','深棕','长发'], makeup:['清透日常',30,'豆沙','自然眉'], temp:'英气', voice:'清亮少女音', accessory:'话筒', style:'写实摄影', colors:['#5a6238','#ffffff','#2e2a26','#6e4a3a','#17171c'], en:'female field reporter in olive utility vest, press badge, microphone and camera, cap ponytail' },
+  { id:'card-fantasy-mermaid', name:'人鱼公主 · 幻想立绘/蓝绿鱼尾', cat:'幻想立绘', persona:'人鱼公主，蓝绿渐变鱼尾贝壳上衣水蓝长发，梦幻灵动', outfit:'连衣裙', material:'薄纱', color:'蓝绿', era:'幻想', hair:['长直发','水蓝','超长'], makeup:['清透日常',45,'蜜桃','柳叶眉'], temp:'清纯', voice:'甜美萝莉音', accessory:'海星发饰', style:'2.5D游戏原画', colors:['#0e7a8c','#2ee8c8','#a8e8e0','#e8f0f5','#f08c4a'], en:'mermaid princess with iridescent teal tail, shell top, aqua long hair, starfish pins' },
+  { id:'card-fantasy-angel', name:'圣光天使 · 幻想立绘/白翼金环', cat:'幻想立绘', persona:'圣光天使，白金边长裙大白翼金光环，圣洁柔光', outfit:'魔法袍', material:'薄纱', color:'月白', era:'幻想', hair:['大波浪','金色','超长'], makeup:['清透日常',40,'裸粉','柳叶眉'], temp:'温柔', voice:'温柔治愈音', accessory:'金色光环', style:'2.5D游戏原画', colors:['#ffffff','#f5e8c0','#e8c85a','#d9bc7a','#e8d8b8'], en:'angel girl in white gold-trim gown, large white feather wings, golden halo, blonde waves' },
+  { id:'card-fantasy-vampire', name:'吸血鬼贵妇 · 幻想立绘/黑红维多利亚裙', cat:'幻想立绘', persona:'吸血鬼贵妇，黑红蕾丝长裙高领斗篷，冷艳危险', outfit:'晚礼服', material:'蕾丝', color:'黑红', era:'幻想', hair:['大波浪','乌黑','超长'], makeup:['精致舞台',70,'正红','柳叶眉'], temp:'冷艳', voice:'冷冽女王音', accessory:'红宝石项链', style:'2.5D游戏原画', colors:['#17171c','#8c1420','#6e0e18','#d9bc7a','#2e1a22'], en:'vampire noblewoman in black-red Victorian lace gown with high-collar cape, ruby necklace' },
+  { id:'card-fantasy-steampunk', name:'蒸汽朋克 · 幻想立绘/皮束腰齿轮裙', cat:'幻想立绘', persona:'蒸汽朋克，棕皮束腰黄铜护目镜齿轮怀表裙，复古冒险', outfit:'工装套装', material:'皮革', color:'咖色', era:'幻想', hair:['双辫','栗色','长发'], makeup:['清透日常',40,'豆沙','自然眉'], temp:'阳光', voice:'元气少年音', accessory:'黄铜护目镜', style:'2.5D游戏原画', colors:['#7a4a2e','#f0e4d0','#4a2e1e','#c9a45c','#6a5a2e'], en:'steampunk girl in brown leather corset, brass goggles, gear layered skirt, pocket watch' },
+];
+/* ================= 第九批B：服装16（2 表切图，逐格看图核对，16/16 对位） ================= */
+/* 新开民族服饰与运动户外两类；隐形人台整套展示、浅底、无人物。 */
+const BATCH9_COSTUMES: CostumeTuple[] = [
+  ['costume-ethnic-tibetan','酒红藏袍彩条围裙套装','/assets/costume-ethnic-tibetan.webp','民族服饰','民族袍服','羊毛','酒红','民族服饰','Tibetan burgundy chuba robe with striped apron and turquoise-coral necklace'],
+  ['costume-ethnic-miao','苗族银冠盛装','/assets/costume-ethnic-miao.webp','民族服饰','民族盛装','刺绣锦缎','靛蓝','民族服饰','Miao festival costume with silver horn headdress and silver neck rings'],
+  ['costume-ethnic-dai','傣族粉衫花筒裙套装','/assets/costume-ethnic-dai.webp','民族服饰','筒裙套装','缎面','藕粉','民族服饰','Dai fitted pink top with silver belt and teal floral tube skirt'],
+  ['costume-ethnic-mongolian','宝蓝蒙古袍金纹套装','/assets/costume-ethnic-mongolian.webp','民族服饰','民族袍服','缎面','宝蓝','民族服饰','Mongolian royal-blue deel robe with orange-gold trim and cloud embroidery'],
+  ['costume-ethnic-uyghur','维吾尔艾德莱斯长裙','/assets/costume-ethnic-uyghur.webp','民族服饰','连衣裙','缎面','彩虹','民族服饰','Uyghur rainbow ikat atlas silk long dress with embroidered doppa cap'],
+  ['costume-ethnic-korean','朝鲜族粉绿韩服','/assets/costume-ethnic-korean.webp','民族服饰','韩服','雪纺','藕粉','民族服饰','Korean hanbok, pink jeogori jacket and mint-green chima skirt'],
+  ['costume-ethnic-yi','彝族黑红刺绣盛装','/assets/costume-ethnic-yi.webp','民族服饰','民族盛装','刺绣锦缎','玄黑','民族服饰','Yi black-red embroidered costume with silver ornaments and pleated skirt'],
+  ['costume-ethnic-bai','白族刺绣马甲蓝裙套装','/assets/costume-ethnic-bai.webp','民族服饰','民族套装','棉麻','宝蓝','民族服饰','Bai white top with embroidered vest, blue skirt and crescent headdress'],
+  ['costume-sport-ski','珊瑚粉拼白滑雪服套装','/assets/costume-sport-ski.webp','运动户外','滑雪服','机能面料','珊瑚粉','现代','coral-pink and white color-block ski jacket and pants set'],
+  ['costume-sport-yoga','鼠尾草绿瑜伽套装','/assets/costume-sport-yoga.webp','运动户外','瑜伽套装','针织','鼠尾草绿','现代','sage-green ribbed yoga bra top and high-waist leggings set'],
+  ['costume-sport-cycling','藏青荧光骑行服套装','/assets/costume-sport-cycling.webp','运动户外','骑行服','机能面料','藏青','现代','navy and neon-yellow cycling jersey with black padded shorts'],
+  ['costume-sport-mountaineering','亮橙登山冲锋衣套装','/assets/costume-sport-mountaineering.webp','运动户外','冲锋衣套装','机能面料','亮橙','现代','bright orange hooded hardshell jacket with grey trekking pants'],
+  ['costume-sport-tennis','白色网球裙套装','/assets/costume-sport-tennis.webp','运动户外','网球套装','机能面料','月白','现代','white sleeveless polo top with pleated tennis skirt, navy trim'],
+  ['costume-sport-golf','薰衣草紫高尔夫套装','/assets/costume-sport-golf.webp','运动户外','高尔夫套装','棉麻','薰衣草紫','现代','lavender golf polo with white pleated skort and visor'],
+  ['costume-sport-diving','黑青潜水服','/assets/costume-sport-diving.webp','运动户外','潜水服','机能面料','玄黑','现代','black and teal full-body long-sleeve diving wetsuit'],
+  ['costume-sport-equestrian','藏青马术服套装','/assets/costume-sport-equestrian.webp','运动户外','马术服','羊毛','藏青','现代','navy equestrian riding jacket, beige breeches and tall black boots'],
+];
+/* ================= 第九批 C：妆容8/配饰8（2 表 4x2 切图，逐格看图核对，16/16 符合） =================
+   存量已有 accessory-beret / accessory-pearl-necklace / accessory-silk-scarf / makeup-freckle-sun，
+   本批对应新款以颜色/双层/花卉/-2 区分命名，不覆盖存量。 */
+const BATCH9_MAKEUP: MakeupTuple[] = [
+  ['makeup-real-bridal','新娘妆','/assets/makeup-bridal.webp','新娘妆',55,'蜜桃','自然眉','bridal makeup with veil'],
+  ['makeup-real-cut-crease','欧美截断式眼妆','/assets/makeup-cut-crease.webp','截断式眼妆',75,'豆沙','柳叶眉','western cut-crease eye makeup'],
+  ['makeup-real-japanese-blush','日系腮红妆','/assets/makeup-japanese-blush.webp','日系腮红',50,'蜜桃','平眉','japanese high blush makeup'],
+  ['makeup-real-korean-aegyo','韩式卧蚕妆','/assets/makeup-korean-aegyo.webp','韩式卧蚕',45,'蜜桃','平眉','korean aegyo-sal makeup'],
+  ['makeup-real-hongkong-redlip','港风大波浪红唇妆','/assets/makeup-hongkong-redlip.webp','港风红唇',65,'正红','柳叶眉','hong kong retro waves red-lip makeup'],
+  ['makeup-real-mori-bare','森系裸妆','/assets/makeup-mori-bare.webp','森系裸妆',20,'裸粉','自然眉','mori forest bare makeup'],
+  ['makeup-real-stage-glitter','舞台闪粉妆','/assets/makeup-stage-glitter.webp','舞台闪粉',80,'玫红','柳叶眉','stage glitter makeup'],
+  ['makeup-real-freckle-2','晒伤雀斑妆·新款','/assets/makeup-freckle-sun-2.webp','雀斑晒伤',45,'蜜桃','自然眉','freckle sunburn makeup, new style'],
+];
+const BATCH9_ACCESSORIES: AccessoryTuple[] = [
+  ['accessory-real-beret-red','酒红贝雷帽','/assets/accessory-beret-red.webp','帽子','贝雷帽','burgundy wool beret'],
+  ['accessory-real-gold-wire-glasses','金丝圆框眼镜','/assets/accessory-gold-wire-glasses.webp','眼镜','金丝眼镜','gold wire-frame round glasses'],
+  ['accessory-real-pearl-necklace-2','双层珍珠项链','/assets/accessory-pearl-necklace-2.webp','项饰','珍珠项链','double-strand pearl necklace with pendant'],
+  ['accessory-real-silk-scarf-2','花卉丝巾','/assets/accessory-silk-scarf-2.webp','颈饰','丝巾','floral silk scarf'],
+  ['accessory-real-belt','黑皮金扣腰带','/assets/accessory-belt.webp','腰饰','腰带','black leather belt with gold buckle'],
+  ['accessory-real-gloves','白缎长手套','/assets/accessory-gloves.webp','手饰','手套','white satin long gloves'],
+  ['accessory-real-hairpin-gold','金色发簪·红宝石步摇','/assets/accessory-hairpin-gold.webp','发饰','发簪','gold hairpin with ruby and pearl tassels'],
+  ['accessory-real-ear-cuff','银色耳骨夹','/assets/accessory-ear-cuff.webp','耳饰','耳骨夹','silver jeweled ear cuffs'],
+];
+/* ================= 第九批 D：表情8/本体8（2 表切图，逐格看图核对） =================
+   表情补大笑/哭泣/生气/害羞脸红/惊讶张嘴/鄙夷/陶醉闭眼/挑眉坏笑（与既有 expr-laugh/crying/angry/shy/shocked 不重名）；
+   本体补鹅蛋/方/圆/瓜子脸型、桃花眼/丹凤眼、酒窝/美人痣。方脸下颌偏柔、酒窝偏浅、美人痣唇边两颗，如实标注于 manifest。 */
+const BATCH9_EXPRS: ExprTuple[] = [
+  ['expr-big-laugh','开怀大笑表情','/assets/expr-big-laugh.webp','大笑',85,'big joyful laughter, mouth wide open'],
+  ['expr-sobbing','泪流满面哭泣表情','/assets/expr-sobbing.webp','哭泣',80,'sobbing with tears streaming down'],
+  ['expr-furious','怒目而视生气表情','/assets/expr-furious.webp','生气',80,'furious anger, deeply furrowed brows'],
+  ['expr-blushing','害羞脸红表情','/assets/expr-blushing.webp','害羞',70,'shy blushing cheeks, eyes looking down'],
+  ['expr-gasping','惊讶张嘴表情','/assets/expr-gasping.webp','惊讶',85,'gasping in shock, mouth wide open'],
+  ['expr-contempt','鄙夷冷笑表情','/assets/expr-contempt.webp','鄙夷',70,'contemptuous sneer, looking down her nose'],
+  ['expr-bliss-closed','陶醉闭眼表情','/assets/expr-bliss-closed.webp','陶醉',65,'blissful ecstasy with eyes gently closed'],
+  ['expr-smirk-brow','挑眉坏笑表情','/assets/expr-smirk-brow.webp','坏笑',65,'mischievous smirk with one eyebrow raised'],
+];
+const BATCH9_BODY: BodyTuple[] = [
+  ['body-face-oval','鹅蛋脸正脸参考','/assets/body-face-oval.webp','鹅蛋脸','oval egg-shaped face front portrait','faceShape'],
+  ['body-face-square','方脸正脸参考','/assets/body-face-square.webp','方脸','square face with angular jaw front portrait','faceShape'],
+  ['body-face-round','圆脸正脸参考','/assets/body-face-round.webp','圆脸','round face with full cheeks front portrait','faceShape'],
+  ['body-face-heart','瓜子脸正脸参考','/assets/body-face-heart.webp','瓜子脸','heart-shaped face with pointed chin front portrait','faceShape'],
+  ['body-peach-eyes','桃花眼特写参考','/assets/body-peach-eyes.webp','桃花眼','peach-blossom eyes close-up, soft and alluring','eyes'],
+  ['body-phoenix-eyes','丹凤眼特写参考','/assets/body-phoenix-eyes.webp','丹凤眼','phoenix eyes close-up with upturned corners','eyes'],
+  ['body-dimple','酒窝特写参考','/assets/body-dimple.webp','酒窝','smiling dimples lower-face close-up','feature'],
+  ['body-beauty-mole','美人痣特写参考','/assets/body-beauty-mole.webp','唇边痣','beauty mole beside the lips close-up','feature'],
+];
+const batch9Assets: Asset[] = [
+  ...BATCH9_CARDS.map((x): Asset => ({
+    id: x.id, category: '角色卡', name: x.name, image: `/assets/${x.id}.webp`,
+    tags: ['角色卡', x.cat, x.outfit, x.color, x.temp, x.style, '真实素材'],
+    promptZh: `角色卡：${x.persona}，正/侧/背三视图+服装拆解+5色卡`,
+    promptEn: `character card: ${x.en}, front/side/back views with outfit breakdown and 5-color palette`,
+    colors: x.colors,
+    apply: patch(c => { c.persona = x.persona; c.tags = [x.cat, x.temp, x.era];
+      c.costume = { outfit: x.outfit, material: x.material, color: x.color, era: x.era };
+      c.hair = { style: x.hair[0], color: x.hair[1], length: x.hair[2] };
+      c.makeup = { style: x.makeup[0], intensity: x.makeup[1], lip: x.makeup[2], brow: x.makeup[3] };
+      c.body.temperament = x.temp;
+      c.voice = { timbre: x.voice, pitch: 0.95, rate: 0.95, accent: '标准普通话', emotion: '平静' };
+      c.imageUrl = undefined; c.accessory = x.accessory; c.style = x.style; }),
+  })),
+  ...BATCH9_COSTUMES.map(([id, name, image, cat, outfit, material, color, era, en]): Asset => ({
+    id, category: '服装', name, image, taxonomyCategory: cat, subcategory: cat, season: cat,
+    tags: ['服装', cat, outfit, material, color, '真实素材'],
+    promptZh: `服装：${name}，${material}材质，隐形人台整套展示、面料纹理真实`,
+    promptEn: `outfit: ${en}, invisible mannequin full set, realistic fabric texture`,
+    colors: ['#e8e4da', '#c9a45c', '#7a7f8a'],
+    apply: patch(c => { c.costume = { outfit, material, color, era }; }),
+  })),
+  ...BATCH9_MAKEUP.map(([id,name,image,style,intensity,lip,brow,en]): Asset => ({
+    id, category:'妆容', name, image, tags:['妆容',style,lip,brow,'真实素材'],
+    promptZh:`妆容：${name}，强度${intensity}%，${lip}色唇妆，${brow}，底妆服帖不假面`,
+    promptEn:`makeup: ${en}, intensity ${intensity}%, seamless base`,
+    colors:['#e88a7a','#f0d2b8','#b01e28'],
+    apply: patch(c => { c.makeup={style,intensity,lip,brow}; }),
+  })),
+  ...BATCH9_ACCESSORIES.map(([id,name,image,tag,value,en]): Asset => ({
+    id, category:'配饰', name, image, tags:['配饰',tag,name,'真实素材'],
+    promptZh:`配饰：${name}，材质与光泽真实、与整体造型协调、不抢主体`,
+    promptEn:`accessory: ${en}, realistic material and sheen`,
+    colors:['#c9a45c','#e8e4da','#23232a'],
+    apply: patch(c => setExtra(c,'accessory',value)),
+  })),
+  ...BATCH9_EXPRS.map(([id,name,image,base,intensity,en]): Asset => ({
+    id, category:'表情', name, image, tags:['表情',base,'真实素材'],
+    promptZh:`表情：${name}，强度${intensity}%，五官肌肉走向真实、眼神到位`,
+    promptEn:`expression: ${en}, intensity ${intensity}%, realistic facial muscles`,
+    colors:['#e88a7a','#f0d2b8','#b01e28'],
+    apply: patch(c => { c.expression={base,intensity}; }),
+  })),
+  ...BATCH9_BODY.map(([id,name,image,value,en,field]): Asset => ({
+    id, category:'本体脸型', name, image, tags:['本体','参考',value,'真实素材'],
+    promptZh:`本体参考：${name}，${value}，质感真实、跨镜头保持一致`,
+    promptEn:`body reference: ${en}, realistic texture, consistent across shots`,
+    colors:['#f0d2b8','#c9a45c','#e88a7a'],
+    apply: patch(c => { (c.body as unknown as Record<string,string>)[field] = value; }),
+  })),
+];
+
 export const SEED_ASSETS: Asset[] = (() => {
   const all = [
   ...NEW_CARD_ASSETS,
@@ -1748,6 +1889,7 @@ export const SEED_ASSETS: Asset[] = (() => {
   ...batch6Assets,
   ...batch7Assets,
   ...batch8Assets,
+  ...batch9Assets,
   ...expansion2Assets(),
   ...cardAssets,
   ...bodyAssets,
