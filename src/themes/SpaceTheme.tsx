@@ -320,7 +320,7 @@ export function SpaceTheme(props: ThemeProps | { p: ThemeProps }) {
           <button key={ch.id} type="button" role="tab" aria-selected={ch.id === c.id}
             className={`sp-char-pill${ch.id === c.id ? ' sp-on' : ''}`}
             onClick={() => p.onSelectChar(ch.id)}>
-            {ch.imageUrl && <img src={ch.imageUrl} alt="" />}
+            {ch.imageUrl && !ch.imageUrl.startsWith('idb://') && <img src={ch.imageUrl} alt="" onError={e=>{e.currentTarget.style.display='none';}} />}
             <span>{ch.name}</span>
           </button>
         ))}

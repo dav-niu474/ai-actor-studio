@@ -304,3 +304,7 @@ footer{text-align:center;color:#5d6276;font-size:12px;padding:22px;letter-spacin
 .toast .toast-action{font-size:13.5px;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 14px;white-space:nowrap}
 .toast-spin{width:16px;height:16px;flex:none;border-radius:50%;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;animation:toastSpin .8s linear infinite}
 @keyframes toastSpin{to{transform:rotate(360deg)}}
+
+.gen-preview{z-index:1200}
+.gen-preview-box{max-width:min(980px,94vw);max-height:92vh;overflow:auto;text-align:center}
+.gen-preview-img{width:100%;max-height:68vh;object-fit:contain;border-radius:16px;background:#10111a}

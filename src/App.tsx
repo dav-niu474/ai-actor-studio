@@ -9,6 +9,7 @@ import Figure, { type FigureView } from './Figure';
 import type { ThemeProps } from './themes/contract';
 import SpaceTheme from './themes/SpaceTheme';
 import { GROOROUTE_BASE_URL, GROOROUTE_SIGNUP_URL, normalizeSettings, providerLabel, classifyModel, fetchModels, toggleEnabled, chatComplete, generateImageUrl } from './provider';
+import { isDataImage, isGeneratedImage, isIdbMarker, loadGeneratedImage, saveGeneratedImage, stripImagesForStorage } from './imageStore';
 
 type View = 'workbench' | 'stage' | 'library' | 'assets' | 'settings';
 const COLOR_DOT: Record<string,string> = {乌黑:'#1c1512',深棕:'#3a2417',栗色:'#6b3a22',酒红:'#7a1f2d',银白:'#e6e6ea',金色:'#d9b45b',雾蓝:'#7d9bb8',樱粉:'#f2b8c6',雾紫:'#a58bc4',奶茶棕:'#b08a63',亚麻灰:'#b8b0a0',玄黑:'#17171c',正红:'#b51f2d',月白:'#f2eee2',藏青:'#22355c',墨绿:'#1f4d3a',香槟金:'#d9bc7a',雾灰:'#9aa0a8',天青:'#7fb3c8',藕粉:'#e3b7bd',焦糖:'#a96a35',奶白:'#f5efe0',炭灰:'#3c3f45',军绿:'#4c5b3a',驼色:'#b08d5f',宝蓝:'#2456b8',玫红:'#c22a6b',紫棠:'#6d3a6e',裸粉:'#e8b7a8',豆沙:'#b76e63',枫叶红:'#b04a2f',浆果色:'#7e2a4a',奶茶色:'#c49a72',梅子色:'#8e3a5c',冷白皮:'#f6e3d3',自然白:'#f0d3b8',暖黄皮:'#e5bd92',小麦色:'#c98f5f',蜜糖色:'#b57a45',古铜色:'#96603a'};
@@ -54,8 +55,10 @@ export default function App() {
             expression: demo.expression, voice: demo.voice, action: demo.action,
             personaLayer: demo.personaLayer, style: demo.style, accessory: demo.accessory }
         : c;
+      // 用户生成的定妆图（http/data/idb 标记）绝不能被演示图覆盖，否则刷新后生成图消失
+      const keepGenerated = isGeneratedImage(c.imageUrl) && !c.imageUrl?.includes('threeview');
       return { ...base, id: 'preset-4', name: demo.name, persona: demo.persona, tags: demo.tags, example: true,
-        imageUrl: demo.imageUrl };
+        imageUrl: keepGenerated ? c.imageUrl : demo.imageUrl };
     });
     // 去重 preset-4 并置顶为默认演示
     const seen = new Set<string>();
@@ -79,6 +82,8 @@ export default function App() {
   useEffect(() => { if (!notice || notice.kind === 'error') return;
     const t = setTimeout(() => setNoticeState(null), 8000); return () => clearTimeout(t); }, [notice]);
   const [imageGenerating, setImageGenerating] = useState(false);
+  const [genPreview, setGenPreview] = useState<{url:string; name:string; persisted:boolean; loadError?:string}|null>(null);
+  const persistWarned = useRef(false);
 
   const [busy, setBusy] = useState('');
   const [generated, setGenerated] = useState(false);
@@ -118,9 +123,37 @@ export default function App() {
   const triRef = useRef<HTMLDivElement>(null);
 
   const current = chars.find(c => c.id === currentId) || chars[0];
-  useEffect(() => { localStorage.setItem(LS_C, JSON.stringify(chars)); }, [chars]);
-  useEffect(() => { localStorage.setItem(LS_S, JSON.stringify(settings)); }, [settings]);
-  useEffect(() => { localStorage.setItem(LS_A, JSON.stringify(myAssets)); }, [myAssets]);
+  // 刷新后从 IndexedDB 还原生成图（localStorage 只存标记）；存量 data 大图迁移进 IDB
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const fixes = new Map<string, string>();
+      for (const c of chars) {
+        if (isIdbMarker(c.imageUrl)) {
+          const url = await loadGeneratedImage(c.id).catch(() => undefined);
+          if (url) fixes.set(c.id, url);
+        } else if (isDataImage(c.imageUrl)) {
+          await saveGeneratedImage(c.id, c.imageUrl!).catch(() => undefined);
+        }
+      }
+      if (!cancelled && fixes.size)
+        setChars(cs => cs.map(c => fixes.has(c.id) ? { ...c, imageUrl: fixes.get(c.id) } : c));
+    })();
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const safePersist = (key: string, value: unknown, label: string) => {
+    try { localStorage.setItem(key, JSON.stringify(value)); }
+    catch (e) {
+      if (!persistWarned.current) {
+        persistWarned.current = true;
+        showNotice(`${label}保存到本地失败（浏览器存储限额）：${e instanceof Error ? e.message : String(e)}。生成图已单独存 IndexedDB；建议下载图片备份。`, 'error');
+      }
+    }
+  };
+  useEffect(() => { safePersist(LS_C, stripImagesForStorage(chars), '角色数据'); }, [chars]);
+  useEffect(() => { safePersist(LS_S, settings, '设置'); }, [settings]);
+  useEffect(() => { safePersist(LS_A, myAssets.map(m => ({ ...m, snapshot: stripImagesForStorage([m.snapshot])[0] })), '我的资产'); }, [myAssets]);
   useEffect(() => { window.scrollTo({top:0}); setShowExport(false); }, [view]);
   useEffect(() => {
     if (!detail) return;
@@ -259,14 +292,52 @@ export default function App() {
     }
     setImageGenerating(true);
     setBusy(`正在通过 ${providerLabel(settings)} · ${settings.imageModel} 生成三视图定妆图（1 张，通常需要几十秒）…`);
+    const targetId = current.id; const targetName = current.name;
     try {
-      const url = await generateImageUrl(settings, compilePrompts(current).image);
-      update(c => { c.imageUrl = url; return c; });
+      let url = await generateImageUrl(settings, compilePrompts(current).image);
+      // 先验证图片真的能加载，再报成功；http 图在 https 页会被浏览器拦截，自动试 https
+      const tryLoad = (u: string) => new Promise<boolean>(resolve => {
+        const img = new Image();
+        const t = setTimeout(() => resolve(false), 30000);
+        img.onload = () => { clearTimeout(t); resolve(img.naturalWidth > 0); };
+        img.onerror = () => { clearTimeout(t); resolve(false); };
+        img.src = u;
+      });
+      let loadable = await tryLoad(url);
+      if (!loadable && url.startsWith('http://')) {
+        const httpsUrl = 'https://' + url.slice(7);
+        if (await tryLoad(httpsUrl)) { url = httpsUrl; loadable = true; }
+      }
+      // 先存 IndexedDB 再更新界面；存失败明确提示并给下载，不静默
+      let persisted = true;
+      try { await saveGeneratedImage(targetId, url); }
+      catch { persisted = false; }
+      setChars(cs => cs.map(c => c.id === targetId
+        ? { ...c, imageUrl: url, updatedAt: Date.now(), version: c.version + 1 } : c));
       setGenerated(true);
-      showNotice('三视图定妆图已生成，已显示在工作台主图位置。', 'success');
+      setGenPreview({ url, name: targetName, persisted,
+        loadError: loadable ? undefined : '供应商返回了图片地址，但浏览器加载不出来（可能是地址过期、需登录或跨域拦截）。点「下载/打开原图」试试，或换图片模型重新生成。' });
+      if (loadable && persisted) showNotice('三视图定妆图已生成并保存，大图预览已打开，工作台与舞台主图也已替换。', 'success');
+      else if (loadable) showNotice('定妆图已生成并显示，但保存到本地失败：请在预览里立即下载备份，刷新后可能消失。', 'error');
+      else showNotice('供应商已返回，但图片加载不出来，已打开预览说明原因，未冒充成功。', 'error');
     } catch (e) {
       showNotice(`生成失败，供应商错误原文：${String(e instanceof Error ? e.message : e).slice(0, 1000)}`, 'error', 'settings');
     } finally { setBusy(''); setImageGenerating(false); }
+  }
+
+  async function downloadGenerated(url: string, name: string) {
+    try {
+      if (url.startsWith('data:')) {
+        const a = document.createElement('a'); a.href = url;
+        a.download = `${name}-定妆图.png`; a.click(); return;
+      }
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      download(await res.blob(), `${name}-定妆图.png`);
+    } catch {
+      window.open(url, '_blank', 'noreferrer');
+      showNotice('浏览器无法直接下载该图，已在新标签打开原图，可右键另存。', 'error');
+    }
   }
 
   async function pullModels() {
@@ -425,7 +496,7 @@ export default function App() {
     if (isDemoHanfu) return stageView==='side' ? '/assets/threeview-side.webp'
       : stageView==='back' ? '/assets/threeview-back.webp' : '/assets/threeview-front.webp';
     if (costumeImg) return costumeImg; // 舞台延续当前服装真实图，不回月白汉服
-    if (current.imageUrl?.startsWith('/assets/card-')) return '';
+    if (current.imageUrl?.startsWith('/assets/card-') || isIdbMarker(current.imageUrl)) return '';
     return current.imageUrl && !current.imageUrl.includes('threeview') ? current.imageUrl : '';
   })();
   const squash = 0.72 + 0.28 * Math.abs(Math.cos(norm * Math.PI / 180));
@@ -583,7 +654,9 @@ export default function App() {
           <section className="grid">
             {chars.map(c => (
               <article key={c.id} className="card" onClick={()=>{setCurrentId(c.id);setGenerated(false);setView('workbench');}}>
-                <div className="card-img">{c.imageUrl ? <img src={c.imageUrl} alt={c.name}/> : <Figure c={c} view="front" height={240}/>}</div>
+                <div className="card-img">{c.imageUrl && !isIdbMarker(c.imageUrl)
+                  ? <img src={c.imageUrl} alt={c.name} onError={e=>{e.currentTarget.style.display='none';}}/>
+                  : <Figure c={c} view="front" height={240}/>}</div>
                 <div className="card-body">
                   <h3>{c.name} {c.example && <span className="badge">示例</span>}</h3>
                   <p>{c.persona}</p>
@@ -739,6 +812,23 @@ export default function App() {
         </div>, document.body);
       })()}
 
+      {genPreview && createPortal(
+        <div className="modal gen-preview" onClick={()=>setGenPreview(null)} role="dialog" aria-label="生成定妆图预览">
+          <div className="modal-box gen-preview-box" onClick={e=>e.stopPropagation()}>
+            <h3>{genPreview.name} · 生成定妆图</h3>
+            {genPreview.loadError
+              ? <p className="models-error" role="alert">{genPreview.loadError}</p>
+              : <img className="gen-preview-img" src={genPreview.url} alt={`${genPreview.name}生成定妆图`}/>}
+            <p className="hint">{genPreview.persisted
+              ? '已保存到本地（IndexedDB），刷新后仍在工作台/舞台/角色库显示。'
+              : '保存到本地失败，请立即下载备份，刷新后可能消失。'}</p>
+            <div className="cta-row">
+              <button className="primary" onClick={()=>downloadGenerated(genPreview.url, genPreview.name)}>下载图片</button>
+              <button onClick={()=>{setGenPreview(null); setView('stage');}}>去舞台展示</button>
+              <button onClick={()=>setGenPreview(null)}>关闭（主图已替换）</button>
+            </div>
+          </div>
+        </div>, document.body)}
       {showExport && (
         <div className="modal" onClick={()=>setShowExport(false)}>
           <div className="modal-box" onClick={e=>e.stopPropagation()}>

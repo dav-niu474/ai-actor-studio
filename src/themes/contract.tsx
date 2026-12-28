@@ -1,4 +1,4 @@
-import type { RefObject } from 'react';
+import { useState, type RefObject } from 'react';
 import type { Character, LayerKey } from '../types';
 import { costumeRealImage, type Asset } from '../assets';
 
@@ -19,6 +19,7 @@ export function mainRealImage(c: Character): string {
     const cardCostume: Record<string,string> = {'/assets/card-hanfu-white.webp':'月白汉服','/assets/card-suit-white.webp':'奶白西装套装','/assets/card-qipao-red.webp':'正红旗袍','/assets/card-gown-black.webp':'玄黑晚礼服'};
     return cardCostume[c.imageUrl] === `${c.costume.color}${c.costume.outfit}` ? c.imageUrl : '';
   }
+  if (c.imageUrl?.startsWith('idb://')) return ''; // 生成图还在 IndexedDB 还原中，先走服装图/示意
   return c.imageUrl && !c.imageUrl.includes('threeview') ? c.imageUrl : '';
 }
 import type { Check } from '../engine';
@@ -76,10 +77,11 @@ export const ACCESSORIES = ['无','珍珠耳环','金耳环','项链','眼镜','
 export function TriFigure({ p, height = 460, className = '' }: { p: ThemeProps; height?: number; className?: string }) {
   const c = p.current;
   const mainImg = mainRealImage(c);
-  if (mainImg) {
+  const [broken, setBroken] = useState('');
+  if (mainImg && broken !== mainImg) {
     return (
       <div className={className} ref={p.triRef}>
-        <img src={mainImg} alt={`${c.name}当前造型真实图`} style={{ maxWidth: '100%', maxHeight: height, objectFit: 'contain', borderRadius: 24,
+        <img src={mainImg} alt={`${c.name}当前造型真实图`} onError={() => setBroken(mainImg)} style={{ maxWidth: '100%', maxHeight: height, objectFit: 'contain', borderRadius: 24,
           boxShadow: '0 24px 70px rgba(0,0,0,.28)',
           WebkitMaskImage: 'radial-gradient(ellipse 96% 98% at 50% 48%, #000 86%, transparent 100%)',
           maskImage: 'radial-gradient(ellipse 96% 98% at 50% 48%, #000 86%, transparent 100%)' }} />
@@ -100,10 +102,11 @@ export function TriFigure({ p, height = 460, className = '' }: { p: ThemeProps; 
 
 /** 360 舞台人物（按角度视角），空间舱舞台排布。 */
 export function StageFigure({ p, height = 470 }: { p: ThemeProps; height?: number }) {
+  const [broken, setBroken] = useState('');
   return (
     <div style={{ transform: `scaleX(${p.flip * p.squash})`, transition: 'transform .08s linear' }}>
-      {p.stageImg
-        ? <img src={p.stageImg} alt={`${p.current.name}舞台展示`} style={{ height, objectFit: 'contain', borderRadius: 28,
+      {p.stageImg && broken !== p.stageImg
+        ? <img src={p.stageImg} alt={`${p.current.name}舞台展示`} onError={() => setBroken(p.stageImg)} style={{ height, objectFit: 'contain', borderRadius: 28,
             boxShadow: '0 30px 80px rgba(0,0,0,.35)',
             WebkitMaskImage: 'radial-gradient(ellipse 92% 96% at 50% 46%, #000 78%, transparent 99%)',
             maskImage: 'radial-gradient(ellipse 92% 96% at 50% 46%, #000 78%, transparent 99%)' }} />

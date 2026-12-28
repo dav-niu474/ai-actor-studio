@@ -132,13 +132,61 @@ export async function chatComplete(s: Settings, system: string, user: string, fe
   return content;
 }
 
-/** 生成定妆图：走所选图片模型，兼容 url / b64_json 两种返回。 */
+/** 归一化供应商图片字段：b64 可能自带 data: 前缀，url 可能是协议相对/相对路径。 */
+export function normalizeImageValue(v: unknown, base = ''): string {
+  if (typeof v !== 'string') return '';
+  const s = v.trim();
+  if (!s) return '';
+  if (s.startsWith('data:image/')) return s;
+  if (/^https?:\/\//.test(s)) return s;
+  if (s.startsWith('//')) return `https:${s}`;
+  if (s.startsWith('/')) {
+    try { return new URL(s, base || undefined).href; } catch { return s; }
+  }
+  // 裸 base64（长串且只含 b64 字符）
+  if (s.length > 200 && /^[A-Za-z0-9+/=\s]+$/.test(s))
+    return `data:image/png;base64,${s.replace(/\s/g, '')}`;
+  return s;
+}
+
+/** 从各家 OpenAI 兼容返回里提取图片：data[].url/b64_json/image_url、output、result 等。 */
+export function extractImageUrl(json: unknown, base = ''): string {
+  const j = json as Record<string, unknown> | null;
+  if (!j || typeof j !== 'object') return '';
+  const candidates: unknown[] = [];
+  const pushFrom = (o: unknown) => {
+    if (!o || typeof o !== 'object') return;
+    const r = o as Record<string, unknown>;
+    candidates.push(r.url, r.b64_json, r.image_url, r.imageUrl, r.output_url, r.image);
+    const iu = r.image_url as Record<string, unknown> | undefined;
+    if (iu && typeof iu === 'object') candidates.push(iu.url);
+  };
+  if (Array.isArray(j.data)) j.data.forEach(pushFrom);
+  else pushFrom(j.data);
+  pushFrom(j);
+  if (Array.isArray(j.output)) j.output.forEach(pushFrom);
+  pushFrom(j.result);
+  const choices = j.choices as { message?: { images?: unknown[]; content?: unknown } }[] | undefined;
+  choices?.forEach(ch => {
+    ch.message?.images?.forEach(pushFrom);
+    if (typeof ch.message?.content === 'string') {
+      const m = ch.message.content.match(/https?:\/\/[^\s"')]+/);
+      if (m) candidates.push(m[0]);
+    }
+  });
+  for (const c of candidates) {
+    const url = normalizeImageValue(c, base);
+    if (url) return url;
+  }
+  return '';
+}
+
+/** 生成定妆图：走所选图片模型，兼容 url / b64_json 等返回。 */
 export async function generateImageUrl(s: Settings, prompt: string, fetchFn: FetchFn = fetch): Promise<string> {
   const json = await postJson(s, '/images/generations', {
     model: s.imageModel, prompt, n: 1, size: '1536x1024',
-  }, fetchFn) as { data?: { url?: string; b64_json?: string }[] };
-  const d = json.data?.[0];
-  const url = d?.url || (d?.b64_json ? `data:image/png;base64,${d.b64_json}` : '');
+  }, fetchFn);
+  const url = extractImageUrl(json, apiBase(s));
   if (!url) throw new Error(`供应商未返回图片。响应原文：${JSON.stringify(json).slice(0, 400)}`);
   return url;
 }
