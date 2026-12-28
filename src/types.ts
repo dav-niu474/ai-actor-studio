@@ -13,4 +13,8 @@ export interface Character {
   personaLayer: { personality: string; speech: string; catchphrase: string; background: string };
 }
 export type LayerKey = 'body'|'hair'|'makeup'|'costume'|'expression'|'voice'|'action'|'personaLayer';
-export interface Settings { baseUrl: string; apiKey: string; model: string; imageModel: string }
+export interface Settings {
+  provider: 'grooroute' | 'custom';
+  baseUrl: string; apiKey: string; model: string; imageModel: string;
+  enabledModels: string[]; availableModels: string[]; modelsFetchedAt: number;
+}

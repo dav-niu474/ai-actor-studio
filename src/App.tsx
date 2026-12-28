@@ -8,6 +8,7 @@ import { lookText } from './themes/contract';
 import Figure, { type FigureView } from './Figure';
 import type { ThemeProps } from './themes/contract';
 import SpaceTheme from './themes/SpaceTheme';
+import { GROOROUTE_BASE_URL, GROOROUTE_SIGNUP_URL, normalizeSettings, providerLabel, classifyModel, fetchModels, toggleEnabled, chatComplete, generateImageUrl } from './provider';
 
 type View = 'workbench' | 'stage' | 'library' | 'assets' | 'settings';
 const COLOR_DOT: Record<string,string> = {乌黑:'#1c1512',深棕:'#3a2417',栗色:'#6b3a22',酒红:'#7a1f2d',银白:'#e6e6ea',金色:'#d9b45b',雾蓝:'#7d9bb8',樱粉:'#f2b8c6',雾紫:'#a58bc4',奶茶棕:'#b08a63',亚麻灰:'#b8b0a0',玄黑:'#17171c',正红:'#b51f2d',月白:'#f2eee2',藏青:'#22355c',墨绿:'#1f4d3a',香槟金:'#d9bc7a',雾灰:'#9aa0a8',天青:'#7fb3c8',藕粉:'#e3b7bd',焦糖:'#a96a35',奶白:'#f5efe0',炭灰:'#3c3f45',军绿:'#4c5b3a',驼色:'#b08d5f',宝蓝:'#2456b8',玫红:'#c22a6b',紫棠:'#6d3a6e',裸粉:'#e8b7a8',豆沙:'#b76e63',枫叶红:'#b04a2f',浆果色:'#7e2a4a',奶茶色:'#c49a72',梅子色:'#8e3a5c',冷白皮:'#f6e3d3',自然白:'#f0d3b8',暖黄皮:'#e5bd92',小麦色:'#c98f5f',蜜糖色:'#b57a45',古铜色:'#96603a'};
@@ -63,7 +64,10 @@ export default function App() {
     else cs = [cs.find(c => c.id === 'preset-4')!, ...cs.filter(c => c.id !== 'preset-4')];
     return cs;
   });
-  const [settings, setSettings] = useState<Settings>(() => load(LS_S, { baseUrl:'https://api.openai.com/v1', apiKey:'', model:'gpt-4o-mini', imageModel:'gpt-image-1' }));
+  const [settings, setSettings] = useState<Settings>(() => normalizeSettings(load<Partial<Settings>|null>(LS_S, null)));
+  const [modelQ, setModelQ] = useState('');
+  const [fetchingModels, setFetchingModels] = useState(false);
+  const [modelsError, setModelsError] = useState('');
   const [myAssets, setMyAssets] = useState<{id:string;name:string;tags:string[];snapshot:Character}[]>(() => load(LS_A, []));
   const [currentId, setCurrentId] = useState<string>(() => { const cs = load<Character[]>(LS_C, PRESETS); return (cs.find(c => c.id === 'preset-4') || cs[0])?.id || ''; });
   const [tab, setTab] = useState('body');
@@ -203,32 +207,27 @@ export default function App() {
     const input = personaInput.trim();
     if (!input) { setNotice('先输入一句话人设，如：民国上海滩女特工，冷艳，能打'); return; }
     let c: Character;
-    if (settings.apiKey) {
-      setBusy('Agent 正在配齐参考参数…');
+    if (settings.apiKey && settings.model) {
+      setBusy(`Agent 正在用 ${providerLabel(settings)} · ${settings.model} 配齐参考参数…`);
       try {
-        const res = await fetch(`${settings.baseUrl.replace(/\/$/,'')}/chat/completions`, {
-          method:'POST', headers:{'Content-Type':'application/json', Authorization:`Bearer ${settings.apiKey}`},
-          body: JSON.stringify({ model: settings.model, messages:[
-            {role:'system',content:'你是专业造型团队。根据一句话人设，只输出JSON，字段：name,tags(array),style,accessory,body{gender,age,faceShape,eyes,skin,height,build,feature,temperament},hair{style,color,length},makeup{style,intensity,lip,brow},costume{outfit,material,color,era},expression{base,intensity},voice{timbre,pitch,rate,accent,emotion},action{posture,gesture,signature},personaLayer{personality,speech,catchphrase,background}。值用中文短词。'},
-            {role:'user',content:input}], response_format:{type:'json_object'} }),
-        });
-        const text = await res.text();
-        if (!res.ok) throw new Error(text);
-        const parsed = JSON.parse(JSON.parse(text).choices[0].message.content);
+        const content = await chatComplete(settings,
+          '你是专业造型团队。根据一句话人设，只输出JSON，字段：name,tags(array),style,accessory,body{gender,age,faceShape,eyes,skin,height,build,feature,temperament},hair{style,color,length},makeup{style,intensity,lip,brow},costume{outfit,material,color,era},expression{base,intensity},voice{timbre,pitch,rate,accent,emotion},action{posture,gesture,signature},personaLayer{personality,speech,catchphrase,background}。值用中文短词。',
+          input);
+        const parsed = JSON.parse(content);
         const base = parsePersonaLocal(input);
         c = { ...base, ...parsed, id: uid(), persona: input, example:false,
           body:{...base.body,...parsed.body}, hair:{...base.hair,...parsed.hair},
           makeup:{...base.makeup,...parsed.makeup}, costume:{...base.costume,...parsed.costume},
           expression:{...base.expression,...parsed.expression}, voice:{...base.voice,...parsed.voice},
           action:{...base.action,...parsed.action}, personaLayer:{...base.personaLayer,...parsed.personaLayer} };
-        setNotice('大模型已配齐参数，三视图已更新。');
+        setNotice(`大模型（${providerLabel(settings)} · ${settings.model}）已配齐参数，三视图已更新。`);
       } catch (e) {
         c = parsePersonaLocal(input);
         setNotice(`大模型调用失败，已用本地规则配齐。错误原文：${String(e).slice(0,300)}`);
       } finally { setBusy(''); }
     } else {
       c = parsePersonaLocal(input);
-      setNotice('本地智能配齐（规则引擎）。设置里填密钥后由大模型生成。');
+      setNotice(settings.apiKey ? '已填密钥但未选文本模型：去设置拉取模型并勾选启用。当前用本地规则配齐。' : '本地智能配齐（规则引擎）。设置里填 GrooRoute 密钥并勾选文本模型后由大模型生成。');
     }
     setChars(cs => [c, ...cs]); setCurrentId(c.id); setGenerated(false); setView('workbench');
   }
@@ -241,23 +240,33 @@ export default function App() {
 
   async function generateImage() {
     if (!current) return;
-    if (!settings.apiKey) { setNotice('当前为示意预览。设置里填图片模型密钥后生成真人三视图定妆图。'); return; }
-    if (!confirm(`将生成 1 张三视图定妆图（模型 ${settings.imageModel}），按供应商单价计费。继续？`)) return;
-    setBusy('正在生成三视图定妆图（1张）…');
+    if (!settings.apiKey) { setNotice('当前为示意预览。设置里填 GrooRoute 密钥并勾选图片模型后生成真人三视图定妆图。'); return; }
+    if (!settings.imageModel) { setNotice('已填密钥但未选图片模型：去设置拉取模型列表并勾选启用一个图片模型。'); setView('settings'); return; }
+    if (!confirm(`将通过 ${providerLabel(settings)} 生成 1 张三视图定妆图（图片模型 ${settings.imageModel}），按供应商单价计费 1 次。继续？`)) return;
+    setBusy(`正在通过 ${providerLabel(settings)} · ${settings.imageModel} 生成三视图定妆图（1张）…`);
     try {
-      const res = await fetch(`${settings.baseUrl.replace(/\/$/,'')}/images/generations`, {
-        method:'POST', headers:{'Content-Type':'application/json', Authorization:`Bearer ${settings.apiKey}`},
-        body: JSON.stringify({ model: settings.imageModel, prompt: compilePrompts(current).image, n: 1, size: '1536x1024' }),
-      });
-      const text = await res.text();
-      if (!res.ok) throw new Error(text);
-      const d = JSON.parse(text).data?.[0];
-      const url = d?.url || (d?.b64_json ? `data:image/png;base64,${d.b64_json}` : '');
-      if (!url) throw new Error(text.slice(0,300));
+      const url = await generateImageUrl(settings, compilePrompts(current).image);
       update(c => { c.imageUrl = url; return c; });
       setNotice('三视图定妆图已生成。');
     } catch (e) { setNotice(`生成失败，错误原文：${String(e).slice(0,400)}`); }
     finally { setBusy(''); }
+  }
+
+  async function pullModels() {
+    if (!settings.apiKey.trim()) { setModelsError('先填密钥，再拉取模型列表。'); return; }
+    setFetchingModels(true); setModelsError('');
+    try {
+      const ids = await fetchModels(settings);
+      setSettings(prev => {
+        const enabledModels = prev.enabledModels.filter(m => ids.includes(m));
+        return { ...prev, availableModels: ids, modelsFetchedAt: Date.now(), enabledModels,
+          model: enabledModels.includes(prev.model) ? prev.model : '',
+          imageModel: enabledModels.includes(prev.imageModel) ? prev.imageModel : '' };
+      });
+      setNotice(`已从 ${providerLabel(settings)} 实时拉取 ${ids.length} 个模型，勾选启用后才能用于生成。`);
+    } catch (e) {
+      setModelsError(`拉取失败，错误原文：${String(e).slice(0,400)}`);
+    } finally { setFetchingModels(false); }
   }
 
   function speak() {
@@ -573,14 +582,66 @@ export default function App() {
 
       {view==='settings' && (
         <main className="page settings">
-          <h2>模型设置</h2>
-          <p className="hint">密钥只存本地浏览器，不上传服务器。填了密钥：一句话大模型配齐、真人三视图图生成；不填：本地规则 + 示意预览。</p>
-          {([['baseUrl','模型服务地址'],['apiKey','密钥'],['model','文本模型'],['imageModel','图片模型']] as [keyof Settings,string][]).map(([k,l])=>(
-            <label key={k} className="set-field">{l}
-              <input type={k==='apiKey'?'password':'text'} value={settings[k]}
-                onChange={e=>setSettings(s=>({...s,[k]:e.target.value}))}/></label>
-          ))}
-          <p className="hint">角色与资产保存在本地浏览器（localStorage），刷新不丢；换设备不互通。</p>
+          <h2>模型供应商</h2>
+          <p className="hint">密钥只存本地浏览器，不上传服务器。填密钥并勾选启用模型后：一句话大模型配齐、真人三视图图生成；不填：本地规则 + 示意预览。模型列表实时拉取供应商最新可用模型，不写死。</p>
+          <div className="provider-cards" role="radiogroup" aria-label="选择供应商">
+            <button className={settings.provider==='grooroute'?'provider-card on':'provider-card'} role="radio" aria-checked={settings.provider==='grooroute'}
+              onClick={()=>setSettings(prev=>normalizeSettings({...prev, provider:'grooroute', baseUrl:GROOROUTE_BASE_URL, availableModels:[], enabledModels:[], model:'', imageModel:''}))}>
+              <strong>GrooRoute</strong><span>预设供应商 · OpenAI 兼容</span><span>{GROOROUTE_BASE_URL}</span>
+            </button>
+            <button className={settings.provider==='custom'?'provider-card on':'provider-card'} role="radio" aria-checked={settings.provider==='custom'}
+              onClick={()=>setSettings(prev=>({...prev, provider:'custom', baseUrl: prev.provider==='custom' ? prev.baseUrl : '', availableModels:[], enabledModels:[], model:'', imageModel:''}))}>
+              <strong>自定义供应商</strong><span>OpenAI 兼容接口</span><span>地址与密钥自己填</span>
+            </button>
+          </div>
+          {settings.provider==='grooroute' && (
+            <p className="hint">还没有 GrooRoute 账号？
+              <a className="signup-btn" href={GROOROUTE_SIGNUP_URL} target="_blank" rel="noreferrer">注册 GrooRoute</a>
+              注册后在控制台创建密钥，填到下面即可。</p>
+          )}
+          {settings.provider==='custom' && (
+            <label className="set-field">模型服务地址（OpenAI 兼容，如 https://api.openai.com/v1）
+              <input type="text" value={settings.baseUrl} placeholder="https://…/v1"
+                onChange={e=>setSettings(prev=>({...prev, baseUrl:e.target.value}))}/></label>
+          )}
+          <label className="set-field">{providerLabel(settings)} 密钥
+            <input type="password" value={settings.apiKey} placeholder="只存本地浏览器"
+              onChange={e=>setSettings(prev=>({...prev, apiKey:e.target.value}))}/></label>
+          <div className="cta-row">
+            <button className="primary" disabled={fetchingModels || !settings.apiKey.trim()} onClick={pullModels}>
+              {fetchingModels ? '正在拉取模型…' : '拉取最新模型列表'}</button>
+            {settings.modelsFetchedAt > 0 && <span className="hint">上次拉取 {new Date(settings.modelsFetchedAt).toLocaleString()} · 共 {settings.availableModels.length} 个 · 已启用 {settings.enabledModels.length} 个</span>}
+          </div>
+          {modelsError && <p className="models-error" role="alert">{modelsError}</p>}
+          {settings.availableModels.length > 0 && (
+            <>
+              <label className="set-field">搜索模型
+                <input type="text" value={modelQ} onChange={e=>setModelQ(e.target.value)} placeholder="输入模型名过滤"/></label>
+              <div className="model-list" aria-label="模型列表，勾选启用">
+                {settings.availableModels.filter(id=>id.toLowerCase().includes(modelQ.trim().toLowerCase())).map(id => (
+                  <label key={id} className="model-row">
+                    <input type="checkbox" checked={settings.enabledModels.includes(id)}
+                      onChange={e=>setSettings(prev=>toggleEnabled(prev, id, e.target.checked))}/>
+                    <span className="model-id">{id}</span>
+                    <span className="badge">{classifyModel(id)==='image' ? '图片' : '文本'}</span>
+                  </label>
+                ))}
+                {settings.availableModels.filter(id=>id.toLowerCase().includes(modelQ.trim().toLowerCase())).length===0 &&
+                  <p className="hint">没有匹配的模型，换个关键词。</p>}
+              </div>
+            </>
+          )}
+          <label className="set-field">文本模型（一句话配齐用，只出已启用）
+            <select value={settings.model} onChange={e=>setSettings(prev=>({...prev, model:e.target.value}))}>
+              <option value="">未选择（用本地规则配齐）</option>
+              {settings.enabledModels.map(id=><option key={id} value={id}>{id}{classifyModel(id)==='image' ? '（图片类）' : ''}</option>)}
+            </select></label>
+          <label className="set-field">图片模型（三视图定妆图用，只出已启用）
+            <select value={settings.imageModel} onChange={e=>setSettings(prev=>({...prev, imageModel:e.target.value}))}>
+              <option value="">未选择（示意预览）</option>
+              {settings.enabledModels.map(id=><option key={id} value={id}>{id}{classifyModel(id)==='text' ? '（文本类）' : ''}</option>)}
+            </select></label>
+          <p className="hint">生成前会确认次数与计费：配齐 1 次文本调用、定妆图 1 张。报错直接显示供应商原文（如额度不足 403）。角色与资产保存在本地浏览器（localStorage），刷新不丢；换设备不互通。</p>
         </main>
       )}
 
