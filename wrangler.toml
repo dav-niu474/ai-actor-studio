@@ -1,0 +1,8 @@
+name = "ai-actor-studio"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-27"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ai-actor-studio-db"
+database_id = "392e7f2b-c306-4a1a-bddc-7847dc9ad7ce"

@@ -9,6 +9,7 @@ import Figure, { type FigureView } from './Figure';
 import type { ThemeProps } from './themes/contract';
 import SpaceTheme from './themes/SpaceTheme';
 import { GROOROUTE_BASE_URL, GROOROUTE_SIGNUP_URL, normalizeSettings, providerLabel, classifyModel, fetchModels, toggleEnabled, chatComplete, generateImageUrl } from './provider';
+import { cloudMe, cloudRegister, cloudLogin, cloudLogout, cloudListCharacters, cloudSyncCharacters, cloudDeleteCharacter, cloudShare, cloudFetchShare, cloudGenerations, cloudRecordGeneration, compressForCloud, type CloudUser, type Generation } from './cloud';
 import { isDataImage, isGeneratedImage, isIdbMarker, loadGeneratedImage, saveGeneratedImage, stripImagesForStorage } from './imageStore';
 
 type View = 'workbench' | 'stage' | 'library' | 'assets' | 'settings';
@@ -84,6 +85,109 @@ export default function App() {
   const [imageGenerating, setImageGenerating] = useState(false);
   const [genPreview, setGenPreview] = useState<{url:string; name:string; persisted:boolean; loadError?:string}|null>(null);
   const persistWarned = useRef(false);
+  // 云端账号与同步（未登录保留本地模式）
+  const [cloudUser, setCloudUser] = useState<CloudUser | null>(null);
+  const [syncState, setSyncState] = useState<'local'|'syncing'|'synced'|'error'>('local');
+  const [authEmail, setAuthEmail] = useState('');
+  const [authPassword, setAuthPassword] = useState('');
+  const [authBusy, setAuthBusy] = useState(false);
+  const [generations, setGenerations] = useState<Generation[]>([]);
+  const [cloudUsage, setCloudUsage] = useState<{used:number;quota:number}|null>(null);
+  const [sharedChar, setSharedChar] = useState<Character | null>(null);
+  const cloudReady = useRef(false);
+
+  async function refreshGenerations() {
+    try { const g = await cloudGenerations(); setGenerations(g.generations);
+      setCloudUsage({ used: g.imageUsedBytes, quota: g.imageQuotaBytes }); } catch { /* 未登录忽略 */ }
+  }
+  async function pullCloud(user: CloudUser) {
+    const { characters: remote } = await cloudListCharacters();
+    if (remote.length) {
+      setChars(local => {
+        const byId = new Map(local.map(c => [c.id, c]));
+        for (const r of remote) {
+          const l = byId.get(r.id);
+          if (!l || (r.updatedAt || 0) >= (l.updatedAt || 0)) byId.set(r.id, r);
+        }
+        const demo = byId.get('preset-4');
+        const rest = [...byId.values()].filter(c => c.id !== 'preset-4');
+        return demo ? [demo, ...rest] : rest;
+      });
+    }
+    cloudReady.current = true;
+    setSyncState('synced');
+    showNotice(`已登录 ${user.email}，云端 ${remote.length} 个角色已同步到本机。`, 'success');
+    refreshGenerations();
+  }
+  useEffect(() => {
+    cloudMe().then(async ({ user }) => {
+      if (user) { setCloudUser(user); await pullCloud(user).catch(e => showNotice(`云端同步失败：${e.message}`, 'error')); }
+    }).catch(() => undefined);
+    const token = new URLSearchParams(location.search).get('share');
+    if (token) cloudFetchShare(token).then(({ character }) => setSharedChar(character))
+      .catch(e => showNotice(`分享链接打开失败：${e.message}`, 'error'));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  // 登录后角色变更自动同步（防抖）
+  useEffect(() => {
+    if (!cloudUser || !cloudReady.current) return;
+    setSyncState('syncing');
+    const t = setTimeout(() => {
+      cloudSyncCharacters(chars).then(() => setSyncState('synced'))
+        .catch(() => setSyncState('error'));
+    }, 1500);
+    return () => clearTimeout(t);
+  }, [chars, cloudUser]);
+
+  async function doAuth(mode: 'login' | 'register') {
+    setAuthBusy(true);
+    try {
+      const { user } = mode === 'register'
+        ? await cloudRegister(authEmail, authPassword) : await cloudLogin(authEmail, authPassword);
+      setCloudUser(user); setAuthPassword('');
+      await pullCloud(user);
+    } catch (e) { showNotice(`${mode === 'register' ? '注册' : '登录'}失败：${e instanceof Error ? e.message : e}`, 'error'); }
+    finally { setAuthBusy(false); }
+  }
+  async function doLogout() {
+    await cloudLogout().catch(() => undefined);
+    cloudReady.current = false; setCloudUser(null); setSyncState('local'); setGenerations([]); setCloudUsage(null);
+    showNotice('已退出登录，回到本地模式（本机数据保留）。');
+  }
+  async function migrateLocalToCloud() {
+    if (!cloudUser) { showNotice('先登录，再一键迁移本地角色上云。', 'error'); return; }
+    setSyncState('syncing');
+    try {
+      // 本地生成图（IndexedDB/data）逐张压缩上云并回填云端地址
+      const prepared: Character[] = [];
+      let images = 0;
+      for (const c of chars) {
+        let imageUrl = c.imageUrl;
+        let dataUrl: string | undefined;
+        if (isIdbMarker(imageUrl)) dataUrl = await loadGeneratedImage(c.id).catch(() => undefined);
+        else if (isDataImage(imageUrl)) dataUrl = imageUrl;
+        if (dataUrl) {
+          const rec = await cloudRecordGeneration({ charId: c.id, kind: 'image', model: '本地迁移', prompt: c.persona || '', dataUrl: await compressForCloud(dataUrl) });
+          if (rec.image) { imageUrl = rec.image.url; images++; }
+        }
+        prepared.push({ ...c, imageUrl: imageUrl && !isIdbMarker(imageUrl) && !isDataImage(imageUrl) ? imageUrl : undefined });
+      }
+      const { saved } = await cloudSyncCharacters(prepared);
+      setChars(prepared);
+      setSyncState('synced'); refreshGenerations();
+      showNotice(`本地迁移完成：${saved} 个角色、${images} 张生成图已上云，换设备登录即可读回。`, 'success');
+    } catch (e) { setSyncState('error'); showNotice(`迁移失败：${e instanceof Error ? e.message : e}`, 'error'); }
+  }
+  async function shareCharacter(c: Character) {
+    if (!cloudUser) { showNotice('分享需要先登录云端账号。已带你到设置登录。', 'error', 'settings'); setView('settings'); return; }
+    try {
+      await cloudSyncCharacters([c]);
+      const { url } = await cloudShare(c.id);
+      const link = location.origin + url;
+      await navigator.clipboard?.writeText(link).catch(() => undefined);
+      showNotice(`「${c.name}」分享链接已复制：${link}（只读公开页，任何人可看）`, 'success');
+    } catch (e) { showNotice(`分享失败：${e instanceof Error ? e.message : e}`, 'error'); }
+  }
 
   const [busy, setBusy] = useState('');
   const [generated, setGenerated] = useState(false);
@@ -317,6 +421,18 @@ export default function App() {
       setGenerated(true);
       setGenPreview({ url, name: targetName, persisted,
         loadError: loadable ? undefined : '供应商返回了图片地址，但浏览器加载不出来（可能是地址过期、需登录或跨域拦截）。点「下载/打开原图」试试，或换图片模型重新生成。' });
+      if (loadable && cloudUser) {
+        try {
+          const rec = await cloudRecordGeneration({ charId: targetId, kind: 'image', model: settings.imageModel,
+            prompt: compilePrompts(current).image, dataUrl: await compressForCloud(url) });
+          if (rec.image) {
+            const cloudUrl = rec.image.url;
+            setChars(cs => cs.map(c => c.id === targetId ? { ...c, imageUrl: cloudUrl } : c));
+            setGenPreview(p => p ? { ...p, url: cloudUrl } : p);
+            refreshGenerations();
+          }
+        } catch (e) { showNotice(`定妆图已生成并存本地，但上云失败：${e instanceof Error ? e.message : e}`, 'error'); }
+      }
       if (loadable && persisted) showNotice('三视图定妆图已生成并保存，大图预览已打开，工作台与舞台主图也已替换。', 'success');
       else if (loadable) showNotice('定妆图已生成并显示，但保存到本地失败：请在预览里立即下载备份，刷新后可能消失。', 'error');
       else showNotice('供应商已返回，但图片加载不出来，已打开预览说明原因，未冒充成功。', 'error');
@@ -524,6 +640,8 @@ export default function App() {
         <nav>
           {([['workbench','三视图工作台'],['stage','360° 多视角舞台'],['assets',`参考素材库 ${visibleAssets.length}`],['library','我的角色'],['settings','设置']] as [View,string][]).map(([v,l]) =>
             <button key={v} className={view===v?'nav on':'nav'} onClick={()=>setView(v)}>{l}</button>)}
+          <button className="nav" onClick={()=>setView('settings')} title="账号与云同步">
+            {cloudUser ? `${cloudUser.email} · ${syncState==='synced'?'已同步':syncState==='syncing'?'同步中…':'同步失败'}` : '登录 / 云同步'}</button>
         </nav>
       </header>
       {notice && <div className={`toast toast-${notice.kind}`} role={notice.kind==='error'?'alert':'status'}>
@@ -666,7 +784,8 @@ export default function App() {
                     <button onClick={()=>{setCurrentId(c.id);setView('stage');setAutoRotate(true);}}>360° 多视角舞台</button>
                     <button onClick={()=>{const n=JSON.parse(JSON.stringify(c));n.id=uid();n.name+=' 副本';n.example=false;setChars(cs=>[n,...cs]);}}>复制</button>
                     <button onClick={()=>{setMyAssets(a=>[{id:uid(),name:c.name,tags:c.tags,snapshot:JSON.parse(JSON.stringify(c))},...a]);setNotice('已存入我的资产。');}}>存资产</button>
-                    {!c.example && <button className="danger" onClick={()=>{if(confirm('删除该角色？'))setChars(cs=>cs.filter(x=>x.id!==c.id));}}>删除</button>}
+                    <button onClick={()=>shareCharacter(c)}>分享</button>
+                    {!c.example && <button className="danger" onClick={()=>{if(confirm('删除该角色？')){setChars(cs=>cs.filter(x=>x.id!==c.id)); if(cloudUser) cloudDeleteCharacter(c.id).catch(()=>undefined);}}}>删除</button>}
                   </div>
                 </div>
               </article>))}
@@ -676,6 +795,32 @@ export default function App() {
 
       {view==='settings' && (
         <main className="page settings">
+          <h2>账号与云同步</h2>
+          {cloudUser ? <>
+            <p className="hint">已登录 {cloudUser.email} · 同步状态：{syncState==='synced'?'已同步':syncState==='syncing'?'同步中…':'同步失败，检查网络后改动任意参数会重试'}。角色自动同步到云端，生成图自动上云（单图上限 4MB、每账号配额 50MB，D1 免费整库 500MB）。供应商密钥仍只存本地浏览器，不上传服务器。</p>
+            <div className="cta-row">
+              <button className="primary" onClick={migrateLocalToCloud}>一键迁移本地角色与生成图上云</button>
+              <button onClick={()=>{refreshGenerations();}}>刷新生成记录</button>
+              <button onClick={doLogout}>退出登录</button>
+            </div>
+            {cloudUsage && <p className="hint">云端图片已用 {(cloudUsage.used/1048576).toFixed(1)}MB / {(cloudUsage.quota/1048576).toFixed(0)}MB</p>}
+            {generations.length > 0 && <div className="model-list" aria-label="生成记录">
+              {generations.map(g => <div key={g.id} className="model-row">
+                {g.image_id && <img src={`/api/images/${g.image_id}`} alt="生成图" style={{width:64,height:64,objectFit:'cover',borderRadius:8}}/>}
+                <span className="model-id">{new Date(g.created_at).toLocaleString()} · {g.model || g.kind}</span>
+                <span className="badge">{g.kind}</span></div>)}
+            </div>}
+          </> : <>
+            <p className="hint">未登录为本地模式：角色与生成图只存本浏览器。注册云端账号后，角色、生成记录、生成图云端保存，换设备登录读回，还能生成只读分享链接。供应商密钥仍只存本地浏览器，不上传服务器。</p>
+            <label className="set-field">邮箱
+              <input type="email" value={authEmail} onChange={e=>setAuthEmail(e.target.value)} placeholder="you@example.com" autoComplete="email"/></label>
+            <label className="set-field">密码（至少 8 位）
+              <input type="password" value={authPassword} onChange={e=>setAuthPassword(e.target.value)} placeholder="设置或输入密码" autoComplete="current-password"/></label>
+            <div className="cta-row">
+              <button className="primary" disabled={authBusy} onClick={()=>doAuth('login')}>{authBusy?'处理中…':'登录'}</button>
+              <button disabled={authBusy} onClick={()=>doAuth('register')}>注册新账号</button>
+            </div>
+          </>}
           <h2>模型供应商</h2>
           <p className="hint">密钥只存本地浏览器，不上传服务器。填密钥并勾选启用模型后：一句话大模型配齐、真人三视图图生成；不填：本地规则 + 示意预览。模型列表实时拉取供应商最新可用模型，不写死。</p>
           <div className="provider-cards" role="radiogroup" aria-label="选择供应商">
@@ -744,7 +889,7 @@ export default function App() {
               <option value="">未选择（示意预览）</option>
               {settings.enabledModels.map(id=><option key={id} value={id}>{id}{classifyModel(id)==='text' ? '（文本类）' : ''}</option>)}
             </select></label>
-          <p className="hint">生成前会确认次数与计费：配齐 1 次文本调用、定妆图 1 张。报错直接显示供应商原文（如额度不足 403）。角色与资产保存在本地浏览器（localStorage），刷新不丢；换设备不互通。</p>
+          <p className="hint">生成前会确认次数与计费：配齐 1 次文本调用、定妆图 1 张。报错直接显示供应商原文（如额度不足 403）。未登录时角色保存在本地浏览器；登录后自动同步云端，换设备登录读回。</p>
         </main>
       )}
 
@@ -812,6 +957,20 @@ export default function App() {
         </div>, document.body);
       })()}
 
+      {sharedChar && createPortal(
+        <div className="modal gen-preview" role="dialog" aria-label="分享角色">
+          <div className="modal-box gen-preview-box">
+            <h3>{sharedChar.name} · 分享角色（只读）</h3>
+            {sharedChar.imageUrl && <img className="gen-preview-img" src={sharedChar.imageUrl} alt={sharedChar.name}/>}
+            <p>{sharedChar.persona}</p>
+            <div className="tags">{(sharedChar.tags||[]).map(t=><span key={t}>{t}</span>)}</div>
+            <p className="hint">{lookText(sharedChar)}</p>
+            <div className="cta-row">
+              <button className="primary" onClick={()=>{const copy={...JSON.parse(JSON.stringify(sharedChar)),id:uid(),name:sharedChar.name+'（分享导入）',example:false}; setChars(cs=>[copy,...cs]); setCurrentId(copy.id); setSharedChar(null); setView('workbench'); showNotice('已导入到我的角色，可继续定妆。','success');}}>导入到我的角色</button>
+              <button onClick={()=>{setSharedChar(null); history.replaceState(null,'',location.pathname);}}>关闭</button>
+            </div>
+          </div>
+        </div>, document.body)}
       {genPreview && createPortal(
         <div className="modal gen-preview" onClick={()=>setGenPreview(null)} role="dialog" aria-label="生成定妆图预览">
           <div className="modal-box gen-preview-box" onClick={e=>e.stopPropagation()}>

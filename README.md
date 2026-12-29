@@ -30,8 +30,18 @@ npm run dev     # 开发
 npm run build   # 构建（tsc + vite）
 ```
 
-数据保存在本地浏览器（localStorage），刷新不丢；换设备不互通。静态站点，部署于 Cloudflare Pages。
+未登录为本地模式（localStorage + IndexedDB）。登录云端账号后，角色、生成记录、生成图同步到云端，换设备登录读回，并可生成只读分享链接；本地存量可一键迁移上云。
+
+## 后端服务
+
+Cloudflare Pages Functions API（`functions/api/`）+ D1 数据库（`schema.sql`），不用 R2、不绑卡，生成图分块存 D1：
+
+- 账号：邮箱 + 密码（PBKDF2 哈希），会话令牌哈希存库，HttpOnly Cookie
+- 云端角色库增删改查、自动同步、本地一键迁移、只读分享链接（`/?share=…`）
+- 生成记录与生成图云端保存回显；接口鉴权 + 按用户隔离，分享图仅在角色公开时可读
+- 上限明示：单图 4MB（前端先压缩至最长边 1920 JPEG），每账号图片配额 50MB，D1 免费整库 500MB
+- 供应商 Key 只存用户浏览器，绝不上传服务器；服务器清洗角色 JSON 中的密钥字段
 
 ## 技术栈
 
-Vite + React + TypeScript，Cloudflare Pages 静态部署。
+Vite + React + TypeScript，Cloudflare Pages + Pages Functions + D1。
