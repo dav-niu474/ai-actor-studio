@@ -2195,6 +2195,106 @@ const batch12Assets: Asset[] = [
   })),
 ];
 
+/* ================= 第十三批：姿势32白模+深度派生（手势/抱臂/托腮/站姿各8）+ 角色卡32（色卡前八分类各4） =================
+   8 表切图逐格看图核对。姿势与存量色卡同名同分类合并（手势色卡26/抱臂16/托腮16/站姿15），深度图由白模程序化派生；
+   角色卡与存量同基名合并（国风雅韵/都市职场/幻想立绘/法式复古/街头潮酷/礼服派对/甜美哥特/学院制服，色卡31-35），
+   取 card-seed/preset 存量名优先、exp-character 存量名补足。全部自生成，不复制、不复用冒充；偏差见批次 manifest。 */
+const BATCH13_POSES: PoseTuple[] = [
+  ['pose-b13-gesture-front','手势姿势 · 正面视角','/assets/pose-b13-gesture-front.webp','手势','全身单人·标准','正面','gesture','手势丰富'],
+  ['pose-b13-gesture-34','手势姿势 · 斜前视角','/assets/pose-b13-gesture-34.webp','手势','全身单人·标准','斜前','gesture','手势丰富'],
+  ['pose-b13-gesture-side','手势姿势 · 侧面视角','/assets/pose-b13-gesture-side.webp','手势','全身单人·标准','侧面','gesture','手势丰富'],
+  ['pose-b13-gesture-back','手势姿势 · 背面视角','/assets/pose-b13-gesture-back.webp','手势','全身单人·标准','背面','gesture','手势丰富'],
+  ['pose-b13-gesture-top','手势姿势 · 俯视视角','/assets/pose-b13-gesture-top.webp','手势','上半身单人','俯视','gesture','手势丰富'],
+  ['pose-b13-gesture-tap','指尖轻叩','/assets/pose-b13-gesture-tap.webp','手势','全身单人·标准','正面','gesture','指尖轻叩'],
+  ['pose-b13-gesture-shrug','摊手无奈','/assets/pose-b13-gesture-shrug.webp','手势','全身单人·标准','正面','gesture','摊手'],
+  ['pose-b13-gesture-tea','端杯品茗','/assets/pose-b13-gesture-tea.webp','手势','全身单人·标准','正面','gesture','端杯品茗'],
+  ['pose-b13-arms-front','抱臂姿势 · 正面视角','/assets/pose-b13-arms-front.webp','抱臂','全身单人·标准','正面','posture','抱臂而立'],
+  ['pose-b13-arms-34','抱臂姿势 · 斜前视角','/assets/pose-b13-arms-34.webp','抱臂','全身单人·标准','斜前','posture','抱臂而立'],
+  ['pose-b13-arms-side','抱臂姿势 · 侧面视角','/assets/pose-b13-arms-side.webp','抱臂','全身单人·标准','侧面','posture','抱臂而立'],
+  ['pose-b13-arms-back','抱臂姿势 · 背面视角','/assets/pose-b13-arms-back.webp','抱臂','全身单人·标准','背面','posture','抱臂而立'],
+  ['pose-b13-arms-top','抱臂姿势 · 俯视视角','/assets/pose-b13-arms-top.webp','抱臂','上半身单人','俯视','posture','抱臂而立'],
+  ['pose-b13-arms-defiant','双手抱臂挑衅','/assets/pose-b13-arms-defiant.webp','抱臂','全身单人·标准','正面','gesture','双手抱臂'],
+  ['pose-b13-arms-front06','抱臂·正面·06','/assets/pose-b13-arms-front06.webp','抱臂','上半身单人','正面','posture','抱臂而立'],
+  ['pose-b13-arms-34-07','抱臂·斜前·07','/assets/pose-b13-arms-34-07.webp','抱臂','上半身单人','斜前','posture','抱臂而立'],
+  ['pose-b13-chin-front','托腮姿势 · 正面视角','/assets/pose-b13-chin-front.webp','托腮','全身单人·标准','正面','gesture','托腮'],
+  ['pose-b13-chin-34','托腮姿势 · 斜前视角','/assets/pose-b13-chin-34.webp','托腮','全身单人·标准','斜前','gesture','托腮'],
+  ['pose-b13-chin-side','托腮姿势 · 侧面视角','/assets/pose-b13-chin-side.webp','托腮','全身单人·标准','侧面','gesture','托腮'],
+  ['pose-b13-chin-back','托腮姿势 · 背面视角','/assets/pose-b13-chin-back.webp','托腮','全身单人·标准','背面','gesture','托腮'],
+  ['pose-b13-chin-top','托腮姿势 · 俯视视角','/assets/pose-b13-chin-top.webp','托腮','上半身单人','俯视','gesture','托腮'],
+  ['pose-b13-chin-scrutinize','托下巴审视','/assets/pose-b13-chin-scrutinize.webp','托腮','全身单人·标准','正面','gesture','托下巴'],
+  ['pose-b13-chin-front06','托腮·正面·06','/assets/pose-b13-chin-front06.webp','托腮','上半身单人','正面','gesture','托腮'],
+  ['pose-b13-chin-34-07','托腮·斜前·07','/assets/pose-b13-chin-34-07.webp','托腮','上半身单人','斜前','gesture','托腮'],
+  ['pose-b13-stand-front','站姿姿势 · 正面视角','/assets/pose-b13-stand-front.webp','站姿','全身单人·标准','正面','posture','挺拔站姿'],
+  ['pose-b13-stand-34','站姿姿势 · 斜前视角','/assets/pose-b13-stand-34.webp','站姿','全身单人·标准','斜前','posture','挺拔站姿'],
+  ['pose-b13-stand-side','站姿姿势 · 侧面视角','/assets/pose-b13-stand-side.webp','站姿','全身单人·标准','侧面','posture','挺拔站姿'],
+  ['pose-b13-stand-back','站姿姿势 · 背面视角','/assets/pose-b13-stand-back.webp','站姿','全身单人·标准','背面','posture','挺拔站姿'],
+  ['pose-b13-stand-top','站姿姿势 · 俯视视角','/assets/pose-b13-stand-top.webp','站姿','上半身单人','俯视','posture','挺拔站姿'],
+  ['pose-b13-stand-front06','站姿·正面·06','/assets/pose-b13-stand-front06.webp','站姿','全身单人·标准','正面','posture','挺拔站姿'],
+  ['pose-b13-stand-34-07','站姿·斜前·07','/assets/pose-b13-stand-34-07.webp','站姿','全身单人·标准','斜前','posture','挺拔站姿'],
+  ['pose-b13-stand-side08','站姿·侧面·08','/assets/pose-b13-stand-side08.webp','站姿','全身单人·标准','侧面','posture','挺拔站姿'],
+];
+const BATCH13_CARDS: Card7[] = [
+  { id:'card-b13-suqingluan', name:'苏青鸾 · 古装/江湖/女侠', cat:'国风雅韵', persona:'苏青鸾，江湖女侠，墨绿交领劲装高马尾佩剑，快意恩仇', outfit:'古装劲装', material:'棉麻', color:'墨绿', era:'古代', hair:['高马尾','深棕','超长'], makeup:['清透日常',40,'豆沙','英气剑眉'], temp:'英气', voice:'御姐音', accessory:'佩剑', style:'国风水墨', colors:['#1f4636','#2e5a44','#e8e4da','#3d2a1e','#8a6d3b'], en:'jianghu swordswoman in dark green martial hanfu, high ponytail, sheathed sword' },
+  { id:'card-b13-jianghu-swordsman', name:'江湖侠客 · 古装/江湖/英气', cat:'国风雅韵', persona:'江湖侠客，墨绿侠客装乌黑高马尾佩剑，仗剑天涯', outfit:'侠客装', material:'棉麻', color:'墨绿', era:'古代', hair:['高马尾','乌黑','超长'], makeup:['男士修容',20,'无','英气剑眉'], temp:'英气', voice:'清澈少年音', accessory:'佩剑', style:'国风水墨', colors:['#1f4636','#24382e','#17171c','#8a6d3b','#7a7f8a'], en:'wandering swordsman in dark green robe, black high ponytail, sword at waist' },
+  { id:'card-b13-imperial-consort', name:'宫廷贵妃 · 古装/宫廷/妩媚', cat:'国风雅韵', persona:'宫廷贵妃，正红金绣宫装盘发金步摇，妩媚藏锋', outfit:'宫装', material:'刺绣锦缎', color:'正红', era:'古代', hair:['盘发','乌黑','中长'], makeup:['花钿妆',60,'正红','弯月眉'], temp:'妩媚', voice:'御姐音', accessory:'步摇', style:'电影胶片', colors:['#a51f2d','#c8102e','#c9a45c','#f5efe0','#5e1f2a'], en:'imperial noble consort in red gold-embroidered palace gown, updo with gold hairpins' },
+  { id:'card-b13-taoist-master', name:'道士高人 · 古装/道士/神秘', cat:'国风雅韵', persona:'道士高人，雾灰道袍银白发髻持拂尘，仙风道骨', outfit:'道袍', material:'棉麻', color:'雾灰', era:'古代', hair:['盘发','银白','中长'], makeup:['素颜',10,'无','自然眉'], temp:'神秘', voice:'沧桑大叔音', accessory:'拂尘', style:'国风水墨', colors:['#9aa0a8','#c8ccd2','#e8e4da','#2a2a30','#8a5a3a'], en:'taoist master in mist-grey robe, silver-white topknot, holding horsetail whisk' },
+  { id:'card-b13-lu-zeming', name:'陆则明 · 现代/总裁/腹黑', cat:'都市职场', persona:'陆则明，藏青三件套西装侧分油头，沉稳腹黑的集团总裁', outfit:'西装套装', material:'羊毛', color:'藏青', era:'现代', hair:['侧分油头','乌黑','短发'], makeup:['男士修容',20,'无','英气剑眉'], temp:'霸气', voice:'磁性男低音', accessory:'腕表', style:'写实摄影', colors:['#1c2a4a','#16233e','#ffffff','#17171c','#b8bcc4'], en:'corporate CEO man in navy three-piece suit, slicked side-part hair' },
+  { id:'card-b13-astronaut', name:'宇航员 · 科幻/太空/沉稳', cat:'都市职场', persona:'宇航员，月白宇航服背包系统乌黑寸头，沉稳可靠', outfit:'宇航服', material:'机能面料', color:'月白', era:'未来科幻', hair:['寸头','乌黑','短发'], makeup:['男士修容',15,'无','英气剑眉'], temp:'阳光', voice:'磁性男低音', accessory:'头盔', style:'写实摄影', colors:['#ffffff','#c8ccd2','#7a7f8a','#2a2a30','#c8102e'], en:'astronaut man in white spacesuit with backpack unit and helmet in breakdown' },
+  { id:'card-b13-rural-teacher', name:'乡村教师 · 现代/乡村/温柔', cat:'都市职场', persona:'乡村教师，月白针织毛衣配长裙深棕低马尾抱书，温柔坚定', outfit:'毛衣休闲', material:'针织', color:'月白', era:'现代', hair:['低马尾','深棕','长发'], makeup:['素颜',10,'裸粉','自然眉'], temp:'温柔', voice:'温柔治愈音', accessory:'书本', style:'水彩', colors:['#f5efe0','#e8ddc8','#d9c8a8','#3d2a1e','#7fae8e'], en:'rural schoolteacher woman in cream knit sweater and long skirt, low ponytail, holding book' },
+  { id:'card-b13-police-captain', name:'刑警队长 · 现代/刑侦/英气', cat:'都市职场', persona:'刑警队长，雾灰风衣乌黑低马尾持文件夹，雷厉风行', outfit:'风衣', material:'棉麻', color:'雾灰', era:'现代', hair:['低马尾','乌黑','长发'], makeup:['清透日常',30,'豆沙','英气剑眉'], temp:'英气', voice:'御姐音', accessory:'文件夹', style:'电影胶片', colors:['#9aa0a8','#c8ccd2','#17171c','#2a2a30','#e8e4da'], en:'criminal police captain woman in grey trench coat, low ponytail, holding folder' },
+  { id:'card-b13-elf-princess', name:'精灵公主 · 幻想/精灵/清冷', cat:'幻想立绘', persona:'精灵公主，月白精灵长裙银白超长直发尖耳，清冷出尘', outfit:'精灵长裙', material:'薄纱', color:'月白', era:'幻想', hair:['长直发','银白','超长'], makeup:['韩式水光',40,'蜜桃','平眉'], temp:'清冷', voice:'温柔治愈音', accessory:'珍珠发箍', style:'梦幻柔焦', colors:['#f5f2ea','#e8e2d4','#c9a45c','#d9d9d9','#ffffff'], en:'elven princess, silver-white extra-long straight hair, pointed ears, moon-white elf gown' },
+  { id:'card-b13-magic-student', name:'魔法学院少女 · 幻想/魔法/阳光', cat:'幻想立绘', persona:'魔法学院少女，藏青魔法袍栗色双马尾持魔杖，阳光冒失', outfit:'魔法袍', material:'羊毛', color:'藏青', era:'幻想', hair:['双马尾','栗色','长发'], makeup:['清透日常',30,'蜜桃','自然眉'], temp:'阳光', voice:'甜美萝莉音', accessory:'魔杖', style:'日系动漫', colors:['#1c2a4a','#16233e','#c9a45c','#ffffff','#6b4226'], en:'magic academy young woman in navy robe, chestnut twin tails, holding wand' },
+  { id:'card-b13-mecha-pilot', name:'机甲驾驶员 · 科幻/机甲/坚毅', cat:'幻想立绘', persona:'机甲驾驶员，雾灰机甲战衣酒红短发，冷静坚毅', outfit:'机甲战衣', material:'金属机能面料', color:'雾灰', era:'未来科幻', hair:['短发','酒红','短发'], makeup:['清透日常',25,'豆沙','英气剑眉'], temp:'英气', voice:'御姐音', accessory:'头戴耳机', style:'3D渲染', colors:['#9aa0a8','#5a6270','#17171c','#6e1423','#c8102e'], en:'mecha pilot woman in grey futuristic pilot suit, wine-red short hair' },
+  { id:'card-b13-fantasy-01', name:'窗边英气·幻想立绘01 · 幻想立绘/幻想长袍', cat:'幻想立绘', persona:'窗边英气，青金幻想长袍古风发髻，英气逼人', outfit:'幻想长袍', material:'刺绣锦缎', color:'青绿', era:'幻想', hair:['盘发','乌黑','中长'], makeup:['国风雅韵',45,'豆沙','柳叶眉'], temp:'英气', voice:'御姐音', accessory:'金簪', style:'写实摄影', colors:['#1f6f6b','#2e8a84','#c9a45c','#f5efe0','#1c2a4a'], en:'fantasy heroine in teal gold-embroidered long robe, classical updo bun' },
+  { id:'card-b13-warlord', name:'民国军阀 · 民国/军阀/霸气', cat:'法式复古', persona:'民国军阀，玄黑军阀装乌黑背头长靴，笑里藏刀', outfit:'军阀装', material:'羊毛', color:'玄黑', era:'民国', hair:['背头','乌黑','短发'], makeup:['男士修容',25,'无','英气剑眉'], temp:'霸气', voice:'沧桑大叔音', accessory:'皮手套', style:'复古港风', colors:['#17171c','#2a2a30','#3a2e22','#8a6d3b','#b8bcc4'], en:'Republican-era warlord man in black military uniform and boots, slicked-back hair' },
+  { id:'card-b13-hk-singer', name:'港风舞女 · 年代/港风/魅惑', cat:'法式复古', persona:'港风舞女，正红连衣裙乌黑大波浪红唇，风情万种', outfit:'连衣裙', material:'丝绸', color:'正红', era:'年代怀旧', hair:['大波浪','乌黑','长发'], makeup:['复古红唇',80,'正红','柳叶眉'], temp:'妩媚', voice:'御姐音', accessory:'珍珠耳环', style:'复古港风', colors:['#c8102e','#a51f2d','#6e1423','#f2c9c9','#17171c'], en:'1990s Hong Kong dance-hall singer in red dress, black big waves, red lipstick' },
+  { id:'card-b13-french-01', name:'舞台梦幻·法式复古01 · 法式复古/复古茶歇裙', cat:'法式复古', persona:'舞台梦幻，藕粉碎花复古茶歇裙空气刘海长发，梦幻甜美', outfit:'复古茶歇裙', material:'雪纺', color:'藕粉', era:'复古', hair:['空气刘海长发','乌黑','长发'], makeup:['法式复古',45,'蜜桃','自然眉'], temp:'梦幻', voice:'温柔治愈音', accessory:'珍珠耳环', style:'写实摄影', colors:['#f6cdd8','#ee9db4','#f5efe0','#d9a7b8','#ffffff'], en:'woman in blush-pink floral French retro tea dress, long hair with airy bangs' },
+  { id:'card-b13-french-02', name:'黄昏清冷·法式复古02 · 法式复古/复古茶歇裙', cat:'法式复古', persona:'黄昏清冷，鼠尾草绿复古茶歇裙法式卷发，清冷优雅', outfit:'复古茶歇裙', material:'棉质', color:'鼠尾草绿', era:'复古', hair:['大波浪','深棕','中长'], makeup:['法式复古',50,'豆沙','自然眉'], temp:'清冷', voice:'温柔治愈音', accessory:'腕表', style:'写实摄影', colors:['#8fae94','#6d8a72','#ffffff','#d9c8a8','#3d2a1e'], en:'woman in sage-green French retro tea dress with white collar, French wavy hair' },
+  { id:'card-b13-cyber-hacker', name:'赛博黑客少女 · 科幻/赛博/神秘', cat:'街头潮酷', persona:'赛博黑客少女，玄黑赛博机能装雾蓝狼尾挂耳机，神秘酷飒', outfit:'赛博装', material:'机能面料', color:'玄黑', era:'未来科幻', hair:['狼尾','雾蓝','中长'], makeup:['烟熏',65,'浆果色','平眉'], temp:'神秘', voice:'清亮少女音', accessory:'头戴耳机', style:'赛博霓虹', colors:['#8fb4d9','#17171c','#2a2a30','#b8bcc4','#d6e4f0'], en:'cyber hacker young woman, mist-blue wolf cut, black techwear, headphones' },
+  { id:'card-b13-esports', name:'电竞少年 · 现代/电竞/阳光', cat:'街头潮酷', persona:'电竞少年，玄黑卫衣工装裤奶茶棕狼尾戴耳机，意气风发', outfit:'卫衣街头', material:'棉麻', color:'玄黑', era:'现代', hair:['狼尾','奶茶棕','中长'], makeup:['素颜',10,'无','自然眉'], temp:'阳光', voice:'清澈少年音', accessory:'头戴耳机', style:'赛博霓虹', colors:['#b08d57','#17171c','#2a2a30','#9aa0a8','#e8e4da'], en:'esports young man in black hoodie and cargo pants, milk-tea brown wolf cut, gaming headphones' },
+  { id:'card-b13-street-01', name:'海边沉静·街头潮酷01 · 街头潮酷/机能夹克套装', cat:'街头潮酷', persona:'海边沉静，军绿机能夹克套装法式卷发，沉静酷飒', outfit:'机能夹克套装', material:'机能面料', color:'军绿', era:'现代', hair:['大波浪','深棕','长发'], makeup:['清透日常',35,'豆沙','自然眉'], temp:'沉静', voice:'御姐音', accessory:'斜挎包', style:'写实摄影', colors:['#5a6248','#454e38','#17171c','#d9d2c0','#b8b0a0'], en:'woman in olive techwear jacket set, French wavy hair' },
+  { id:'card-b13-street-02', name:'舞台娇俏·街头潮酷02 · 街头潮酷/机能夹克套装', cat:'街头潮酷', persona:'舞台娇俏，黑粉机能夹克套装低盘发，娇俏甜酷', outfit:'机能夹克套装', material:'机能面料', color:'黑粉', era:'现代', hair:['低盘发','乌黑','中长'], makeup:['清透日常',40,'蜜桃','平眉'], temp:'娇俏', voice:'清亮少女音', accessory:'斜挎包', style:'写实摄影', colors:['#17171c','#f28bb4','#f6c6d4','#e8e4da','#2a2a30'], en:'woman in black-pink techwear jacket set, low bun' },
+  { id:'card-b13-idol-singer', name:'偶像歌手 · 现代/舞台/甜美', cat:'礼服派对', persona:'偶像歌手，藕粉薄纱晚礼服奶茶棕羊毛卷持麦克风，光芒四射', outfit:'晚礼服', material:'薄纱', color:'藕粉', era:'现代', hair:['羊毛卷','奶茶棕','中长'], makeup:['韩式水光',50,'玫红','平眉'], temp:'甜美', voice:'甜美萝莉音', accessory:'麦克风', style:'韩系清新', colors:['#f6cdd8','#ee9db4','#f5e6da','#ffffff','#b08d57'], en:'idol singer in blush-pink tulle evening gown, milk-tea wool curls, holding microphone' },
+  { id:'card-b13-gala-01', name:'夜色飒爽·礼服派对01 · 礼服派对/晚礼服', cat:'礼服派对', persona:'夜色飒爽，藏青缎面开衩晚礼服低盘发，飒爽贵气', outfit:'晚礼服', material:'缎面', color:'藏青', era:'现代', hair:['低盘发','乌黑','中长'], makeup:['精致晚宴',60,'豆沙','柳叶眉'], temp:'飒爽', voice:'御姐音', accessory:'手拿包', style:'写实摄影', colors:['#1c2a4a','#16233e','#b8c8d8','#e8e8e6','#d9c8a8'], en:'woman in navy satin evening gown with slit, low bun' },
+  { id:'card-b13-gala-02', name:'海边慵懒·礼服派对02 · 礼服派对/晚礼服', cat:'礼服派对', persona:'海边慵懒，香槟金亮片晚礼服乌黑长直发，慵懒闪耀', outfit:'晚礼服', material:'亮片', color:'香槟金', era:'现代', hair:['长直发','乌黑','长发'], makeup:['精致晚宴',55,'蜜桃','自然眉'], temp:'慵懒', voice:'御姐音', accessory:'金耳环', style:'写实摄影', colors:['#d9bc7a','#c9a45c','#f5efe0','#e8ddc8','#8a6d3b'], en:'woman in champagne-gold sequin evening gown, long straight black hair' },
+  { id:'card-b13-gala-03', name:'舞台灵动·礼服派对03 · 礼服派对/晚礼服', cat:'礼服派对', persona:'舞台灵动，酒红丝绒晚礼服银白短发，灵动贵气', outfit:'晚礼服', material:'丝绒', color:'酒红', era:'现代', hair:['短发','银白','短发'], makeup:['精致晚宴',60,'正红','柳叶眉'], temp:'灵动', voice:'御姐音', accessory:'手拿包', style:'写实摄影', colors:['#6e1423','#4a0e18','#d9a7b8','#17171c','#f5efe0'], en:'woman in burgundy velvet evening gown, silver-white short hair' },
+  { id:'card-b13-scavenger', name:'末世拾荒者 · 科幻/末世/忧郁', cat:'甜美哥特', persona:'末世拾荒者，墨绿机能服战术背心深棕编发背包，忧郁坚韧', outfit:'机能服', material:'机能面料', color:'墨绿', era:'近未来', hair:['编发','深棕','长发'], makeup:['清透日常',20,'裸粉','英气剑眉'], temp:'忧郁', voice:'御姐音', accessory:'背包', style:'厚涂原画', colors:['#5a6248','#6d7a52','#17171c','#6b4a2f','#7a6a52'], en:'post-apocalyptic scavenger woman in olive techwear with vest and backpack, long braid' },
+  { id:'card-b13-gothic-01', name:'街角娇俏·甜美哥特01 · 甜美哥特/哥特洛丽塔裙', cat:'甜美哥特', persona:'街角娇俏，黑白哥特洛丽塔裙银白短发蕾丝头饰，娇俏甜美', outfit:'哥特洛丽塔裙', material:'蕾丝', color:'黑白', era:'复古', hair:['短发','银白','短发'], makeup:['甜美哥特',50,'蜜桃','平眉'], temp:'娇俏', voice:'甜美萝莉音', accessory:'蕾丝头饰', style:'写实摄影', colors:['#ffffff','#f0ead8','#17171c','#b8bcc4','#0d0d10'], en:'woman in black-white gothic lolita dress, silver-white short hair, lace headdress' },
+  { id:'card-b13-gothic-02', name:'晨光英气·甜美哥特02 · 甜美哥特/哥特洛丽塔裙', cat:'甜美哥特', persona:'晨光英气，黑红哥特洛丽塔裙齐肩短发，英气神秘', outfit:'哥特洛丽塔裙', material:'蕾丝', color:'黑红', era:'复古', hair:['短发','乌黑','短发'], makeup:['甜美哥特',55,'豆沙','平眉'], temp:'英气', voice:'清亮少女音', accessory:'蝴蝶结发饰', style:'写实摄影', colors:['#17171c','#c8102e','#6e1423','#e8ddc8','#2a2a30'], en:'woman in black-red gothic lolita dress, shoulder-length black hair' },
+  { id:'card-b13-gothic-03', name:'夜色梦幻·甜美哥特03 · 甜美哥特/哥特洛丽塔裙', cat:'甜美哥特', persona:'夜色梦幻，黑紫哥特洛丽塔裙乌黑大波浪，梦幻神秘', outfit:'哥特洛丽塔裙', material:'蕾丝', color:'黑紫', era:'复古', hair:['大波浪','乌黑','长发'], makeup:['甜美哥特',60,'豆沙','平眉'], temp:'梦幻', voice:'温柔治愈音', accessory:'紫色蝴蝶结', style:'写实摄影', colors:['#17171c','#4a145e','#8a5ab8','#b388d9','#0d0d10'], en:'woman in black-purple gothic lolita dress, black big waves' },
+  { id:'card-b13-top-student', name:'校园学霸少女 · 现代/校园/甜美', cat:'学院制服', persona:'校园学霸少女，藏青校服格裙乌黑高马尾抱书，甜美明亮', outfit:'校服', material:'棉麻', color:'藏青', era:'现代', hair:['高马尾','乌黑','超长'], makeup:['日系透明感',35,'蜜桃','平眉'], temp:'甜美', voice:'清亮少女音', accessory:'书本', style:'韩系清新', colors:['#1c2a4a','#ffffff','#c8102e','#2a3448','#17171c'], en:'academy young woman in navy uniform and plaid skirt, high ponytail, holding books' },
+  { id:'card-b13-academy-01', name:'午后明媚·学院制服01 · 学院制服/学院制服套装', cat:'学院制服', persona:'午后明媚，酒红西装学院制服大波浪卷发，明媚文艺', outfit:'学院制服套装', material:'西装面料', color:'酒红', era:'现代', hair:['大波浪','深棕','长发'], makeup:['清透日常',35,'蜜桃','自然眉'], temp:'明媚', voice:'清亮少女音', accessory:'单肩包', style:'写实摄影', colors:['#6e1423','#ffffff','#5a6270','#3a4250','#17171c'], en:'woman in burgundy academy blazer uniform, big wavy hair' },
+  { id:'card-b13-academy-02', name:'雨后温柔·学院制服02 · 学院制服/学院制服套装', cat:'学院制服', persona:'雨后温柔，奶白针织开衫学院制服低盘发发簪，温柔清新', outfit:'学院制服套装', material:'针织', color:'奶白', era:'现代', hair:['低盘发','乌黑','中长'], makeup:['清透日常',30,'蜜桃','平眉'], temp:'温柔', voice:'温柔治愈音', accessory:'金发簪', style:'写实摄影', colors:['#f5efe0','#ffffff','#1c2a4a','#d9c8a8','#17171c'], en:'woman in cream cardigan academy uniform, low bun with hairpin' },
+  { id:'card-b13-academy-03', name:'街角飒爽·学院制服03 · 学院制服/学院制服套装', cat:'学院制服', persona:'街角飒爽，银灰西装学院制服双麻花辫，飒爽清新', outfit:'学院制服套装', material:'西装面料', color:'银灰', era:'现代', hair:['双麻花辫','乌黑','长发'], makeup:['清透日常',30,'蜜桃','平眉'], temp:'飒爽', voice:'清亮少女音', accessory:'领结', style:'写实摄影', colors:['#9aa0a8','#ffffff','#2a3448','#5a6270','#17171c'], en:'woman in grey academy blazer uniform, twin braids' },
+];
+const batch13Assets: Asset[] = [
+  ...BATCH13_POSES.map(([id, name, image, cat, system, angle, field, value], i): Asset => ({
+    id, category: '姿势动作', name, image, taxonomyCategory: cat, subcategory: cat, system, angle,
+    poseNo: `B13-${String(i + 1).padStart(2, '0')}`, groupId: `pose-${cat}`,
+    depthImage: image.replace('.webp', '-depth.webp'),
+    tags: ['姿势动作', cat, system, angle, '白模', '深度图', '真实素材'],
+    promptZh: `姿势动作：${name}，${system}，${angle}视角，素体白模（纯白连体运动服）参考，肢体比例自然、重心稳定`,
+    promptEn: `pose reference: ${name}, white mannequin in plain white bodysuit, ${angle} view`,
+    colors: ['#e8e8ea', '#b8bcc4', '#23232a'],
+    apply: patch(c => { c.action[field] = value; }),
+  })),
+  ...BATCH13_CARDS.map((x): Asset => ({
+    id: x.id, category: '角色卡', name: x.name, image: `/assets/${x.id}.webp`,
+    tags: ['角色卡', x.cat, x.outfit, x.color, x.temp, x.style, '真实素材'],
+    promptZh: `角色卡：${x.persona}，正/侧/背三视图+服装拆解+5色卡`,
+    promptEn: `character card: ${x.en}, front/side/back views with outfit breakdown and 5-color palette`,
+    colors: x.colors,
+    apply: patch(c => { c.persona = x.persona; c.tags = [x.cat, x.temp, x.era];
+      c.body.gender = /江湖侠客|道士高人|陆则明|宇航员|民国军阀|电竞少年/.test(x.name) ? '男' : '女';
+      c.costume = { outfit: x.outfit, material: x.material, color: x.color, era: x.era };
+      c.hair = { style: x.hair[0], color: x.hair[1], length: x.hair[2] };
+      c.makeup = { style: x.makeup[0], intensity: x.makeup[1], lip: x.makeup[2], brow: x.makeup[3] };
+      c.body.temperament = x.temp;
+      c.voice = { timbre: x.voice, pitch: 0.95, rate: 0.95, accent: '标准普通话', emotion: '平静' };
+      c.imageUrl = undefined; c.accessory = x.accessory; c.style = x.style; }),
+  })),
+];
+
 export const SEED_ASSETS: Asset[] = (() => {
   const all = [
   ...NEW_CARD_ASSETS,
@@ -2209,6 +2309,7 @@ export const SEED_ASSETS: Asset[] = (() => {
   ...batch10Assets,
   ...batch11Assets,
   ...batch12Assets,
+  ...batch13Assets,
   ...expansion2Assets(),
   ...cardAssets,
   ...bodyAssets,
