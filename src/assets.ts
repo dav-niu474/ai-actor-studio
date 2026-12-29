@@ -1995,6 +1995,113 @@ const batch10Assets: Asset[] = [
   })),
 ];
 
+const BATCH11_POSES_A: PoseTuple[] = [
+  ['pose-b11-hug-front', '拥抱姿势 · 正面视角', '/assets/pose-b11-hug-front.webp', '拥抱', '双人互动', '正面', 'gesture', '相拥'],
+  ['pose-b11-hug-34', '拥抱姿势 · 斜前视角', '/assets/pose-b11-hug-34.webp', '拥抱', '双人互动', '斜前', 'gesture', '相拥'],
+  ['pose-b11-hug-side', '拥抱姿势 · 侧面视角', '/assets/pose-b11-hug-side.webp', '拥抱', '双人互动', '侧面', 'gesture', '相拥'],
+  ['pose-b11-hug-back', '拥抱姿势 · 背面视角', '/assets/pose-b11-hug-back.webp', '拥抱', '双人互动', '背面', 'gesture', '相拥'],
+  ['pose-b11-wave-front', '挥手姿势 · 正面视角', '/assets/pose-b11-wave-front.webp', '挥手', '全身单人·标准', '正面', 'gesture', '挥手'],
+  ['pose-b11-wave-34', '挥手姿势 · 斜前视角', '/assets/pose-b11-wave-34.webp', '挥手', '全身单人·标准', '斜前', 'gesture', '挥手'],
+  ['pose-b11-point-front', '指向姿势 · 正面视角', '/assets/pose-b11-point-front.webp', '指向', '全身单人·标准', '正面', 'gesture', '指向镜头'],
+  ['pose-b11-point-34', '指向姿势 · 斜前视角', '/assets/pose-b11-point-34.webp', '指向', '全身单人·标准', '斜前', 'gesture', '指向侧前方'],
+  ['pose-b11-expr-front', '表情配合姿势 · 正面视角', '/assets/pose-b11-expr-front.webp', '表情配合', '全身单人·标准', '正面', 'gesture', '双手捧脸'],
+  ['pose-b11-expr-34', '表情配合姿势 · 斜前视角', '/assets/pose-b11-expr-34.webp', '表情配合', '全身单人·标准', '斜前', 'gesture', '扶额叉腰'],
+  ['pose-b11-sidelie-front', '侧卧姿势 · 正面视角', '/assets/pose-b11-sidelie-front.webp', '侧卧', '全身单人·标准', '正面', 'posture', '侧卧支头'],
+  ['pose-b11-sidelie-side', '侧卧姿势 · 侧面视角', '/assets/pose-b11-sidelie-side.webp', '侧卧', '全身单人·标准', '侧面', 'posture', '侧卧蜷身'],
+  ['pose-b11-lie-front', '躺卧姿势 · 正面视角', '/assets/pose-b11-lie-front.webp', '躺卧', '全身单人·标准', '正面', 'posture', '仰躺展臂'],
+  ['pose-b11-lie-top', '躺卧姿势 · 俯视视角', '/assets/pose-b11-lie-top.webp', '躺卧', '全身单人·标准', '俯视', 'posture', '仰躺俯视'],
+  ['pose-b11-duo-front', '双人互动姿势 · 正面视角', '/assets/pose-b11-duo-front.webp', '双人互动', '双人互动', '正面', 'gesture', '击掌'],
+  ['pose-b11-duo-34', '双人互动姿势 · 斜前视角', '/assets/pose-b11-duo-34.webp', '双人互动', '双人互动', '斜前', 'gesture', '背靠背抱臂'],
+];
+const BATCH11_POSES_B: PoseTuple[] = [
+  ['pose-b11-group-front', '群像站位姿势 · 正面视角', '/assets/pose-b11-group-front.webp', '群像站位', '群像站位', '正面', 'posture', '三角站位'],
+  ['pose-b11-group-34', '群像站位姿势 · 斜前视角', '/assets/pose-b11-group-34.webp', '群像站位', '群像站位', '斜前', 'posture', '一字排开'],
+  ['pose-b11-dynamic-front', '动态抓拍姿势 · 正面视角', '/assets/pose-b11-dynamic-front.webp', '动态抓拍', '全身单人·标准', '正面', 'posture', '腾空跳跃'],
+  ['pose-b11-dynamic-side', '动态抓拍姿势 · 侧面视角', '/assets/pose-b11-dynamic-side.webp', '动态抓拍', '全身单人·标准', '侧面', 'signature', '转身甩臂'],
+  ['pose-b11-hug-top', '拥抱姿势 · 俯视视角', '/assets/pose-b11-hug-top.webp', '拥抱', '双人互动', '俯视', 'posture', '相拥'],
+  ['pose-b11-wave-side', '挥手姿势 · 侧面视角', '/assets/pose-b11-wave-side.webp', '挥手', '全身单人·标准', '侧面', 'gesture', '挥手告别'],
+  ['pose-b11-wave-back', '挥手姿势 · 背面视角', '/assets/pose-b11-wave-back.webp', '挥手', '全身单人·标准', '背面', 'gesture', '背面挥手'],
+  ['pose-b11-point-side', '指向姿势 · 侧面视角', '/assets/pose-b11-point-side.webp', '指向', '全身单人·标准', '侧面', 'gesture', '指向远方'],
+  ['pose-b11-point-top', '指向姿势 · 俯视视角', '/assets/pose-b11-point-top.webp', '指向', '全身单人·标准', '俯视', 'gesture', '指向地面'],
+  ['pose-b11-sidelie-34', '侧卧姿势 · 斜前视角', '/assets/pose-b11-sidelie-34.webp', '侧卧', '全身单人·标准', '斜前', 'posture', '侧卧屈膝'],
+  ['pose-b11-lie-side', '躺卧姿势 · 侧面视角', '/assets/pose-b11-lie-side.webp', '躺卧', '全身单人·标准', '侧面', 'posture', '仰躺'],
+  ['pose-b11-duo-side', '双人互动姿势 · 侧面视角', '/assets/pose-b11-duo-side.webp', '双人互动', '双人互动', '侧面', 'gesture', '握手'],
+  ['pose-b11-duo-back', '双人互动姿势 · 背面视角', '/assets/pose-b11-duo-back.webp', '双人互动', '双人互动', '背面', 'posture', '并肩搭肩'],
+  ['pose-b11-group-side', '群像站位姿势 · 侧面视角', '/assets/pose-b11-group-side.webp', '群像站位', '群像站位', '侧面', 'posture', '纵队站位'],
+  ['pose-b11-dynamic-34', '动态抓拍姿势 · 斜前视角', '/assets/pose-b11-dynamic-34.webp', '动态抓拍', '全身单人·标准', '斜前', 'signature', '滑步抓拍'],
+  ['pose-b11-expr-side', '表情配合姿势 · 侧面视角', '/assets/pose-b11-expr-side.webp', '表情配合', '全身单人·标准', '侧面', 'signature', '仰头大笑'],
+];
+const BATCH11_STYLES: [string,string,string,string][] = [
+  ['style-b11-photo', '写实摄影', '/assets/style-b11-photo.webp', 'photorealistic studio portrait photography'],
+  ['style-b11-film', '电影胶片', '/assets/style-b11-film.webp', 'cinematic film still, anamorphic, teal-orange grade, film grain'],
+  ['style-b11-anime', '日系动漫', '/assets/style-b11-anime.webp', 'Japanese anime illustration, clean cel shading'],
+  ['style-b11-ink', '国风水墨', '/assets/style-b11-ink.webp', 'Chinese ink wash painting, xuan paper texture, negative space'],
+  ['style-b11-3d', '3D渲染', '/assets/style-b11-3d.webp', 'polished 3D render, Pixar-like subsurface scattering'],
+  ['style-b11-oil', '油画', '/assets/style-b11-oil.webp', 'classical oil painting, visible impasto brushstrokes'],
+  ['style-b11-cyber', '赛博霓虹', '/assets/style-b11-cyber.webp', 'cyberpunk neon lighting, magenta and cyan rim light'],
+  ['style-b11-hkretro', '复古港风', '/assets/style-b11-hkretro.webp', '1990s Hong Kong film aesthetic, warm tungsten, soft grain'],
+  ['style-b11-korean', '韩系清新', '/assets/style-b11-korean.webp', 'Korean fresh beauty editorial, bright airy pastel'],
+  ['style-b11-gothic', '暗黑哥特', '/assets/style-b11-gothic.webp', 'dark gothic portrait, chiaroscuro, deep shadows'],
+  ['style-b11-watercolor', '水彩', '/assets/style-b11-watercolor.webp', 'delicate watercolor painting, bleeding pigments on paper'],
+  ['style-b11-pixel', '像素', '/assets/style-b11-pixel.webp', 'pixel art portrait, 16-bit retro game sprite style'],
+  ['style-b11-guochao', '国潮插画', '/assets/style-b11-guochao.webp', 'modern Chinese guochao illustration, flat colors with traditional motifs'],
+  ['style-b11-thickpaint', '厚涂原画', '/assets/style-b11-thickpaint.webp', 'thick-paint digital concept art, painterly strokes'],
+  ['style-b11-bwdoc', '黑白纪实', '/assets/style-b11-bwdoc.webp', 'black and white documentary photography, high contrast'],
+  ['style-b11-dreamy', '梦幻柔焦', '/assets/style-b11-dreamy.webp', 'dreamy soft-focus portrait, glowing highlights, pastel haze'],
+];
+const BATCH11_CARDS: Card7[] = [
+  { id:'card-b11-spicy-denim', name:'牛仔辣妹 · 纯欲辣妹/短款牛仔外套高腰裤', cat:'纯欲辣妹', persona:'牛仔辣妹，短款牛仔外套白短上衣高腰牛仔裤，甜辣随性', outfit:'牛仔套装', material:'牛仔布', color:'牛仔蓝', era:'现代', hair:['大波浪','深棕','长发'], makeup:['清透日常',40,'蜜桃','自然眉'], temp:'甜辣', voice:'清亮少女音', accessory:'白运动鞋', style:'写实摄影', colors:['#3a6ea5','#8fb4d9','#ffffff','#e8e8e6','#5a84ad'], en:'cropped denim jacket, white crop top, high-waist jeans, wavy hair' },
+  { id:'card-b11-spicy-blackdress', name:'小黑裙佳人 · 纯欲辣妹/修身小黑裙', cat:'纯欲辣妹', persona:'小黑裙佳人，修身吊带小黑裙绑带高跟红唇，魅惑优雅', outfit:'吊带裙', material:'缎面', color:'玄黑', era:'现代', hair:['直发','乌黑','长发'], makeup:['精致晚宴',65,'正红','柳叶眉'], temp:'妩媚', voice:'御姐音', accessory:'绑带高跟鞋', style:'写实摄影', colors:['#17171c','#2a2a30','#0d0d10','#d9bfa5','#c8102e'], en:'fitted little black dress, strappy heels, red lips' },
+  { id:'card-b11-swim-floral', name:'碎花海岛 · 泳装度假/碎花连体泳装罩衫', cat:'泳装度假', persona:'碎花海岛，碎花连体泳装透纱罩衫草帽，明媚度假感', outfit:'泳装', material:'纱质', color:'碎花粉', era:'现代', hair:['大波浪','深棕','长发'], makeup:['清透日常',35,'蜜桃','平眉'], temp:'清新', voice:'温柔治愈音', accessory:'草帽', style:'写实摄影', colors:['#e88bb0','#e8703a','#8fae94','#7aa7c7','#ffffff'], en:'floral one-piece swimsuit with sheer cover-up, sun hat' },
+  { id:'card-b11-swim-striped', name:'条纹航海 · 泳装度假/海军条纹泳装短裤', cat:'泳装度假', persona:'条纹航海，海军条纹上衣白短裤红领巾，元气海岛风', outfit:'泳装', material:'棉质', color:'海军蓝白', era:'现代', hair:['高马尾','深棕','长发'], makeup:['清透日常',30,'蜜桃','自然眉'], temp:'元气', voice:'清亮少女音', accessory:'红领巾', style:'写实摄影', colors:['#1c2a4a','#c8102e','#ffffff','#b8c8d8','#f5efe0'], en:'navy striped swimsuit top with white shorts, sailor scarf' },
+  { id:'card-b11-french-beret', name:'贝雷帽画家 · 法式复古/条纹衫背带裤', cat:'法式复古', persona:'贝雷帽画家，红贝雷帽条纹衫牛仔背带裤持调色盘，文艺法式', outfit:'背带裤', material:'牛仔布', color:'红蓝', era:'复古', hair:['大波浪','深棕','长发'], makeup:['法式复古',45,'豆沙','自然眉'], temp:'文艺', voice:'温柔治愈音', accessory:'红贝雷帽', style:'写实摄影', colors:['#c8102e','#1c2a4a','#ffffff','#3a6ea5','#d9a86a'], en:'striped breton top, overalls, red beret, holding palette' },
+  { id:'card-b11-french-polka', name:'波点裙女郎 · 法式复古/红白波点茶歇裙', cat:'法式复古', persona:'波点裙女郎，红白波点茶歇裙白高跟复古卷发，明艳复古', outfit:'连衣裙', material:'棉质', color:'正红波点', era:'复古', hair:['大波浪','深棕','中长'], makeup:['法式复古',60,'正红','柳叶眉'], temp:'优雅', voice:'御姐音', accessory:'白高跟鞋', style:'写实摄影', colors:['#c8102e','#ffffff','#8c1428','#e88a94','#f5efe0'], en:'red polka-dot tea dress, white heels, retro waves' },
+  { id:'card-b11-gothic-lolita', name:'哥特洛丽塔 · 甜美哥特/黑紫蕾丝蓬蓬裙', cat:'甜美哥特', persona:'哥特洛丽塔，黑紫蕾丝蓬蓬裙双马尾十字架项链，暗黑甜美', outfit:'洛丽塔裙', material:'蕾丝', color:'黑紫', era:'复古', hair:['双马尾','乌黑','长发'], makeup:['甜美哥特',60,'豆沙','平眉'], temp:'神秘', voice:'甜美萝莉音', accessory:'十字架项链', style:'写实摄影', colors:['#17171c','#4a145e','#8a5ab8','#2a2a30','#c0c4cc'], en:'black-purple lace lolita dress, twin tails, cross necklace' },
+  { id:'card-b11-gothic-maid', name:'暗黑女仆 · 甜美哥特/黑白女仆装', cat:'甜美哥特', persona:'暗黑女仆，黑白女仆装蕾丝头饰白围裙，甜美克制', outfit:'女仆装', material:'棉质', color:'黑白', era:'复古', hair:['直发','乌黑','长发'], makeup:['甜美哥特',50,'蜜桃','平眉'], temp:'甜美', voice:'甜美萝莉音', accessory:'蕾丝头饰', style:'写实摄影', colors:['#17171c','#ffffff','#e8e8e6','#9aa0a8','#0d0d10'], en:'black-white maid outfit with lace headband, modest length' },
+  { id:'card-b11-academy-tennis', name:'网球学姐 · 学院制服/白网球裙', cat:'学院制服', persona:'网球学姐，白网球裙藏青滚边持球拍高马尾，清爽元气', outfit:'运动裙', material:'速干面料', color:'月白', era:'现代', hair:['高马尾','深棕','长发'], makeup:['清透日常',30,'蜜桃','自然眉'], temp:'元气', voice:'清亮少女音', accessory:'网球拍', style:'写实摄影', colors:['#ffffff','#1c2a4a','#16233e','#c8ccd2','#b8c8d8'], en:'white tennis dress with navy trim, holding racket, ponytail' },
+  { id:'card-b11-academy-art', name:'美术生 · 学院制服/校服围裙画板', cat:'学院制服', persona:'美术生，藏青校服格裙颜料围裙抱画板，文艺清新', outfit:'学院制服', material:'西装面料', color:'藏青', era:'现代', hair:['低马尾','乌黑','长发'], makeup:['清透日常',30,'蜜桃','平眉'], temp:'文艺', voice:'清亮少女音', accessory:'画板', style:'写实摄影', colors:['#1c2a4a','#e8ddc8','#d9c8a8','#7aa7c7','#b5503a'], en:'school uniform with paint apron, holding sketchbook' },
+  { id:'card-b11-sweet-strawberry', name:'草莓少女 · 甜美少女/粉色草莓印花裙', cat:'甜美少女', persona:'草莓少女，粉色草莓印花泡泡袖裙双麻花辫，软糯甜美', outfit:'连衣裙', material:'棉质', color:'草莓粉', era:'现代', hair:['双麻花辫','乌黑','长发'], makeup:['清透日常',35,'蜜桃','平眉'], temp:'甜美', voice:'甜美萝莉音', accessory:'粉色蝴蝶结', style:'写实摄影', colors:['#f6c6d4','#ee8aa5','#d93a4a','#ffffff','#7ab648'], en:'pink strawberry-print dress, twin braids' },
+  { id:'card-b11-sweet-sailor', name:'海军领少女 · 甜美少女/海军领水手服', cat:'甜美少女', persona:'水手服少女，藏青水手服红领巾百褶裙，清纯学院感', outfit:'水手服', material:'西装面料', color:'藏青', era:'现代', hair:['直发','乌黑','长发'], makeup:['清透日常',30,'蜜桃','平眉'], temp:'清新', voice:'清亮少女音', accessory:'红领巾', style:'写实摄影', colors:['#1c2a4a','#16233e','#c8102e','#ffffff','#e8e8e6'], en:'navy sailor uniform with red scarf, pleated skirt' },
+  { id:'card-b11-hanfu-green', name:'青衫剑客 · 国风雅韵/青色劲装佩剑', cat:'国风雅韵', persona:'青衫剑客，青色交领长衫束腰佩剑高马尾，英气江湖', outfit:'汉服', material:'棉麻', color:'青色', era:'古代', hair:['高马尾','乌黑','长发'], makeup:['国风雅韵',45,'豆沙','剑眉'], temp:'英气', voice:'御姐音', accessory:'佩剑', style:'写实摄影', colors:['#2e7a78','#1f5a58','#f5efe0','#2a2a30','#c9a227'], en:'teal martial hanfu with sword, high ponytail (adult woman)' },
+  { id:'card-b11-hanfu-plain', name:'素衣琴师 · 国风雅韵/月白交领长衫抱琴', cat:'国风雅韵', persona:'素衣琴师，月白交领长衫抱古琴银簪，清雅出尘', outfit:'汉服', material:'纱质', color:'月白', era:'古代', hair:['盘发','乌黑','中长'], makeup:['国风雅韵',40,'蜜桃','柳叶眉'], temp:'温柔', voice:'温柔治愈音', accessory:'古琴', style:'写实摄影', colors:['#f5f2ea','#e8e2d4','#b8c0cc','#8a6a4a','#ffffff'], en:'plain moon-white cross-collar robe holding guqin' },
+  { id:'card-b11-office-doctor', name:'女医生 · 都市职场/白大褂听诊器', cat:'都市职场', persona:'女医生，白大褂浅蓝手术服听诊器盘发，干练专业', outfit:'白大褂', material:'棉质', color:'月白浅蓝', era:'现代', hair:['盘发','乌黑','中长'], makeup:['清透日常',30,'蜜桃','自然眉'], temp:'干练', voice:'温柔治愈音', accessory:'听诊器', style:'写实摄影', colors:['#ffffff','#8fb8dd','#6a9fd0','#e8e8e6','#2a2a30'], en:'white doctor coat with stethoscope, neat bun' },
+  { id:'card-b11-street-skate', name:'滑板少女 · 街头潮酷/oversize卫衣滑板', cat:'街头潮酷', persona:'滑板少女，米色oversize卫衣军绿工装短裤持滑板，酷飒随性', outfit:'卫衣套装', material:'棉质', color:'米色军绿', era:'现代', hair:['直发','乌黑','长发'], makeup:['清透日常',35,'豆沙','自然眉'], temp:'英气', voice:'清亮少女音', accessory:'滑板', style:'写实摄影', colors:['#e8ddc8','#5a6248','#454e38','#e8e8e6','#17171c'], en:'oversized hoodie, cargo shorts, holding skateboard, cap' },
+];
+const batch11Assets: Asset[] = [
+  ...[...BATCH11_POSES_A, ...BATCH11_POSES_B].map(([id, name, image, cat, system, angle, field, value], i): Asset => ({
+    id, category: '姿势动作', name, image, taxonomyCategory: cat, subcategory: cat, system, angle,
+    poseNo: `B11-${String(i + 1).padStart(2, '0')}`, groupId: `pose-${cat}`,
+    depthImage: image.replace('.webp', '-depth.webp'),
+    tags: ['姿势动作', cat, system, angle, '白模', '深度图', '真实素材'],
+    promptZh: `姿势动作：${name}，${system}，${angle}视角，素体白模（纯白连体运动服）参考，肢体比例自然、重心稳定`,
+    promptEn: `pose reference: ${name}, white mannequin in plain white bodysuit, ${angle} view`,
+    colors: ['#e8e8ea', '#b8bcc4', '#23232a'],
+    apply: patch(c => { c.action[field] = value; }),
+  })),
+  ...BATCH11_STYLES.map(([id, name, image, en]): Asset => ({
+    id, category: '画风', name, image, taxonomyCategory: '画风', subcategory: '画风',
+    tags: ['画风', name, '真实素材'],
+    promptZh: `画风：${name}，全片风格统一、光影与色彩体系一致`,
+    promptEn: `art style: ${en}, consistent style, lighting and color palette across all shots`,
+    colors: ['#e8e4da', '#7a7f8a', '#23232a'],
+    apply: patch(c => setExtra(c, 'style', name)),
+  })),
+  ...BATCH11_CARDS.map((x): Asset => ({
+    id: x.id, category: '角色卡', name: x.name, image: `/assets/${x.id}.webp`,
+    tags: ['角色卡', x.cat, x.outfit, x.color, x.temp, x.style, '真实素材'],
+    promptZh: `角色卡：${x.persona}，正/侧/背三视图+服装拆解+5色卡`,
+    promptEn: `character card: ${x.en}, front/side/back views with outfit breakdown and 5-color palette`,
+    colors: x.colors,
+    apply: patch(c => { c.persona = x.persona; c.tags = [x.cat, x.temp, x.era];
+      c.costume = { outfit: x.outfit, material: x.material, color: x.color, era: x.era };
+      c.hair = { style: x.hair[0], color: x.hair[1], length: x.hair[2] };
+      c.makeup = { style: x.makeup[0], intensity: x.makeup[1], lip: x.makeup[2], brow: x.makeup[3] };
+      c.body.temperament = x.temp;
+      c.voice = { timbre: x.voice, pitch: 0.95, rate: 0.95, accent: '标准普通话', emotion: '平静' };
+      c.imageUrl = undefined; c.accessory = x.accessory; c.style = x.style; }),
+  })),
+];
+
 export const SEED_ASSETS: Asset[] = (() => {
   const all = [
   ...NEW_CARD_ASSETS,
@@ -2007,6 +2114,7 @@ export const SEED_ASSETS: Asset[] = (() => {
   ...batch8Assets,
   ...batch9Assets,
   ...batch10Assets,
+  ...batch11Assets,
   ...expansion2Assets(),
   ...cardAssets,
   ...bodyAssets,
