@@ -308,3 +308,16 @@ footer{text-align:center;color:#5d6276;font-size:12px;padding:22px;letter-spacin
 .gen-preview{z-index:1200}
 .gen-preview-box{max-width:min(980px,94vw);max-height:92vh;overflow:auto;text-align:center}
 .gen-preview-img{width:100%;max-height:68vh;object-fit:contain;border-radius:16px;background:#10111a}
+
+/* 强制登录页 / 分享只读页 */
+.auth-page{min-height:100dvh;display:grid;place-items:center;padding:24px}
+.auth-card{width:min(460px,94vw);background:rgba(255,255,255,.68);backdrop-filter:blur(18px);
+ border:1px solid rgba(255,255,255,.9);border-radius:28px;box-shadow:0 26px 60px rgba(120,130,200,.3);
+ padding:34px 34px 28px;animation:fadeUp .35s}
+.auth-card h2{margin:22px 0 8px;font-size:24px;letter-spacing:.06em}
+.auth-card .set-field input{width:100%}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 6px}
+.auth-submit{width:100%;padding:14px;font-size:16px;border-radius:999px;margin-top:10px}
+.share-card{text-align:center}
+.share-card .brand{justify-content:center;text-align:left}
+.share-card .tags{justify-content:center}

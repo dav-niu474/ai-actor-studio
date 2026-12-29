@@ -85,7 +85,11 @@ export default function App() {
   const [imageGenerating, setImageGenerating] = useState(false);
   const [genPreview, setGenPreview] = useState<{url:string; name:string; persisted:boolean; loadError?:string}|null>(null);
   const persistWarned = useRef(false);
-  // 云端账号与同步（未登录保留本地模式）
+  // 强制登录：未登录不能进入任何界面（分享只读链接除外，公开打开）
+  const shareToken = new URLSearchParams(location.search).get('share');
+  const [authState, setAuthState] = useState<'checking'|'guest'|'authed'>('checking');
+  const [authMode, setAuthMode] = useState<'login'|'register'>('login');
+  const [authError, setAuthError] = useState('');
   const [cloudUser, setCloudUser] = useState<CloudUser | null>(null);
   const [syncState, setSyncState] = useState<'local'|'syncing'|'synced'|'error'>('local');
   const [authEmail, setAuthEmail] = useState('');
@@ -121,11 +125,13 @@ export default function App() {
   }
   useEffect(() => {
     cloudMe().then(async ({ user }) => {
-      if (user) { setCloudUser(user); await pullCloud(user).catch(e => showNotice(`云端同步失败：${e.message}`, 'error')); }
-    }).catch(() => undefined);
-    const token = new URLSearchParams(location.search).get('share');
-    if (token) cloudFetchShare(token).then(({ character }) => setSharedChar(character))
-      .catch(e => showNotice(`分享链接打开失败：${e.message}`, 'error'));
+      if (user) {
+        setCloudUser(user); setAuthState('authed');
+        await pullCloud(user).catch(e => showNotice(`云端同步失败：${e.message}`, 'error'));
+      } else setAuthState('guest');
+    }).catch(e => { setAuthState('guest'); setAuthError(`登录状态检查失败：${e instanceof Error ? e.message : e}，请登录重试。`); });
+    if (shareToken) cloudFetchShare(shareToken).then(({ character }) => setSharedChar(character))
+      .catch(e => setAuthError(`分享链接打开失败：${e instanceof Error ? e.message : e}`));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   // 登录后角色变更自动同步（防抖）
@@ -140,19 +146,19 @@ export default function App() {
   }, [chars, cloudUser]);
 
   async function doAuth(mode: 'login' | 'register') {
-    setAuthBusy(true);
+    setAuthBusy(true); setAuthError('');
     try {
       const { user } = mode === 'register'
         ? await cloudRegister(authEmail, authPassword) : await cloudLogin(authEmail, authPassword);
-      setCloudUser(user); setAuthPassword('');
-      await pullCloud(user);
-    } catch (e) { showNotice(`${mode === 'register' ? '注册' : '登录'}失败：${e instanceof Error ? e.message : e}`, 'error'); }
+      setCloudUser(user); setAuthPassword(''); setAuthState('authed'); setView('workbench');
+      await pullCloud(user).catch(e => showNotice(`云端同步失败：${e.message}`, 'error'));
+    } catch (e) { setAuthError(`${mode === 'register' ? '注册' : '登录'}失败：${e instanceof Error ? e.message : e}`); }
     finally { setAuthBusy(false); }
   }
   async function doLogout() {
     await cloudLogout().catch(() => undefined);
     cloudReady.current = false; setCloudUser(null); setSyncState('local'); setGenerations([]); setCloudUsage(null);
-    showNotice('已退出登录，回到本地模式（本机数据保留）。');
+    setAuthState('guest'); setView('workbench');
   }
   async function migrateLocalToCloud() {
     if (!cloudUser) { showNotice('先登录，再一键迁移本地角色上云。', 'error'); return; }
@@ -179,14 +185,7 @@ export default function App() {
     } catch (e) { setSyncState('error'); showNotice(`迁移失败：${e instanceof Error ? e.message : e}`, 'error'); }
   }
   async function shareCharacter(c: Character) {
-    if (!cloudUser) {
-      // 游客分享不拦截：直接导出本地角色包；云端只读链接才是登录后的可选能力
-      const blob = new Blob([JSON.stringify(c, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-      a.download = `${c.name}-角色包.json`; a.click(); URL.revokeObjectURL(a.href);
-      showNotice(`游客模式已导出「${c.name}」本地角色包。登录后还可生成云端只读分享链接（可选）。`, 'success');
-      return;
-    }
+    if (!cloudUser) { setAuthState('guest'); return; }
     try {
       await cloudSyncCharacters([c]);
       const { url } = await cloudShare(c.id);
@@ -636,6 +635,57 @@ export default function App() {
     </div>
   );
 
+  // 分享只读链接公开打开，不进任何工作界面
+  if (shareToken && authState !== 'authed') {
+    return (
+      <div className="app theme-space auth-page" data-theme="space">
+        <div className="auth-card share-card">
+          <div className="brand"><span className="logo">角</span>
+            <div><h1>角匠</h1><p>AI 演员 · 分享角色（只读）</p></div></div>
+          {sharedChar ? <>
+            <h2>{sharedChar.name}</h2>
+            {sharedChar.imageUrl && <img className="gen-preview-img" src={sharedChar.imageUrl} alt={sharedChar.name}/>}
+            <p>{sharedChar.persona}</p>
+            <div className="tags">{(sharedChar.tags||[]).map(t=><span key={t}>{t}</span>)}</div>
+            <p className="hint">{lookText(sharedChar)}</p>
+          </> : <p className="hint">{authError || '正在打开分享角色…'}</p>}
+          <div className="cta-row">
+            <a className="signup-btn" href={location.pathname}>登录角匠</a>
+          </div>
+          <p className="hint">分享页只读公开；登录后才能进入工作台、舞台、素材库与设置。</p>
+        </div>
+      </div>
+    );
+  }
+  if (authState === 'checking') {
+    return <div className="app theme-space auth-page" data-theme="space">
+      <div className="auth-card"><div className="brand"><span className="logo">角</span>
+        <div><h1>角匠</h1><p>正在确认登录状态…</p></div></div></div></div>;
+  }
+  if (authState === 'guest' || !cloudUser) {
+    return (
+      <div className="app theme-space auth-page" data-theme="space">
+        <form className="auth-card" onSubmit={e=>{e.preventDefault(); doAuth(authMode);}}>
+          <div className="brand"><span className="logo">角</span>
+            <div><h1>角匠</h1><p>AI 演员 · 三视图定妆 × 360° 多视角舞台</p></div></div>
+          <h2>{authMode==='login' ? '登录后进入角匠' : '注册账号进入角匠'}</h2>
+          <p className="hint">未登录不能进入工作台、舞台、素材库与设置。登录后角色、生成记录与生成图云端同步，换设备登录读回；供应商密钥仍只存本地浏览器，不上传服务器。</p>
+          <div className="auth-tabs" role="tablist" aria-label="登录或注册">
+            <button type="button" role="tab" aria-selected={authMode==='login'} className={authMode==='login'?'primary':''} onClick={()=>{setAuthMode('login');setAuthError('');}}>登录</button>
+            <button type="button" role="tab" aria-selected={authMode==='register'} className={authMode==='register'?'primary':''} onClick={()=>{setAuthMode('register');setAuthError('');}}>注册新账号</button>
+          </div>
+          <label className="set-field">邮箱
+            <input type="email" required value={authEmail} onChange={e=>setAuthEmail(e.target.value)} placeholder="you@example.com" autoComplete="email"/></label>
+          <label className="set-field">密码（至少 8 位）
+            <input type="password" required minLength={8} value={authPassword} onChange={e=>setAuthPassword(e.target.value)}
+              placeholder={authMode==='register'?'设置密码':'输入密码'} autoComplete={authMode==='register'?'new-password':'current-password'}/></label>
+          {authError && <p className="models-error" role="alert">{authError}</p>}
+          <button className="primary auth-submit" type="submit" disabled={authBusy}>
+            {authBusy ? '处理中…' : authMode==='login' ? '登录并进入' : '注册并进入'}</button>
+        </form>
+      </div>
+    );
+  }
   if (!current) return <div className="app"><p style={{padding:40}}>暂无角色，请刷新。</p></div>;
 
   return (
@@ -648,7 +698,7 @@ export default function App() {
           {([['workbench','三视图工作台'],['stage','360° 多视角舞台'],['assets',`参考素材库 ${visibleAssets.length}`],['library','我的角色'],['settings','设置']] as [View,string][]).map(([v,l]) =>
             <button key={v} className={view===v?'nav on':'nav'} onClick={()=>setView(v)}>{l}</button>)}
           <button className="nav" onClick={()=>setView('settings')} title="账号与云同步">
-            {cloudUser ? `${cloudUser.email} · ${syncState==='synced'?'已同步':syncState==='syncing'?'同步中…':'同步失败'}` : '游客体验中 · 登录同步（可选）'}</button>
+            {`${cloudUser.email} · ${syncState==='synced'?'已同步':syncState==='syncing'?'同步中…':'同步失败'}`}</button>
         </nav>
       </header>
       {notice && <div className={`toast toast-${notice.kind}`} role={notice.kind==='error'?'alert':'status'}>
@@ -870,8 +920,8 @@ export default function App() {
               <option value="">未选择（示意预览）</option>
               {settings.enabledModels.map(id=><option key={id} value={id}>{id}{classifyModel(id)==='text' ? '（文本类）' : ''}</option>)}
             </select></label>
-          <p className="hint">生成前会确认次数与计费：配齐 1 次文本调用、定妆图 1 张。报错直接显示供应商原文（如额度不足 403）。未登录时角色保存在本地浏览器；登录后自动同步云端，换设备登录读回。</p>
-          <h2>账号与云同步（可选）</h2>
+          <p className="hint">生成前会确认次数与计费：配齐 1 次文本调用、定妆图 1 张。报错直接显示供应商原文（如额度不足 403）。角色自动同步云端，换设备登录读回。</p>
+          <h2>账号与云同步</h2>
           {cloudUser ? <>
             <p className="hint">已登录 {cloudUser.email} · 同步状态：{syncState==='synced'?'已同步':syncState==='syncing'?'同步中…':'同步失败，检查网络后改动任意参数会重试'}。角色自动同步到云端，生成图自动上云（单图上限 4MB、每账号配额 50MB，D1 免费整库 500MB）。供应商密钥仍只存本地浏览器，不上传服务器。</p>
             <div className="cta-row">
@@ -887,7 +937,7 @@ export default function App() {
                 <span className="badge">{g.kind}</span></div>)}
             </div>}
           </> : <>
-            <p className="hint">游客模式可完整体验工作台、舞台、素材库与本地生成，无需注册登录；角色与生成图只存本浏览器。只有想换设备同步时才注册云端账号，注册后，角色、生成记录、生成图云端保存，换设备登录读回，还能生成只读分享链接。供应商密钥仍只存本地浏览器，不上传服务器。</p>
+            <p className="hint">登录状态已失效，请重新登录后进入。</p>
             <label className="set-field">邮箱
               <input type="email" value={authEmail} onChange={e=>setAuthEmail(e.target.value)} placeholder="you@example.com" autoComplete="email"/></label>
             <label className="set-field">密码（至少 8 位）
