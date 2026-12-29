@@ -179,7 +179,14 @@ export default function App() {
     } catch (e) { setSyncState('error'); showNotice(`迁移失败：${e instanceof Error ? e.message : e}`, 'error'); }
   }
   async function shareCharacter(c: Character) {
-    if (!cloudUser) { showNotice('分享需要先登录云端账号。已带你到设置登录。', 'error', 'settings'); setView('settings'); return; }
+    if (!cloudUser) {
+      // 游客分享不拦截：直接导出本地角色包；云端只读链接才是登录后的可选能力
+      const blob = new Blob([JSON.stringify(c, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+      a.download = `${c.name}-角色包.json`; a.click(); URL.revokeObjectURL(a.href);
+      showNotice(`游客模式已导出「${c.name}」本地角色包。登录后还可生成云端只读分享链接（可选）。`, 'success');
+      return;
+    }
     try {
       await cloudSyncCharacters([c]);
       const { url } = await cloudShare(c.id);
@@ -641,7 +648,7 @@ export default function App() {
           {([['workbench','三视图工作台'],['stage','360° 多视角舞台'],['assets',`参考素材库 ${visibleAssets.length}`],['library','我的角色'],['settings','设置']] as [View,string][]).map(([v,l]) =>
             <button key={v} className={view===v?'nav on':'nav'} onClick={()=>setView(v)}>{l}</button>)}
           <button className="nav" onClick={()=>setView('settings')} title="账号与云同步">
-            {cloudUser ? `${cloudUser.email} · ${syncState==='synced'?'已同步':syncState==='syncing'?'同步中…':'同步失败'}` : '登录 / 云同步'}</button>
+            {cloudUser ? `${cloudUser.email} · ${syncState==='synced'?'已同步':syncState==='syncing'?'同步中…':'同步失败'}` : '游客体验中 · 登录同步（可选）'}</button>
         </nav>
       </header>
       {notice && <div className={`toast toast-${notice.kind}`} role={notice.kind==='error'?'alert':'status'}>
@@ -795,32 +802,6 @@ export default function App() {
 
       {view==='settings' && (
         <main className="page settings">
-          <h2>账号与云同步</h2>
-          {cloudUser ? <>
-            <p className="hint">已登录 {cloudUser.email} · 同步状态：{syncState==='synced'?'已同步':syncState==='syncing'?'同步中…':'同步失败，检查网络后改动任意参数会重试'}。角色自动同步到云端，生成图自动上云（单图上限 4MB、每账号配额 50MB，D1 免费整库 500MB）。供应商密钥仍只存本地浏览器，不上传服务器。</p>
-            <div className="cta-row">
-              <button className="primary" onClick={migrateLocalToCloud}>一键迁移本地角色与生成图上云</button>
-              <button onClick={()=>{refreshGenerations();}}>刷新生成记录</button>
-              <button onClick={doLogout}>退出登录</button>
-            </div>
-            {cloudUsage && <p className="hint">云端图片已用 {(cloudUsage.used/1048576).toFixed(1)}MB / {(cloudUsage.quota/1048576).toFixed(0)}MB</p>}
-            {generations.length > 0 && <div className="model-list" aria-label="生成记录">
-              {generations.map(g => <div key={g.id} className="model-row">
-                {g.image_id && <img src={`/api/images/${g.image_id}`} alt="生成图" style={{width:64,height:64,objectFit:'cover',borderRadius:8}}/>}
-                <span className="model-id">{new Date(g.created_at).toLocaleString()} · {g.model || g.kind}</span>
-                <span className="badge">{g.kind}</span></div>)}
-            </div>}
-          </> : <>
-            <p className="hint">未登录为本地模式：角色与生成图只存本浏览器。注册云端账号后，角色、生成记录、生成图云端保存，换设备登录读回，还能生成只读分享链接。供应商密钥仍只存本地浏览器，不上传服务器。</p>
-            <label className="set-field">邮箱
-              <input type="email" value={authEmail} onChange={e=>setAuthEmail(e.target.value)} placeholder="you@example.com" autoComplete="email"/></label>
-            <label className="set-field">密码（至少 8 位）
-              <input type="password" value={authPassword} onChange={e=>setAuthPassword(e.target.value)} placeholder="设置或输入密码" autoComplete="current-password"/></label>
-            <div className="cta-row">
-              <button className="primary" disabled={authBusy} onClick={()=>doAuth('login')}>{authBusy?'处理中…':'登录'}</button>
-              <button disabled={authBusy} onClick={()=>doAuth('register')}>注册新账号</button>
-            </div>
-          </>}
           <h2>模型供应商</h2>
           <p className="hint">密钥只存本地浏览器，不上传服务器。填密钥并勾选启用模型后：一句话大模型配齐、真人三视图图生成；不填：本地规则 + 示意预览。模型列表实时拉取供应商最新可用模型，不写死。</p>
           <div className="provider-cards" role="radiogroup" aria-label="选择供应商">
@@ -890,6 +871,32 @@ export default function App() {
               {settings.enabledModels.map(id=><option key={id} value={id}>{id}{classifyModel(id)==='text' ? '（文本类）' : ''}</option>)}
             </select></label>
           <p className="hint">生成前会确认次数与计费：配齐 1 次文本调用、定妆图 1 张。报错直接显示供应商原文（如额度不足 403）。未登录时角色保存在本地浏览器；登录后自动同步云端，换设备登录读回。</p>
+          <h2>账号与云同步（可选）</h2>
+          {cloudUser ? <>
+            <p className="hint">已登录 {cloudUser.email} · 同步状态：{syncState==='synced'?'已同步':syncState==='syncing'?'同步中…':'同步失败，检查网络后改动任意参数会重试'}。角色自动同步到云端，生成图自动上云（单图上限 4MB、每账号配额 50MB，D1 免费整库 500MB）。供应商密钥仍只存本地浏览器，不上传服务器。</p>
+            <div className="cta-row">
+              <button className="primary" onClick={migrateLocalToCloud}>一键迁移本地角色与生成图上云</button>
+              <button onClick={()=>{refreshGenerations();}}>刷新生成记录</button>
+              <button onClick={doLogout}>退出登录</button>
+            </div>
+            {cloudUsage && <p className="hint">云端图片已用 {(cloudUsage.used/1048576).toFixed(1)}MB / {(cloudUsage.quota/1048576).toFixed(0)}MB</p>}
+            {generations.length > 0 && <div className="model-list" aria-label="生成记录">
+              {generations.map(g => <div key={g.id} className="model-row">
+                {g.image_id && <img src={`/api/images/${g.image_id}`} alt="生成图" style={{width:64,height:64,objectFit:'cover',borderRadius:8}}/>}
+                <span className="model-id">{new Date(g.created_at).toLocaleString()} · {g.model || g.kind}</span>
+                <span className="badge">{g.kind}</span></div>)}
+            </div>}
+          </> : <>
+            <p className="hint">游客模式可完整体验工作台、舞台、素材库与本地生成，无需注册登录；角色与生成图只存本浏览器。只有想换设备同步时才注册云端账号，注册后，角色、生成记录、生成图云端保存，换设备登录读回，还能生成只读分享链接。供应商密钥仍只存本地浏览器，不上传服务器。</p>
+            <label className="set-field">邮箱
+              <input type="email" value={authEmail} onChange={e=>setAuthEmail(e.target.value)} placeholder="you@example.com" autoComplete="email"/></label>
+            <label className="set-field">密码（至少 8 位）
+              <input type="password" value={authPassword} onChange={e=>setAuthPassword(e.target.value)} placeholder="设置或输入密码" autoComplete="current-password"/></label>
+            <div className="cta-row">
+              <button className="primary" disabled={authBusy} onClick={()=>doAuth('login')}>{authBusy?'处理中…':'登录'}</button>
+              <button disabled={authBusy} onClick={()=>doAuth('register')}>注册新账号</button>
+            </div>
+          </>}
         </main>
       )}
 
