@@ -309,15 +309,35 @@ footer{text-align:center;color:#5d6276;font-size:12px;padding:22px;letter-spacin
 .gen-preview-box{max-width:min(980px,94vw);max-height:92vh;overflow:auto;text-align:center}
 .gen-preview-img{width:100%;max-height:68vh;object-fit:contain;border-radius:16px;background:#10111a}
 
-/* 强制登录页 / 分享只读页 */
-.auth-page{min-height:100dvh;display:grid;place-items:center;padding:24px}
-.auth-card{width:min(460px,94vw);background:rgba(255,255,255,.68);backdrop-filter:blur(18px);
- border:1px solid rgba(255,255,255,.9);border-radius:28px;box-shadow:0 26px 60px rgba(120,130,200,.3);
- padding:34px 34px 28px;animation:fadeUp .35s}
-.auth-card h2{margin:22px 0 8px;font-size:24px;letter-spacing:.06em}
-.auth-card .set-field input{width:100%}
-.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 6px}
-.auth-submit{width:100%;padding:14px;font-size:16px;border-radius:999px;margin-top:10px}
+/* 强制登录页 / 分享只读页：高对比、字大、层级明确 */
+.auth-page{min-height:100dvh;display:grid;place-items:center;padding:24px 16px}
+.auth-card{width:min(480px,100%);background:#fff;color:#171a2e;
+ border:2px solid #c9cdea;border-radius:24px;box-shadow:0 24px 64px rgba(52,58,110,.32);
+ padding:36px 36px 30px;animation:fadeUp .35s}
+.auth-card .brand h1{color:#171a2e;font-size:26px}
+.auth-card .brand p{color:#3d4266;font-size:14px;font-weight:600;letter-spacing:0}
+.auth-card .logo{background:linear-gradient(135deg,#5b4bd6,#1f8fb8);color:#fff}
+.auth-card h2{margin:26px 0 8px;font-size:30px;line-height:1.25;letter-spacing:.02em;color:#11142a}
+.auth-intro{margin:0 0 20px;font-size:16px;line-height:1.65;color:#2c3157;font-weight:600}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0 0 22px;padding:5px;background:#e8eaf6;border:2px solid #b9bfe0;border-radius:16px}
+.theme-space .auth-tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px;background:transparent;color:#343a63;border:2px solid transparent;border-radius:12px;font-size:18px;font-weight:800;line-height:1.25}
+.auth-tab span{font-size:13px;font-weight:600;color:#565d85}
+.theme-space .auth-tab.on{background:#4b3fc4;color:#fff;border-color:#342a96;box-shadow:0 6px 18px rgba(75,63,196,.35)}
+.auth-tab.on span{color:#e3e0ff}
+.auth-field{display:block;margin:0 0 18px;font-size:16px;font-weight:800;color:#171a2e}
+.auth-field>span:first-child{display:block;margin-bottom:8px}
+.auth-field input{display:block;width:100%;min-height:56px;padding:14px 16px;background:#fff;color:#11142a;
+ border:2px solid #7d84ad;border-radius:14px;font-size:17px;line-height:1.4}
+.auth-field input::placeholder{color:#5a6082;opacity:1}
+.auth-field input:focus{border-color:#4b3fc4;box-shadow:0 0 0 4px rgba(75,63,196,.22);outline:none}
+.auth-password{position:relative;display:block}
+.auth-password input{padding-right:84px}
+.theme-space .auth-show{position:absolute;right:8px;top:50%;transform:translateY(-50%);padding:8px 12px;background:#eceafd;color:#342a96;border:1px solid #b9b2ec;border-radius:10px;font-size:14px;font-weight:800}
+.auth-error{margin:0 0 16px;padding:13px 15px;background:#fff0f0;color:#9b1111;border:2px solid #e05252;border-radius:14px;font-size:15px;font-weight:700;line-height:1.55;word-break:break-word}
+.theme-space .auth-submit{width:100%;min-height:60px;padding:15px;font-size:19px;font-weight:900;letter-spacing:.03em;border-radius:16px;margin-top:2px;background:linear-gradient(135deg,#4b3fc4,#176f9e);color:#fff;border:2px solid #342a96;box-shadow:0 10px 24px rgba(75,63,196,.32)}
+.auth-submit:disabled{opacity:.65}
+.auth-note{margin:18px 0 0;padding-top:16px;border-top:1px solid #d6d9ec;font-size:14px;line-height:1.65;color:#3d4266}
+@media(max-width:560px){.auth-page{padding:14px 10px;place-items:start center}.auth-card{padding:26px 20px 24px;border-radius:20px}.auth-card h2{font-size:27px}.auth-intro{font-size:15px}.theme-space .auth-tab{font-size:16px;padding:11px 4px}.auth-field input{font-size:16px}}
 .share-card{text-align:center}
 .share-card .brand{justify-content:center;text-align:left}
 .share-card .tags{justify-content:center}

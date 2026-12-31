@@ -95,6 +95,7 @@ export default function App() {
   const [authEmail, setAuthEmail] = useState('');
   const [authPassword, setAuthPassword] = useState('');
   const [authBusy, setAuthBusy] = useState(false);
+  const [showAuthPassword, setShowAuthPassword] = useState(false);
   const [generations, setGenerations] = useState<Generation[]>([]);
   const [cloudUsage, setCloudUsage] = useState<{used:number;quota:number}|null>(null);
   const [sharedChar, setSharedChar] = useState<Character | null>(null);
@@ -668,20 +669,26 @@ export default function App() {
         <form className="auth-card" onSubmit={e=>{e.preventDefault(); doAuth(authMode);}}>
           <div className="brand"><span className="logo">角</span>
             <div><h1>角匠</h1><p>AI 演员 · 三视图定妆 × 360° 多视角舞台</p></div></div>
-          <h2>{authMode==='login' ? '登录后进入角匠' : '注册账号进入角匠'}</h2>
-          <p className="hint">未登录不能进入工作台、舞台、素材库与设置。登录后角色、生成记录与生成图云端同步，换设备登录读回；供应商密钥仍只存本地浏览器，不上传服务器。</p>
-          <div className="auth-tabs" role="tablist" aria-label="登录或注册">
-            <button type="button" role="tab" aria-selected={authMode==='login'} className={authMode==='login'?'primary':''} onClick={()=>{setAuthMode('login');setAuthError('');}}>登录</button>
-            <button type="button" role="tab" aria-selected={authMode==='register'} className={authMode==='register'?'primary':''} onClick={()=>{setAuthMode('register');setAuthError('');}}>注册新账号</button>
+          <h2>{authMode==='login' ? '登录角匠' : '注册角匠账号'}</h2>
+          <p className="auth-intro">{authMode==='login'
+            ? '已有账号：输入邮箱和密码登录。还没有账号？点下面「注册新账号」。'
+            : '第一次使用：填邮箱、设置至少 8 位密码，点「注册并进入」即可。'}</p>
+          <div className="auth-tabs" role="tablist" aria-label="选择登录或注册">
+            <button type="button" role="tab" aria-selected={authMode==='login'} className={authMode==='login'?'auth-tab on':'auth-tab'} onClick={()=>{setAuthMode('login');setAuthError('');}}>登录<span>已有账号</span></button>
+            <button type="button" role="tab" aria-selected={authMode==='register'} className={authMode==='register'?'auth-tab on':'auth-tab'} onClick={()=>{setAuthMode('register');setAuthError('');}}>注册新账号<span>第一次使用</span></button>
           </div>
-          <label className="set-field">邮箱
-            <input type="email" required value={authEmail} onChange={e=>setAuthEmail(e.target.value)} placeholder="you@example.com" autoComplete="email"/></label>
-          <label className="set-field">密码（至少 8 位）
-            <input type="password" required minLength={8} value={authPassword} onChange={e=>setAuthPassword(e.target.value)}
-              placeholder={authMode==='register'?'设置密码':'输入密码'} autoComplete={authMode==='register'?'new-password':'current-password'}/></label>
-          {authError && <p className="models-error" role="alert">{authError}</p>}
+          <label className="auth-field"><span>邮箱</span>
+            <input type="email" required value={authEmail} onChange={e=>setAuthEmail(e.target.value)} placeholder="请输入邮箱，例如 you@example.com" autoComplete="email" inputMode="email"/></label>
+          <label className="auth-field"><span>密码{authMode==='register' ? '（至少 8 位）' : ''}</span>
+            <span className="auth-password">
+              <input type={showAuthPassword?'text':'password'} required minLength={8} value={authPassword} onChange={e=>setAuthPassword(e.target.value)}
+                placeholder={authMode==='register'?'请设置密码，至少 8 位':'请输入登录密码'} autoComplete={authMode==='register'?'new-password':'current-password'}/>
+              <button type="button" className="auth-show" onClick={()=>setShowAuthPassword(v=>!v)} aria-label={showAuthPassword?'隐藏密码':'显示密码'}>{showAuthPassword?'隐藏':'显示'}</button>
+            </span></label>
+          {authError && <p className="auth-error" role="alert">⚠ {authError}</p>}
           <button className="primary auth-submit" type="submit" disabled={authBusy}>
-            {authBusy ? '处理中…' : authMode==='login' ? '登录并进入' : '注册并进入'}</button>
+            {authBusy ? (authMode==='login'?'正在登录…':'正在注册…') : authMode==='login' ? '登录并进入角匠' : '注册并进入角匠'}</button>
+          <p className="auth-note">未登录不能进入工作台、舞台、素材库与设置。登录后角色与生成图云端同步；供应商密钥只存本机浏览器，不上传服务器。</p>
         </form>
       </div>
     );
