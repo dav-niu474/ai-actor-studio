@@ -234,27 +234,39 @@ export default function AuthPage(props: AuthPageProps) {
       <div className="gate-orbs" aria-hidden><i/><i/><i/></div>
       <div className="gate-layout">
         <section className="gate-brand" aria-label="角匠介绍">
+          <img className="gate-visual" src="/assets/threeview-hanfu.webp" alt="" aria-hidden/>
+          <div className="gate-veil" aria-hidden/>
+          <div className="gate-orbit" aria-hidden><i/><i/><i/></div>
           <div className="gate-logo-row"><span className="gate-logo" aria-hidden>角</span>
-            <div><p className="gate-name">角匠</p><p className="gate-tag">AI 演员 · 空间定妆舱</p></div></div>
-          <h1>先定妆，再登台。</h1>
-          <p className="gate-brand-copy">三视图定妆 × 360° 多视角舞台。登录后角色与生成图云端同步，换设备接着做。</p>
-          <ul className="gate-features">
-            <li>三视图工作台：本体、发型、妆容、服装、表情、动作、声音全套定妆</li>
-            <li>360° 舞台：正、斜侧、侧、背多视角查看</li>
-            <li>供应商密钥只存本机浏览器，不上传服务器</li>
-          </ul>
+            <div><p className="gate-name">角匠</p><p className="gate-tag">AI ACTOR ATELIER</p></div>
+            <span className="gate-coord" aria-hidden>SPACE CAPSULE — 360°</span></div>
+          <div className="gate-hero">
+            <p className="gate-eyebrow">空间定妆舱 · CHARACTER ATELIER</p>
+            <h1>先定妆，<br/>再登台。</h1>
+            <p className="gate-brand-copy">三视图定妆 × 360° 多视角舞台。<br/>登录后角色与生成图云端同步，换设备接着做。</p>
+            <ul className="gate-features">
+              <li>三视图工作台</li>
+              <li>360° 舞台</li>
+              <li>密钥只存本机</li>
+            </ul>
+          </div>
+          <p className="gate-vertical" aria-hidden>定妆 · 造型 · 登场</p>
         </section>
 
-        <form className="gate-card" onSubmit={submit} noValidate aria-label={heading}>
+        <form className={`gate-card${mode !== 'login' ? ' gate-card-long' : ''}`} onSubmit={submit} noValidate aria-label={heading}>
+          <p className="gate-form-eyebrow">{mode === 'login' ? 'WELCOME BACK' : mode === 'register' ? 'CREATE ACCOUNT' : 'RECOVER ACCOUNT'}</p>
           <h2>{heading}</h2>
           <p className="gate-intro">{intro}</p>
-          <div className="gate-tabs" role="tablist" aria-label="选择登录或注册">
+          <div className="gate-tabs" role="tablist" aria-label="选择登录、注册或找回密码">
             <button type="button" role="tab" aria-selected={mode === 'login'}
               className={mode === 'login' ? 'gate-tab on' : 'gate-tab'} onClick={() => switchMode('login')}>
               登录<span>已有账号</span></button>
             <button type="button" role="tab" aria-selected={mode === 'register'}
               className={mode === 'register' ? 'gate-tab on' : 'gate-tab'} onClick={() => switchMode('register')}>
               注册新账号<span>第一次使用</span></button>
+            <button type="button" role="tab" aria-selected={mode === 'forgot'}
+              className={mode === 'forgot' ? 'gate-tab on' : 'gate-tab'} onClick={() => switchMode('forgot')}>
+              找回密码<span>用恢复码</span></button>
           </div>
 
           {props.info && !summaryError && <p className="gate-info" role="status">{props.info}</p>}
@@ -332,12 +344,19 @@ export default function AuthPage(props: AuthPageProps) {
           </>}
 
           <button className="gate-submit" type="submit"
-            disabled={props.busy || (mode === 'register' && !agree)}>
+            disabled={props.busy || (mode === 'register' && !agree)}
+            aria-describedby={mode === 'register' && !agree ? 'auth-submit-hint' : undefined}>
             {props.busy
               ? (mode === 'login' ? '正在登录…' : mode === 'register' ? '正在注册…' : '正在重置密码…')
+              : mode === 'register' && !agree ? '勾选同意协议后可注册'
               : mode === 'login' ? '登录并进入角匠' : mode === 'register' ? '注册并进入角匠' : '重置密码并登录'}
           </button>
+          {mode === 'register' && !agree && <p className="field-hint" id="auth-submit-hint">注册按钮当前不可用：先勾选上方「我已阅读并同意」，按钮会变亮。</p>}
           <p className="gate-note">未登录不能进入工作台、舞台、素材库与设置。登录后角色与生成图云端同步；供应商密钥只存本机浏览器，不上传服务器。</p>
+          <p className="gate-docs">
+            <button type="button" className="gate-doc-link" onClick={() => setDoc('terms')}>《用户协议》</button>
+            <button type="button" className="gate-doc-link" onClick={() => setDoc('privacy')}>《隐私说明》</button>
+          </p>
         </form>
       </div>
 
