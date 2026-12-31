@@ -56,3 +56,8 @@ export async function loadGeneratedImage(charId: string): Promise<string | undef
 export async function deleteGeneratedImage(charId: string): Promise<void> {
   await tx('readwrite', s => s.delete(charId));
 }
+
+/** 清空本机全部生成图（退出登录/删除账号时防下一账号串数据）。失败抛错，不静默。 */
+export async function clearGeneratedImages(): Promise<void> {
+  await tx('readwrite', s => s.clear());
+}

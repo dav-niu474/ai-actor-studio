@@ -9,8 +9,9 @@ import Figure, { type FigureView } from './Figure';
 import type { ThemeProps } from './themes/contract';
 import SpaceTheme from './themes/SpaceTheme';
 import { GROOROUTE_BASE_URL, GROOROUTE_SIGNUP_URL, normalizeSettings, providerLabel, classifyModel, fetchModels, toggleEnabled, chatComplete, generateImageUrl } from './provider';
-import { cloudMe, cloudRegister, cloudLogin, cloudLogout, cloudListCharacters, cloudSyncCharacters, cloudDeleteCharacter, cloudShare, cloudFetchShare, cloudGenerations, cloudRecordGeneration, compressForCloud, type CloudUser, type Generation } from './cloud';
-import { isDataImage, isGeneratedImage, isIdbMarker, loadGeneratedImage, saveGeneratedImage, stripImagesForStorage } from './imageStore';
+import { cloudMe, cloudRegister, cloudLogin, cloudResetPassword, cloudChangePassword, cloudRegenerateRecoveryCode, cloudLogout, cloudLogoutAll, cloudDeleteAccount, cloudListCharacters, cloudSyncCharacters, cloudDeleteCharacter, cloudShare, cloudFetchShare, cloudGenerations, cloudRecordGeneration, compressForCloud, isAuthExpiredError, type CloudUser, type Generation } from './cloud';
+import { clearGeneratedImages, isDataImage, isGeneratedImage, isIdbMarker, loadGeneratedImage, saveGeneratedImage, stripImagesForStorage } from './imageStore';
+import AuthPage, { GateChecking, PasswordInput, PasswordRules, RecoveryCodeSave, ShareGate, formatExpiry, newPasswordError } from './AuthPage';
 
 type View = 'workbench' | 'stage' | 'library' | 'assets' | 'settings';
 const COLOR_DOT: Record<string,string> = {乌黑:'#1c1512',深棕:'#3a2417',栗色:'#6b3a22',酒红:'#7a1f2d',银白:'#e6e6ea',金色:'#d9b45b',雾蓝:'#7d9bb8',樱粉:'#f2b8c6',雾紫:'#a58bc4',奶茶棕:'#b08a63',亚麻灰:'#b8b0a0',玄黑:'#17171c',正红:'#b51f2d',月白:'#f2eee2',藏青:'#22355c',墨绿:'#1f4d3a',香槟金:'#d9bc7a',雾灰:'#9aa0a8',天青:'#7fb3c8',藕粉:'#e3b7bd',焦糖:'#a96a35',奶白:'#f5efe0',炭灰:'#3c3f45',军绿:'#4c5b3a',驼色:'#b08d5f',宝蓝:'#2456b8',玫红:'#c22a6b',紫棠:'#6d3a6e',裸粉:'#e8b7a8',豆沙:'#b76e63',枫叶红:'#b04a2f',浆果色:'#7e2a4a',奶茶色:'#c49a72',梅子色:'#8e3a5c',冷白皮:'#f6e3d3',自然白:'#f0d3b8',暖黄皮:'#e5bd92',小麦色:'#c98f5f',蜜糖色:'#b57a45',古铜色:'#96603a'};
@@ -18,6 +19,8 @@ const LS_C = 'actor-studio-characters-v1';
 const LS_S = 'actor-studio-settings-v1';
 const LS_A = 'actor-studio-my-assets-v1';
 const LS_T = 'actor-studio-theme-v1';
+const LS_REMEMBER_EMAIL = 'actor-studio-remember-email-v1'; // 只存邮箱，绝不存密码
+const LS_OWNER_EMAIL = 'actor-studio-owner-email-v1'; // 本机数据属于哪个账号，防换账号串数据
 
 function load<T>(key: string, fallback: T): T {
   try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
@@ -88,78 +91,312 @@ export default function App() {
   // 强制登录：未登录不能进入任何界面（分享只读链接除外，公开打开）
   const shareToken = new URLSearchParams(location.search).get('share');
   const [authState, setAuthState] = useState<'checking'|'guest'|'authed'>('checking');
-  const [authMode, setAuthMode] = useState<'login'|'register'>('login');
   const [authError, setAuthError] = useState('');
+  const [authInfo, setAuthInfo] = useState('');
   const [cloudUser, setCloudUser] = useState<CloudUser | null>(null);
   const [syncState, setSyncState] = useState<'local'|'syncing'|'synced'|'error'>('local');
-  const [authEmail, setAuthEmail] = useState('');
-  const [authPassword, setAuthPassword] = useState('');
   const [authBusy, setAuthBusy] = useState(false);
-  const [showAuthPassword, setShowAuthPassword] = useState(false);
+  const [lastEmail, setLastEmail] = useState(() => { try { return localStorage.getItem(LS_REMEMBER_EMAIL) || ''; } catch { return ''; } });
+  const [rememberPref, setRememberPref] = useState(() => { try { return !!localStorage.getItem(LS_REMEMBER_EMAIL); } catch { return false; } });
   const [generations, setGenerations] = useState<Generation[]>([]);
   const [cloudUsage, setCloudUsage] = useState<{used:number;quota:number}|null>(null);
   const [sharedChar, setSharedChar] = useState<Character | null>(null);
+  const [shareError, setShareError] = useState('');
+  const [sessionExpiresAt, setSessionExpiresAt] = useState<string | number | null>(null);
+  const [accountLimits, setAccountLimits] = useState<Record<string, unknown> | null>(null);
+  const [pendingRecovery, setPendingRecovery] = useState<{code:string; user:CloudUser; source:'register'|'reset'|'settings'}|null>(null);
+  const [checkError, setCheckError] = useState('');
+  const [checkSlow, setCheckSlow] = useState(false);
+  // 设置页账号区
+  const [accountBusy, setAccountBusy] = useState('');
+  const [accountInfo, setAccountInfo] = useState('');
+  const [changeCurrent, setChangeCurrent] = useState('');
+  const [changeNew, setChangeNew] = useState('');
+  const [changeConfirm, setChangeConfirm] = useState('');
+  const [changeErrors, setChangeErrors] = useState<Record<string,string>>({});
+  const [recoveryPw, setRecoveryPw] = useState('');
+  const [recoveryError, setRecoveryError] = useState('');
+  const [deletePw, setDeletePw] = useState('');
+  const [deleteError, setDeleteError] = useState('');
   const cloudReady = useRef(false);
+  const authBusyRef = useRef(false);
+  const accountBusyRef = useRef(false);
+  const checkBusyRef = useRef(false);
+  const cloudUserRef = useRef<CloudUser | null>(null);
+  const suppressPersistRef = useRef(false);
+  const suppressExpiredRef = useRef(false);
+  const dirtyRef = useRef(false);
+  const charsRef = useRef(chars);
+  charsRef.current = chars;
+  const errMsg = (e: unknown) => e instanceof Error ? e.message : String(e);
 
-  async function refreshGenerations() {
+  async function refreshGenerations(quiet = true) {
     try { const g = await cloudGenerations(); setGenerations(g.generations);
-      setCloudUsage({ used: g.imageUsedBytes, quota: g.imageQuotaBytes }); } catch { /* 未登录忽略 */ }
+      setCloudUsage({ used: g.imageUsedBytes, quota: g.imageQuotaBytes });
+      if (!quiet) showNotice(`生成记录已刷新，共 ${g.generations.length} 条。`, 'success');
+    } catch (e) { if (!quiet && !isAuthExpiredError(e)) showNotice(`刷新生成记录失败：${errMsg(e)}`, 'error'); }
+  }
+  async function refreshMe() {
+    try { const me = await cloudMe();
+      setSessionExpiresAt(me.sessionExpiresAt ?? null);
+      setAccountLimits(me.limits ?? null);
+    } catch { /* 到期/额度只是展示，失败不挡使用；401 由过期事件处理 */ }
   }
   async function pullCloud(user: CloudUser) {
     const { characters: remote } = await cloudListCharacters();
-    if (remote.length) {
-      setChars(local => {
-        const byId = new Map(local.map(c => [c.id, c]));
-        for (const r of remote) {
-          const l = byId.get(r.id);
-          if (!l || (r.updatedAt || 0) >= (l.updatedAt || 0)) byId.set(r.id, r);
-        }
-        const demo = byId.get('preset-4');
-        const rest = [...byId.values()].filter(c => c.id !== 'preset-4');
-        return demo ? [demo, ...rest] : rest;
-      });
+    const byId = new Map(charsRef.current.map(c => [c.id, c]));
+    for (const r of remote) {
+      const l = byId.get(r.id);
+      if (!l || (r.updatedAt || 0) >= (l.updatedAt || 0)) byId.set(r.id, r);
     }
+    const demo = byId.get('preset-4');
+    const rest = [...byId.values()].filter(c => c.id !== 'preset-4');
+    const merged = demo ? [demo, ...rest] : rest;
+    if (remote.length) setChars(merged);
     cloudReady.current = true;
+    if (dirtyRef.current) {
+      // 过期/断网期间没同步上去的本机改动，重新登录后补同步，不静默丢
+      setSyncState('syncing');
+      await cloudSyncCharacters(merged);
+      dirtyRef.current = false;
+    }
     setSyncState('synced');
     showNotice(`已登录 ${user.email}，云端 ${remote.length} 个角色已同步到本机。`, 'success');
     refreshGenerations();
   }
-  useEffect(() => {
-    cloudMe().then(async ({ user }) => {
-      if (user) {
-        setCloudUser(user); setAuthState('authed');
-        await pullCloud(user).catch(e => showNotice(`云端同步失败：${e.message}`, 'error'));
+  /** 清除本机全部用户数据：三键 + IndexedDB 生成图 + 状态重置，防下一账号串数据/Key 泄露。 */
+  async function clearLocalData(): Promise<string> {
+    suppressPersistRef.current = true;
+    try { localStorage.removeItem(LS_C); localStorage.removeItem(LS_S); localStorage.removeItem(LS_A); } catch { /* 忽略 */ }
+    cloudReady.current = false; dirtyRef.current = false;
+    setChars(JSON.parse(JSON.stringify(PRESETS)) as Character[]);
+    setSettings(normalizeSettings(null));
+    setMyAssets([]);
+    setCurrentId((PRESETS.find(c => c.id === 'preset-4') || PRESETS[0])?.id || '');
+    setGenerations([]); setCloudUsage(null); setSyncState('local');
+    setGenPreview(null); setNoticeState(null); setModelsError(''); setModelQ('');
+    setSessionExpiresAt(null); setAccountLimits(null);
+    let warn = '';
+    try { await clearGeneratedImages(); }
+    catch (e) { warn = `本机生成图清除失败：${errMsg(e)}。`; }
+    // 等重置触发的持久化 effect 跑完（期间被 suppress 跳过）再恢复写入
+    setTimeout(() => { suppressPersistRef.current = false; }, 0);
+    return warn;
+  }
+  /** 登录/注册/重置成功后：本机数据若属于别的账号，先清掉再进，绝不串号。 */
+  async function prepareForUser(user: CloudUser) {
+    let owner = '';
+    try { owner = localStorage.getItem(LS_OWNER_EMAIL) || ''; } catch { /* 忽略 */ }
+    if (owner && owner !== user.email) await clearLocalData();
+    try { localStorage.setItem(LS_OWNER_EMAIL, user.email); } catch { /* 忽略 */ }
+    setLastEmail(user.email);
+  }
+  function applyRemember(email: string, remember: boolean) {
+    setRememberPref(remember);
+    try {
+      if (remember) localStorage.setItem(LS_REMEMBER_EMAIL, email);
+      else localStorage.removeItem(LS_REMEMBER_EMAIL);
+    } catch { /* 忽略 */ }
+  }
+  async function enterApp(user: CloudUser) {
+    cloudUserRef.current = user;
+    setCloudUser(user); setAuthError(''); setAuthInfo('');
+    setAuthState('authed'); setView('workbench');
+    refreshMe();
+    await pullCloud(user).catch(e => {
+      if (isAuthExpiredError(e)) return; // 过期事件已回登录页并提示
+      setSyncState('error');
+      showNotice(`云端同步失败：${errMsg(e)}。本机数据还在，检查网络后改动任意参数会重试同步。`, 'error');
+    });
+  }
+  async function handleAuth(kind: 'login' | 'register' | 'reset', email: string, password: string, remember: boolean, recoveryCode?: string) {
+    if (authBusyRef.current) return; // 防重复提交
+    authBusyRef.current = true; setAuthBusy(true); setAuthError(''); setAuthInfo('');
+    try {
+      const result = kind === 'login' ? await cloudLogin(email, password)
+        : kind === 'register' ? await cloudRegister(email, password)
+        : await cloudResetPassword(email, recoveryCode || '', password);
+      const user = result.user;
+      await prepareForUser(user);
+      applyRemember(email, remember);
+      const code = (result as { recoveryCode?: string }).recoveryCode;
+      if (kind !== 'login' && code) {
+        // 先保存恢复码才进入；刷新丢失可在设置凭密码重新生成
+        setPendingRecovery({ code, user, source: kind === 'register' ? 'register' : 'reset' });
+        setAuthState('guest');
+      } else {
+        await enterApp(user);
+        if (kind !== 'login')
+          showNotice('账号已就绪，但服务器这次没返回恢复码。请到设置里凭密码重新生成恢复码并保存，否则忘记密码无法找回。', 'error');
+      }
+    } catch (e) {
+      setAuthError(`${kind === 'login' ? '登录' : kind === 'register' ? '注册' : '重置密码'}失败：${errMsg(e)}`);
+    } finally { authBusyRef.current = false; setAuthBusy(false); }
+  }
+  async function checkAuth() {
+    if (checkBusyRef.current) return;
+    checkBusyRef.current = true;
+    setAuthState('checking'); setCheckError(''); setCheckSlow(false);
+    const slowTimer = setTimeout(() => setCheckSlow(true), 6000);
+    try {
+      const me = await cloudMe();
+      if (me.user) {
+        setSessionExpiresAt(me.sessionExpiresAt ?? null);
+        setAccountLimits(me.limits ?? null);
+        await prepareForUser(me.user);
+        await enterApp(me.user);
       } else setAuthState('guest');
-    }).catch(e => { setAuthState('guest'); setAuthError(`登录状态检查失败：${e instanceof Error ? e.message : e}，请登录重试。`); });
+    } catch (e) {
+      if (isAuthExpiredError(e)) setAuthState('guest');
+      else setCheckError(errMsg(e)); // 留在确认页给重试，不只报错进登录
+    } finally { clearTimeout(slowTimer); setCheckSlow(false); checkBusyRef.current = false; }
+  }
+  useEffect(() => {
+    checkAuth();
     if (shareToken) cloudFetchShare(shareToken).then(({ character }) => setSharedChar(character))
-      .catch(e => setAuthError(`分享链接打开失败：${e instanceof Error ? e.message : e}`));
+      .catch(e => setShareError(`分享链接打开失败：${errMsg(e)}`));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  // 登录后角色变更自动同步（防抖）
+  // 会话过期（同步等任意请求 401）：回登录页、保留邮箱、明确提示，不静默失败
+  useEffect(() => {
+    const onExpired = () => {
+      if (suppressExpiredRef.current || !cloudUserRef.current) return;
+      const email = cloudUserRef.current.email;
+      cloudUserRef.current = null; cloudReady.current = false;
+      setCloudUser(null); setLastEmail(email);
+      setSyncState(prev => prev === 'synced' ? 'synced' : 'error');
+      setNoticeState(null); setPendingRecovery(null);
+      setAuthInfo('');
+      setAuthError('登录已过期，请重新登录。本机未同步的内容还在，用同一账号登录后会继续同步；换账号登录会先清除本机数据。');
+      setAuthState('guest'); setView('workbench');
+    };
+    window.addEventListener('actor-auth-expired', onExpired);
+    return () => window.removeEventListener('actor-auth-expired', onExpired);
+  }, []);
+  // 登录后角色变更自动同步（防抖）；失败明确提示，401 走过期事件
   useEffect(() => {
     if (!cloudUser || !cloudReady.current) return;
+    dirtyRef.current = true;
     setSyncState('syncing');
     const t = setTimeout(() => {
-      cloudSyncCharacters(chars).then(() => setSyncState('synced'))
-        .catch(() => setSyncState('error'));
+      cloudSyncCharacters(chars).then(() => { dirtyRef.current = false; setSyncState('synced'); })
+        .catch(e => {
+          setSyncState('error');
+          if (!isAuthExpiredError(e))
+            showNotice(`云端同步失败：${errMsg(e)}。改动还在本机，检查网络后改动任意参数会重试；同步成功前不要退出登录。`, 'error');
+        });
     }, 1500);
     return () => clearTimeout(t);
   }, [chars, cloudUser]);
 
-  async function doAuth(mode: 'login' | 'register') {
-    setAuthBusy(true); setAuthError('');
-    try {
-      const { user } = mode === 'register'
-        ? await cloudRegister(authEmail, authPassword) : await cloudLogin(authEmail, authPassword);
-      setCloudUser(user); setAuthPassword(''); setAuthState('authed'); setView('workbench');
-      await pullCloud(user).catch(e => showNotice(`云端同步失败：${e.message}`, 'error'));
-    } catch (e) { setAuthError(`${mode === 'register' ? '注册' : '登录'}失败：${e instanceof Error ? e.message : e}`); }
-    finally { setAuthBusy(false); }
+  function clearAccountFields() {
+    setChangeCurrent(''); setChangeNew(''); setChangeConfirm(''); setChangeErrors({});
+    setRecoveryPw(''); setRecoveryError(''); setDeletePw(''); setDeleteError(''); setAccountInfo('');
+  }
+  async function finishSignOut(info: string, error = '') {
+    const warn = await clearLocalData();
+    try { localStorage.removeItem(LS_OWNER_EMAIL); } catch { /* 忽略 */ }
+    cloudUserRef.current = null; setCloudUser(null);
+    setPendingRecovery(null); clearAccountFields();
+    setAuthError(error || warn);
+    setAuthInfo(error || warn ? '' : info);
+    setAuthState('guest'); setView('workbench');
   }
   async function doLogout() {
-    await cloudLogout().catch(() => undefined);
-    cloudReady.current = false; setCloudUser(null); setSyncState('local'); setGenerations([]); setCloudUsage(null);
-    setAuthState('guest'); setView('workbench');
+    const unsynced = syncState !== 'synced' || dirtyRef.current;
+    const ok = confirm(
+      '退出登录？\n\n将清除本机的角色、设置、供应商密钥和生成图（云端数据保留，重新登录可读回；供应商密钥需重新填写）。'
+      + (unsynced ? '\n\n⚠ 当前还有内容没有同步成功，退出后未同步的内容会丢失。建议先检查网络、等同步成功再退出。' : '')
+      + '\n\n确定退出？');
+    if (!ok) return;
+    suppressExpiredRef.current = true;
+    let failure = '';
+    try { await cloudLogout(); }
+    catch (e) { failure = `退出登录时服务器没确认（${errMsg(e)}），但本机数据已清除；如担心会话仍有效，可重新登录后在设置里「退出所有设备」。`; }
+    finally { suppressExpiredRef.current = false; }
+    if (!rememberPref) setLastEmail('');
+    await finishSignOut('已退出登录，本机角色、设置、供应商密钥与生成图已清除。', failure);
+  }
+  async function runAccount(key: string, fn: () => Promise<void>) {
+    if (accountBusyRef.current) return;
+    accountBusyRef.current = true; setAccountBusy(key); setAccountInfo('');
+    try { await fn(); }
+    finally { accountBusyRef.current = false; setAccountBusy(''); }
+  }
+  function submitChangePassword(e: React.FormEvent) {
+    e.preventDefault();
+    if (!cloudUser) return;
+    const errors: Record<string,string> = {};
+    if (!changeCurrent) errors.current = '请填写当前密码。';
+    const pe = newPasswordError(changeNew, cloudUser.email);
+    if (pe) errors.next = pe;
+    if (!changeConfirm) errors.confirm = '请再输入一次新密码确认。';
+    else if (changeConfirm !== changeNew) errors.confirm = '两次输入的新密码不一致，请重新输入。';
+    if (changeCurrent && changeNew && changeCurrent === changeNew) errors.next = '新密码不能与当前密码相同。';
+    setChangeErrors(errors);
+    if (Object.keys(errors).length) return;
+    runAccount('change', async () => {
+      try {
+        await cloudChangePassword(changeCurrent, changeNew);
+        setChangeCurrent(''); setChangeNew(''); setChangeConfirm(''); setChangeErrors({});
+        setAccountInfo('密码已修改。下次登录请用新密码；恢复码不变。');
+        refreshMe();
+      } catch (err) {
+        if (!isAuthExpiredError(err)) setChangeErrors({ form: `修改密码失败：${errMsg(err)}` });
+      }
+    });
+  }
+  function submitRegenerateRecovery(e: React.FormEvent) {
+    e.preventDefault();
+    if (!cloudUser) return;
+    if (!recoveryPw) { setRecoveryError('请填写当前密码，确认是你本人操作。'); return; }
+    setRecoveryError('');
+    runAccount('recovery', async () => {
+      try {
+        const { recoveryCode } = await cloudRegenerateRecoveryCode(recoveryPw);
+        setRecoveryPw('');
+        setPendingRecovery({ code: recoveryCode, user: cloudUser, source: 'settings' });
+      } catch (err) {
+        if (!isAuthExpiredError(err)) setRecoveryError(`重新生成恢复码失败：${errMsg(err)}`);
+      }
+    });
+  }
+  function doLogoutAll() {
+    if (!confirm('退出所有设备？\n\n所有设备上的登录都会失效，包括这台；本机角色、设置、供应商密钥与生成图也会清除（云端保留）。确定？')) return;
+    runAccount('logoutAll', async () => {
+      suppressExpiredRef.current = true;
+      try {
+        await cloudLogoutAll();
+        suppressExpiredRef.current = false;
+        if (!rememberPref) setLastEmail('');
+        await finishSignOut('已退出所有设备，请重新登录。');
+      } catch (err) {
+        suppressExpiredRef.current = false;
+        if (!isAuthExpiredError(err)) setAccountInfo('');
+        if (!isAuthExpiredError(err)) showNotice(`退出所有设备失败：${errMsg(err)}，当前仍保持登录，可重试。`, 'error');
+      }
+    });
+  }
+  function submitDeleteAccount(e: React.FormEvent) {
+    e.preventDefault();
+    if (!cloudUser) return;
+    if (!deletePw) { setDeleteError('请填写当前密码，确认是你本人操作。'); return; }
+    setDeleteError('');
+    if (!confirm('删除账号？\n\n云端账号、角色与生成图会被删除且不可恢复，本机数据也会清除。确定删除？')) return;
+    if (!confirm('再次确认：真的删除这个账号吗？删除后无法找回，也无法用恢复码恢复。')) return;
+    const email = cloudUser.email;
+    runAccount('delete', async () => {
+      suppressExpiredRef.current = true;
+      try {
+        await cloudDeleteAccount(deletePw);
+        suppressExpiredRef.current = false;
+        if (lastEmail === email) { setLastEmail(''); applyRemember('', false); }
+        await finishSignOut('账号已删除，云端与本机数据已清除。');
+      } catch (err) {
+        suppressExpiredRef.current = false;
+        if (!isAuthExpiredError(err)) setDeleteError(`删除账号失败：${errMsg(err)}`);
+      }
+    });
   }
   async function migrateLocalToCloud() {
     if (!cloudUser) { showNotice('先登录，再一键迁移本地角色上云。', 'error'); return; }
@@ -183,7 +420,7 @@ export default function App() {
       setChars(prepared);
       setSyncState('synced'); refreshGenerations();
       showNotice(`本地迁移完成：${saved} 个角色、${images} 张生成图已上云，换设备登录即可读回。`, 'success');
-    } catch (e) { setSyncState('error'); showNotice(`迁移失败：${e instanceof Error ? e.message : e}`, 'error'); }
+    } catch (e) { setSyncState('error'); if (!isAuthExpiredError(e)) showNotice(`迁移失败：${e instanceof Error ? e.message : e}`, 'error'); }
   }
   async function shareCharacter(c: Character) {
     if (!cloudUser) { setAuthState('guest'); return; }
@@ -193,7 +430,7 @@ export default function App() {
       const link = location.origin + url;
       await navigator.clipboard?.writeText(link).catch(() => undefined);
       showNotice(`「${c.name}」分享链接已复制：${link}（只读公开页，任何人可看）`, 'success');
-    } catch (e) { showNotice(`分享失败：${e instanceof Error ? e.message : e}`, 'error'); }
+    } catch (e) { if (!isAuthExpiredError(e)) showNotice(`分享失败：${e instanceof Error ? e.message : e}`, 'error'); }
   }
 
   const [busy, setBusy] = useState('');
@@ -262,9 +499,9 @@ export default function App() {
       }
     }
   };
-  useEffect(() => { safePersist(LS_C, stripImagesForStorage(chars), '角色数据'); }, [chars]);
-  useEffect(() => { safePersist(LS_S, settings, '设置'); }, [settings]);
-  useEffect(() => { safePersist(LS_A, myAssets.map(m => ({ ...m, snapshot: stripImagesForStorage([m.snapshot])[0] })), '我的资产'); }, [myAssets]);
+  useEffect(() => { if (!suppressPersistRef.current) safePersist(LS_C, stripImagesForStorage(chars), '角色数据'); }, [chars]);
+  useEffect(() => { if (!suppressPersistRef.current) safePersist(LS_S, settings, '设置'); }, [settings]);
+  useEffect(() => { if (!suppressPersistRef.current) safePersist(LS_A, myAssets.map(m => ({ ...m, snapshot: stripImagesForStorage([m.snapshot])[0] })), '我的资产'); }, [myAssets]);
   useEffect(() => { window.scrollTo({top:0}); setShowExport(false); }, [view]);
   useEffect(() => {
     if (!detail) return;
@@ -637,61 +874,23 @@ export default function App() {
   );
 
   // 分享只读链接公开打开，不进任何工作界面
-  if (shareToken && authState !== 'authed') {
-    return (
-      <div className="app theme-space auth-page" data-theme="space">
-        <div className="auth-card share-card">
-          <div className="brand"><span className="logo">角</span>
-            <div><h1>角匠</h1><p>AI 演员 · 分享角色（只读）</p></div></div>
-          {sharedChar ? <>
-            <h2>{sharedChar.name}</h2>
-            {sharedChar.imageUrl && <img className="gen-preview-img" src={sharedChar.imageUrl} alt={sharedChar.name}/>}
-            <p>{sharedChar.persona}</p>
-            <div className="tags">{(sharedChar.tags||[]).map(t=><span key={t}>{t}</span>)}</div>
-            <p className="hint">{lookText(sharedChar)}</p>
-          </> : <p className="hint">{authError || '正在打开分享角色…'}</p>}
-          <div className="cta-row">
-            <a className="signup-btn" href={location.pathname}>登录角匠</a>
-          </div>
-          <p className="hint">分享页只读公开；登录后才能进入工作台、舞台、素材库与设置。</p>
-        </div>
-      </div>
-    );
-  }
-  if (authState === 'checking') {
-    return <div className="app theme-space auth-page" data-theme="space">
-      <div className="auth-card"><div className="brand"><span className="logo">角</span>
-        <div><h1>角匠</h1><p>正在确认登录状态…</p></div></div></div></div>;
-  }
+  if (shareToken && authState !== 'authed')
+    return <ShareGate character={sharedChar} error={shareError} look={sharedChar ? lookText(sharedChar) : ''}/>;
+  if (authState === 'checking')
+    return <GateChecking error={checkError} slow={checkSlow}
+      onRetry={checkAuth} onGoLogin={() => { setCheckError(''); setAuthState('guest'); }}/>;
+  // 注册/重置成功：先保存恢复码才进入
+  if (pendingRecovery && pendingRecovery.source !== 'settings')
+    return <RecoveryCodeSave code={pendingRecovery.code} email={pendingRecovery.user.email}
+      source={pendingRecovery.source} variant="page"
+      onDone={() => { const user = pendingRecovery.user; setPendingRecovery(null); enterApp(user); }}/>;
   if (authState === 'guest' || !cloudUser) {
-    return (
-      <div className="app theme-space auth-page" data-theme="space">
-        <form className="auth-card" onSubmit={e=>{e.preventDefault(); doAuth(authMode);}}>
-          <div className="brand"><span className="logo">角</span>
-            <div><h1>角匠</h1><p>AI 演员 · 三视图定妆 × 360° 多视角舞台</p></div></div>
-          <h2>{authMode==='login' ? '登录角匠' : '注册角匠账号'}</h2>
-          <p className="auth-intro">{authMode==='login'
-            ? '已有账号：输入邮箱和密码登录。还没有账号？点下面「注册新账号」。'
-            : '第一次使用：填邮箱、设置至少 8 位密码，点「注册并进入」即可。'}</p>
-          <div className="auth-tabs" role="tablist" aria-label="选择登录或注册">
-            <button type="button" role="tab" aria-selected={authMode==='login'} className={authMode==='login'?'auth-tab on':'auth-tab'} onClick={()=>{setAuthMode('login');setAuthError('');}}>登录<span>已有账号</span></button>
-            <button type="button" role="tab" aria-selected={authMode==='register'} className={authMode==='register'?'auth-tab on':'auth-tab'} onClick={()=>{setAuthMode('register');setAuthError('');}}>注册新账号<span>第一次使用</span></button>
-          </div>
-          <label className="auth-field"><span>邮箱</span>
-            <input type="email" required value={authEmail} onChange={e=>setAuthEmail(e.target.value)} placeholder="请输入邮箱，例如 you@example.com" autoComplete="email" inputMode="email"/></label>
-          <label className="auth-field"><span>密码{authMode==='register' ? '（至少 8 位）' : ''}</span>
-            <span className="auth-password">
-              <input type={showAuthPassword?'text':'password'} required minLength={8} value={authPassword} onChange={e=>setAuthPassword(e.target.value)}
-                placeholder={authMode==='register'?'请设置密码，至少 8 位':'请输入登录密码'} autoComplete={authMode==='register'?'new-password':'current-password'}/>
-              <button type="button" className="auth-show" onClick={()=>setShowAuthPassword(v=>!v)} aria-label={showAuthPassword?'隐藏密码':'显示密码'}>{showAuthPassword?'隐藏':'显示'}</button>
-            </span></label>
-          {authError && <p className="auth-error" role="alert">⚠ {authError}</p>}
-          <button className="primary auth-submit" type="submit" disabled={authBusy}>
-            {authBusy ? (authMode==='login'?'正在登录…':'正在注册…') : authMode==='login' ? '登录并进入角匠' : '注册并进入角匠'}</button>
-          <p className="auth-note">未登录不能进入工作台、舞台、素材库与设置。登录后角色与生成图云端同步；供应商密钥只存本机浏览器，不上传服务器。</p>
-        </form>
-      </div>
-    );
+    return <AuthPage initialEmail={lastEmail} rememberDefault={rememberPref}
+      busy={authBusy} serverError={authError} info={authInfo}
+      onClearServerError={() => setAuthError('')}
+      onLogin={(email, password, remember) => handleAuth('login', email, password, remember)}
+      onRegister={(email, password, remember) => handleAuth('register', email, password, remember)}
+      onReset={(email, recoveryCode, newPassword, remember) => handleAuth('reset', email, newPassword, remember, recoveryCode)}/>;
   }
   if (!current) return <div className="app"><p style={{padding:40}}>暂无角色，请刷新。</p></div>;
 
@@ -705,7 +904,7 @@ export default function App() {
           {([['workbench','三视图工作台'],['stage','360° 多视角舞台'],['assets',`参考素材库 ${visibleAssets.length}`],['library','我的角色'],['settings','设置']] as [View,string][]).map(([v,l]) =>
             <button key={v} className={view===v?'nav on':'nav'} onClick={()=>setView(v)}>{l}</button>)}
           <button className="nav" onClick={()=>setView('settings')} title="账号与云同步">
-            {`${cloudUser.email} · ${syncState==='synced'?'已同步':syncState==='syncing'?'同步中…':'同步失败'}`}</button>
+            {`${cloudUser.email} · ${syncState==='synced'?'已同步':syncState==='error'?'同步失败':'同步中…'}`}</button>
         </nav>
       </header>
       {notice && <div className={`toast toast-${notice.kind}`} role={notice.kind==='error'?'alert':'status'}>
@@ -849,7 +1048,7 @@ export default function App() {
                     <button onClick={()=>{const n=JSON.parse(JSON.stringify(c));n.id=uid();n.name+=' 副本';n.example=false;setChars(cs=>[n,...cs]);}}>复制</button>
                     <button onClick={()=>{setMyAssets(a=>[{id:uid(),name:c.name,tags:c.tags,snapshot:JSON.parse(JSON.stringify(c))},...a]);setNotice('已存入我的资产。');}}>存资产</button>
                     <button onClick={()=>shareCharacter(c)}>分享</button>
-                    {!c.example && <button className="danger" onClick={()=>{if(confirm('删除该角色？')){setChars(cs=>cs.filter(x=>x.id!==c.id)); if(cloudUser) cloudDeleteCharacter(c.id).catch(()=>undefined);}}}>删除</button>}
+                    {!c.example && <button className="danger" onClick={()=>{if(confirm('删除该角色？')){setChars(cs=>cs.filter(x=>x.id!==c.id)); if(cloudUser) cloudDeleteCharacter(c.id).catch(e=>{ if (!isAuthExpiredError(e)) showNotice(`云端删除角色失败：${e instanceof Error ? e.message : e}，刷新后该角色可能还在。`, 'error'); });}}}>删除</button>}
                   </div>
                 </div>
               </article>))}
@@ -930,10 +1129,21 @@ export default function App() {
           <p className="hint">生成前会确认次数与计费：配齐 1 次文本调用、定妆图 1 张。报错直接显示供应商原文（如额度不足 403）。角色自动同步云端，换设备登录读回。</p>
           <h2>账号与云同步</h2>
           {cloudUser ? <>
-            <p className="hint">已登录 {cloudUser.email} · 同步状态：{syncState==='synced'?'已同步':syncState==='syncing'?'同步中…':'同步失败，检查网络后改动任意参数会重试'}。角色自动同步到云端，生成图自动上云（单图上限 4MB、每账号配额 50MB，D1 免费整库 500MB）。供应商密钥仍只存本地浏览器，不上传服务器。</p>
-            <div className="cta-row">
+            <p className="hint">已登录 {cloudUser.email} · 同步状态：{syncState==='synced'?'已同步':syncState==='syncing'?'同步中…':syncState==='error'?'同步失败，检查网络后改动任意参数会重试':'本地'}。角色自动同步到云端，生成图自动上云。供应商密钥仍只存本地浏览器，不上传服务器；退出登录会清除本机角色、设置、供应商密钥与生成图。</p>
+            {sessionExpiresAt !== null && sessionExpiresAt !== '' &&
+              <p className="hint">本次登录到期时间：{formatExpiry(sessionExpiresAt)}。到期后会回到登录页，重新登录即可继续。</p>}
+            {accountLimits && Object.keys(accountLimits).length > 0 &&
+              <p className="hint">账号额度：{Object.entries(accountLimits).map(([k, v]) => {
+                const label = ({ characters:'角色数', maxCharacters:'角色上限', images:'图片数', maxImages:'图片上限',
+                  imageBytes:'图片空间', imageQuotaBytes:'图片空间上限', generations:'生成次数',
+                  generationsPerDay:'每日生成上限', dailyGenerations:'每日生成上限' } as Record<string,string>)[k] || k;
+                const val = typeof v === 'number' && /bytes/i.test(k) ? `${(v/1048576).toFixed(0)}MB` : String(v);
+                return `${label} ${val}`;
+              }).join(' · ')}</p>}
+            {accountInfo && <p className="account-info" role="status">{accountInfo}</p>}
+            <div className="cta-row account-actions">
               <button className="primary" onClick={migrateLocalToCloud}>一键迁移本地角色与生成图上云</button>
-              <button onClick={()=>{refreshGenerations();}}>刷新生成记录</button>
+              <button onClick={()=>refreshGenerations(false)}>刷新生成记录</button>
               <button onClick={doLogout}>退出登录</button>
             </div>
             {cloudUsage && <p className="hint">云端图片已用 {(cloudUsage.used/1048576).toFixed(1)}MB / {(cloudUsage.quota/1048576).toFixed(0)}MB</p>}
@@ -943,17 +1153,63 @@ export default function App() {
                 <span className="model-id">{new Date(g.created_at).toLocaleString()} · {g.model || g.kind}</span>
                 <span className="badge">{g.kind}</span></div>)}
             </div>}
-          </> : <>
-            <p className="hint">登录状态已失效，请重新登录后进入。</p>
-            <label className="set-field">邮箱
-              <input type="email" value={authEmail} onChange={e=>setAuthEmail(e.target.value)} placeholder="you@example.com" autoComplete="email"/></label>
-            <label className="set-field">密码（至少 8 位）
-              <input type="password" value={authPassword} onChange={e=>setAuthPassword(e.target.value)} placeholder="设置或输入密码" autoComplete="current-password"/></label>
-            <div className="cta-row">
-              <button className="primary" disabled={authBusy} onClick={()=>doAuth('login')}>{authBusy?'处理中…':'登录'}</button>
-              <button disabled={authBusy} onClick={()=>doAuth('register')}>注册新账号</button>
-            </div>
-          </>}
+
+            <section className="account-box" aria-label="修改密码">
+              <h3>修改密码</h3>
+              <p className="hint">新密码需 10–128 位、非常见弱密码、不含邮箱名。修改后恢复码不变。</p>
+              <form onSubmit={submitChangePassword} noValidate>
+                <PasswordInput id="change-current" name="current-password" label="当前密码" value={changeCurrent}
+                  onChange={v=>{setChangeCurrent(v); setChangeErrors(f=>({...f,current:''}));}}
+                  autoComplete="current-password" placeholder="请输入当前密码"
+                  wrapperClass="set-field pw-field" error={changeErrors.current || undefined}/>
+                <PasswordInput id="change-new" name="new-password" label="新密码（10–128 位）" value={changeNew}
+                  onChange={v=>{setChangeNew(v); setChangeErrors(f=>({...f,next:''}));}}
+                  autoComplete="new-password" placeholder="请设置新密码，10 位以上"
+                  wrapperClass="set-field pw-field" error={changeErrors.next || undefined}/>
+                <PasswordRules password={changeNew} email={cloudUser.email} confirm={changeConfirm}/>
+                <PasswordInput id="change-confirm" name="confirm-password" label="确认新密码" value={changeConfirm}
+                  onChange={v=>{setChangeConfirm(v); setChangeErrors(f=>({...f,confirm:''}));}}
+                  autoComplete="new-password" placeholder="再输入一次新密码"
+                  wrapperClass="set-field pw-field" error={changeErrors.confirm || undefined}/>
+                {changeErrors.form && <p className="account-error" role="alert">⚠ {changeErrors.form}</p>}
+                <button className="primary account-btn" type="submit" disabled={accountBusy==='change'}>
+                  {accountBusy==='change' ? '正在修改…' : '修改密码'}</button>
+              </form>
+            </section>
+
+            <section className="account-box" aria-label="恢复码">
+              <h3>恢复码</h3>
+              <p className="hint">忘记密码只能用恢复码重置，角匠没有邮件找回。恢复码丢了或怀疑泄露，就凭当前密码重新生成；生成后旧恢复码立即失效，新恢复码只显示一次。</p>
+              <form onSubmit={submitRegenerateRecovery} noValidate>
+                <PasswordInput id="recovery-password" name="current-password" label="当前密码" value={recoveryPw}
+                  onChange={v=>{setRecoveryPw(v); setRecoveryError('');}}
+                  autoComplete="current-password" placeholder="请输入当前密码确认本人操作"
+                  wrapperClass="set-field pw-field" error={recoveryError || undefined}/>
+                <button className="primary account-btn" type="submit" disabled={accountBusy==='recovery'}>
+                  {accountBusy==='recovery' ? '正在生成…' : '重新生成恢复码'}</button>
+              </form>
+            </section>
+
+            <section className="account-box" aria-label="登录设备">
+              <h3>登录设备</h3>
+              <p className="hint">怀疑账号在别的设备上还登录着，就退出所有设备；这台也会退出并清除本机数据，云端保留。</p>
+              <button className="account-btn" onClick={doLogoutAll} disabled={accountBusy==='logoutAll'}>
+                {accountBusy==='logoutAll' ? '正在退出…' : '退出所有设备'}</button>
+            </section>
+
+            <section className="account-box danger-zone" aria-label="删除账号">
+              <h3>删除账号</h3>
+              <p className="hint">删除后云端账号、角色与生成图不可恢复，本机数据也会清除。需要输入当前密码并二次确认。</p>
+              <form onSubmit={submitDeleteAccount} noValidate>
+                <PasswordInput id="delete-password" name="current-password" label="当前密码" value={deletePw}
+                  onChange={v=>{setDeletePw(v); setDeleteError('');}}
+                  autoComplete="current-password" placeholder="请输入当前密码确认删除"
+                  wrapperClass="set-field pw-field" error={deleteError || undefined}/>
+                <button className="danger account-btn" type="submit" disabled={accountBusy==='delete'}>
+                  {accountBusy==='delete' ? '正在删除…' : '删除账号'}</button>
+              </form>
+            </section>
+          </> : <p className="hint" role="alert">登录状态已失效，正在回到登录页，请重新登录后进入。</p>}
         </main>
       )}
 
@@ -1035,6 +1291,9 @@ export default function App() {
             </div>
           </div>
         </div>, document.body)}
+      {pendingRecovery && pendingRecovery.source==='settings' && createPortal(
+        <RecoveryCodeSave code={pendingRecovery.code} email={pendingRecovery.user.email}
+          source="settings" variant="modal" onDone={() => setPendingRecovery(null)}/>, document.body)}
       {genPreview && createPortal(
         <div className="modal gen-preview" onClick={()=>setGenPreview(null)} role="dialog" aria-label="生成定妆图预览">
           <div className="modal-box gen-preview-box" onClick={e=>e.stopPropagation()}>
