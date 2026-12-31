@@ -20,13 +20,14 @@ import './space.css';
 
 type BubbleKey = 'body' | 'hair' | 'makeup' | 'costume' | 'expression' | 'voice';
 
-const BUBBLES: { key: BubbleKey; label: string; glyph: string; side: 'left' | 'right'; top: string }[] = [
-  { key: 'body', label: '本体', glyph: '身', side: 'left', top: '17%' },
-  { key: 'hair', label: '发型', glyph: '发', side: 'left', top: '37%' },
-  { key: 'makeup', label: '妆容', glyph: '妆', side: 'left', top: '57%' },
-  { key: 'costume', label: '服装', glyph: '衣', side: 'right', top: '17%' },
-  { key: 'expression', label: '表情', glyph: '情', side: 'right', top: '37%' },
-  { key: 'voice', label: '声音', glyph: '声', side: 'right', top: '57%' },
+/* 轨道选参：六参数沿双椭圆轨道环绕美人（外轨/内轨交替），点节点展开选项。 */
+const BUBBLES: { key: BubbleKey; label: string; glyph: string; side: 'left' | 'right'; x: string; y: string; ring: 'outer' | 'inner'; vpos: 'top' | 'mid' | 'bottom' }[] = [
+  { key: 'body', label: '本体', glyph: '身', side: 'left', x: '19%', y: '26%', ring: 'outer', vpos: 'top' },
+  { key: 'hair', label: '发型', glyph: '发', side: 'left', x: '11.5%', y: '50%', ring: 'inner', vpos: 'mid' },
+  { key: 'makeup', label: '妆容', glyph: '妆', side: 'left', x: '19%', y: '74%', ring: 'outer', vpos: 'bottom' },
+  { key: 'costume', label: '服装', glyph: '衣', side: 'right', x: '81%', y: '26%', ring: 'outer', vpos: 'top' },
+  { key: 'expression', label: '表情', glyph: '情', side: 'right', x: '88.5%', y: '50%', ring: 'inner', vpos: 'mid' },
+  { key: 'voice', label: '声音', glyph: '声', side: 'right', x: '81%', y: '74%', ring: 'outer', vpos: 'bottom' },
 ];
 
 const LIGHTS: { key: ThemeProps['light']; label: string }[] = [
@@ -313,6 +314,16 @@ export function SpaceTheme(props: ThemeProps | { p: ThemeProps }) {
       <div className="sp-halo sp-halo-a" aria-hidden />
       <div className="sp-halo sp-halo-b" aria-hidden />
       <div className="sp-halo sp-halo-c" aria-hidden />
+      {/* 轨道选参：双椭圆轨道 + 月洞门，节点沿轨道环绕美人 */}
+      <div className="sp-orbits" aria-hidden>
+        <span className="sp-moon-gate" />
+        <span className="sp-orbit sp-orbit-outer" />
+        <span className="sp-orbit sp-orbit-inner" />
+        <span className="sp-orbit sp-orbit-tilt" />
+        <span className="sp-orbit-dot sp-dot-a" /><span className="sp-orbit-dot sp-dot-b" />
+        <span className="sp-orbit-dot sp-dot-c" /><span className="sp-orbit-dot sp-dot-d" />
+        <span className="sp-vertical-motto">定妆 · 造型 · 登场</span>
+      </div>
 
       {/* 角色切换（左上悬浮） */}
       <div className="sp-chars" role="tablist" aria-label="切换角色">
@@ -410,7 +421,7 @@ export function SpaceTheme(props: ThemeProps | { p: ThemeProps }) {
       {BUBBLES.map(b => {
         const isOpen = open === b.key;
         return (
-          <div key={b.key} className={`sp-bubble-wrap sp-${b.side}${isOpen ? ' sp-open' : ''}`} style={{ top: b.top }}>
+          <div key={b.key} className={`sp-bubble-wrap sp-orbit-node sp-${b.side} sp-ring-${b.ring} sp-v-${b.vpos}${isOpen ? ' sp-open' : ''}`} style={{ left: b.x, top: b.y }}>
             <button
               type="button" className="sp-bubble" aria-expanded={isOpen}
               aria-label={`${b.label}参数，当前 ${bubbleSummary(p, b.key)}`}

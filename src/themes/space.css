@@ -371,3 +371,123 @@
   background: inherit; backdrop-filter: blur(14px); }
 .sp-panel-close { flex: none; position: relative; z-index: 4; }
 .sp-panel-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+
+/* ===== 轨道选参 · 东方美学重构 =====
+   美人三视图居中，六参数沿双椭圆轨道环绕，点轨道节点展开选项。
+   宣纸底、墨色字、鎏金轨道、玉色与朱砂点缀，衬线标题。 */
+.sp-root{
+  color:#2b2620;
+  font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  background:
+    radial-gradient(900px 560px at 50% 42%,rgba(255,252,244,.98),rgba(255,252,244,0) 64%),
+    radial-gradient(700px 480px at 10% 88%,rgba(95,122,106,.16),rgba(95,122,106,0) 65%),
+    radial-gradient(680px 460px at 92% 10%,rgba(176,141,87,.18),rgba(176,141,87,0) 65%),
+    linear-gradient(168deg,#f8f3e8 0%,#f3ecdc 48%,#ece2cf 100%);
+}
+.sp-root::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(120,96,60,.07) 1px,transparent 1px);background-size:22px 22px;}
+.sp-halo{opacity:.35;filter:blur(60px)}
+.sp-halo-a{background:conic-gradient(from 20deg,rgba(176,141,87,.4),rgba(95,122,106,.32),rgba(181,73,58,.22),rgba(176,141,87,.4))}
+.sp-halo-b{background:rgba(95,122,106,.28)} .sp-halo-c{background:rgba(176,141,87,.3)}
+
+/* 轨道与月洞门 */
+.sp-orbits{position:absolute;inset:0;pointer-events:none;z-index:1}
+.sp-moon-gate{position:absolute;left:50%;top:52%;width:min(58dvh,560px);height:min(58dvh,560px);
+  transform:translate(-50%,-50%);border-radius:50%;
+  border:1px solid rgba(176,141,87,.45);
+  background:radial-gradient(circle at 50% 38%,rgba(255,253,247,.95),rgba(246,238,222,.55) 58%,rgba(236,226,207,.12) 78%);
+  box-shadow:0 0 0 14px rgba(255,252,244,.35),0 0 0 15px rgba(176,141,87,.22),inset 0 0 80px rgba(176,141,87,.16)}
+.sp-orbit{position:absolute;left:50%;top:52%;border-radius:50%;transform:translate(-50%,-50%)}
+.sp-orbit-outer{width:min(76vw,1180px);height:min(64dvh,620px);
+  border:1.5px solid rgba(176,141,87,.55);
+  box-shadow:0 0 0 6px rgba(176,141,87,.06),inset 0 0 60px rgba(176,141,87,.07)}
+.sp-orbit-inner{width:min(84vw,1300px);height:min(52dvh,500px);
+  border:1px dashed rgba(95,122,106,.55);animation:sp-orbit-dash 60s linear infinite}
+.sp-orbit-tilt{width:min(70vw,1080px);height:min(72dvh,700px);
+  border:1px solid rgba(181,73,58,.18);transform:translate(-50%,-50%) rotate(-7deg)}
+@keyframes sp-orbit-dash{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.sp-orbit-dot{position:absolute;width:7px;height:7px;border-radius:50%;background:#b08d57;
+  box-shadow:0 0 12px rgba(176,141,87,.9)}
+.sp-dot-a{left:50%;top:calc(52% - min(32dvh,310px))} .sp-dot-b{left:calc(50% + min(38vw,590px));top:52%}
+.sp-dot-c{left:50%;top:calc(52% + min(32dvh,310px))} .sp-dot-d{left:calc(50% - min(38vw,590px));top:52%}
+.sp-vertical-motto{position:absolute;right:34px;top:50%;transform:translateY(-50%);
+  writing-mode:vertical-rl;letter-spacing:.55em;font-size:13px;color:rgba(107,84,50,.55);
+  font-family:"Noto Serif SC","Songti SC",serif}
+
+/* 玻璃改宣纸 */
+.sp-bubble,.sp-panel,.sp-dock,.sp-persona,.sp-stage-ctl,.sp-archive,.sp-tool,.sp-char-pill,.sp-nameplate,.sp-action{
+  background:rgba(255,252,244,.72);border:1px solid rgba(176,141,87,.38);
+  box-shadow:0 14px 36px rgba(96,74,42,.14),inset 0 1px 0 rgba(255,255,255,.9)}
+.sp-nameplate{background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.sp-nameplate h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:34px;letter-spacing:.34em;text-indent:.34em;color:#2b2620}
+.sp-nameplate p{color:rgba(70,58,42,.78);letter-spacing:.08em}
+.sp-complete,.sp-tag,.sp-scale{background:rgba(255,252,244,.75);border-color:rgba(176,141,87,.4);color:#6b5432}
+.sp-figure img{filter:drop-shadow(0 26px 36px rgba(96,74,42,.3))}
+.sp-ring-outer{border-color:rgba(176,141,87,.8);
+  background:radial-gradient(50% 50% at 50% 50%,rgba(255,252,244,.85),rgba(176,141,87,.2) 62%,rgba(176,141,87,0) 78%);
+  box-shadow:0 0 42px rgba(176,141,87,.4),inset 0 0 34px rgba(255,252,244,.9)}
+.sp-ring-inner{border-color:rgba(95,122,106,.65)}
+
+/* 轨道节点：印章式圆牌 */
+.sp-orbit-node{transform:translate(-50%,-50%);z-index:20}
+.sp-orbit-node .sp-bubble{flex-direction:column;gap:5px;padding:0;background:transparent;border:0;
+  box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;opacity:.94;align-items:center;text-align:center}
+.sp-orbit-node .sp-bubble:hover,.sp-orbit-node.sp-open .sp-bubble{transform:scale(1.08);box-shadow:none}
+.sp-orbit-node .sp-bubble-glyph{width:58px;height:58px;font-size:21px;
+  font-family:"Noto Serif SC","Songti SC",serif;color:#f8f3e8;
+  background:radial-gradient(circle at 34% 28%,#7d947f,#5f7a6a 58%,#43584b);
+  border:2px solid rgba(248,243,232,.95);
+  box-shadow:0 0 0 1.5px rgba(176,141,87,.75),0 14px 30px rgba(67,88,75,.38)}
+.sp-ring-inner .sp-bubble-glyph{background:radial-gradient(circle at 34% 28%,#c8a96f,#b08d57 58%,#86663a);
+  box-shadow:0 0 0 1.5px rgba(95,122,106,.6),0 14px 30px rgba(134,102,58,.4)}
+.sp-orbit-node.sp-open .sp-bubble-glyph{background:radial-gradient(circle at 34% 28%,#cf6a58,#b5493a 58%,#86352a);
+  box-shadow:0 0 0 2px rgba(176,141,87,.9),0 18px 38px rgba(134,53,42,.45)}
+.sp-orbit-node .sp-bubble-text{align-items:center;background:rgba(255,252,244,.82);
+  border:1px solid rgba(176,141,87,.35);border-radius:999px;padding:3px 12px 4px;
+  box-shadow:0 8px 20px rgba(96,74,42,.13)}
+.sp-orbit-node .sp-bubble-text strong{font-family:"Noto Serif SC","Songti SC",serif;font-size:14px;letter-spacing:.22em;text-indent:.22em}
+.sp-orbit-node .sp-bubble-text small{max-width:132px;color:rgba(70,58,42,.72)}
+
+/* 展开面板：向轨道内侧展开，宣纸卡 */
+.sp-orbit-node .sp-panel{width:320px;border-radius:20px;background:rgba(255,252,244,.94);
+  border:1px solid rgba(176,141,87,.5);box-shadow:0 26px 60px rgba(96,74,42,.28)}
+.sp-orbit-node.sp-left .sp-panel{left:calc(100% + 16px);right:auto}
+.sp-orbit-node.sp-right .sp-panel{right:calc(100% + 16px);left:auto}
+.sp-orbit-node.sp-v-top .sp-panel{top:-24px;transform:none}
+.sp-orbit-node.sp-v-bottom .sp-panel{top:auto;bottom:-24px;transform:none}
+.sp-orbit-node.sp-v-mid .sp-panel{top:50%;transform:translateY(-50%)}
+.sp-panel-head strong{font-family:"Noto Serif SC","Songti SC",serif;letter-spacing:.3em}
+.sp-panel-close{background:rgba(176,141,87,.18)}
+.sp-chip{border-color:rgba(176,141,87,.4);background:rgba(255,252,244,.7)}
+.sp-chip:hover{background:#fffdf7}
+.sp-chip.sp-on{background:linear-gradient(120deg,#5f7a6a,#43584b);box-shadow:0 6px 16px rgba(67,88,75,.4)}
+.sp-demo.sp-on{border-color:#b08d57;box-shadow:0 8px 20px rgba(176,141,87,.45)}
+.sp-range{accent-color:#b08d57}
+.sp-field-label em{color:#b5493a}
+.sp-mini-primary{background:linear-gradient(120deg,#5f7a6a,#43584b)}
+
+/* 主行动与 Dock */
+.sp-action-primary{background:linear-gradient(120deg,#3a332a,#2b2620 60%,#57452c);
+  box-shadow:0 16px 38px rgba(43,38,32,.4),inset 0 1px 0 rgba(248,243,232,.35);letter-spacing:.14em}
+.sp-persona button{background:linear-gradient(120deg,#5f7a6a,#43584b)}
+.sp-persona-dot{background:conic-gradient(from 0deg,#b08d57,#5f7a6a,#b5493a,#b08d57)}
+.sp-tool.sp-on{background:linear-gradient(120deg,#5f7a6a,#43584b)}
+.sp-char-pill.sp-on{box-shadow:0 8px 24px rgba(176,141,87,.35)}
+.sp-dock{border-radius:22px}
+.sp-dock-item img{border-color:rgba(176,141,87,.55);box-shadow:0 8px 20px rgba(96,74,42,.28)}
+.sp-root button:focus-visible,.sp-root input:focus-visible{outline-color:rgba(176,141,87,.85)}
+
+@media (max-width:1080px){
+  .sp-orbit-node .sp-panel{width:288px}
+  .sp-vertical-motto{display:none}
+}
+@media (max-width:820px){
+  .sp-orbit-node .sp-bubble-text small{display:none}
+  .sp-orbit-node .sp-bubble-glyph{width:46px;height:46px;font-size:17px}
+  .sp-orbit-node .sp-bubble-text{padding:2px 8px}
+  .sp-orbit-node .sp-bubble-text strong{font-size:12px}
+  .sp-orbit-node .sp-panel{width:min(76vw,300px)}
+  .sp-moon-gate{width:78vw;height:78vw}
+  .sp-nameplate h2{font-size:25px}
+}
+@media (prefers-reduced-motion:reduce){.sp-orbit-inner{animation:none}}
